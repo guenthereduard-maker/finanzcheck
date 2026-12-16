@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dein Vertrags-Check</title>
+<meta name="claude:search" content="Interaktiver Vertrags-Check auf Deutsch in sechs Schritten: Absicherungs-Ring mit zehn Verträgen, Lebenslagen, Was wäre wenn, Kaufkraft-Rechner und ein persönliches Prüf-Paket mit WhatsApp-Kontakt zu Eduard Günther, Finanzberater der DVAG in Bottrop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5EFE3;--paper:#FFFDF8;--ink:#17233A;--mute:#5E6679;--line:#E2D8C2;--gold:#B8901F;--goldsoft:#F1E3B0;--ok:#2F7A4B;--warn:#B5521B;--f-d:"Lora",Georgia,serif;--f-b:"Source Sans 3",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0C1424;--paper:#16223A;--ink:#EEF1F7;--mute:#9EA9C2;--line:#2A3858;--gold:#E3BD4B;--goldsoft:#3A3318;--ok:#7BD196;--warn:#F0A06A;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 var(--f-b);min-height:100vh}
+h1,h2,h3{font-family:var(--f-d);line-height:1.12;margin:0;text-wrap:balance}
+button,a.btn{font:inherit;cursor:pointer}
+button{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:480px;margin:0 auto;padding:0 18px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0 6px;font-size:15px;color:var(--mute)}
+.top b{color:var(--ink);font-size:16px}
+.dots{display:flex;gap:6px;padding:6px 0 14px}
+.dots i{flex:1;height:5px;border-radius:9px;background:var(--line);transition:background .4s}
+.dots i.on{background:var(--gold)}
+.step{display:none}
+.step.show{display:block;animation:rein .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes rein{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+h1{font-size:36px;margin-bottom:10px}
+h2{font-size:29px;margin-bottom:8px}
+.lead{color:var(--mute);margin:0 0 18px}
+.nav{display:flex;gap:10px;margin-top:22px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:16px;border:0;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;font-size:18px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:var(--gold);color:#17120A}
+.btn.grow{flex:1}
+.ghost{background:none;border:2px solid var(--line);color:var(--ink);min-height:52px;border-radius:16px;padding:0 18px;font-weight:600}
+.hint{font-size:14px;color:var(--mute)}
+
+/* Schritt 0: Wem glauben Sie? */
+.orbit{position:relative;height:330px;margin:6px 0 10px}
+.du{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 22px var(--f-d);text-align:center;line-height:1.1;box-shadow:0 0 0 0 var(--gold);animation:puls 2.6s 2.6s infinite}
+.du small{display:block;font:600 12px var(--f-b);opacity:.8}
+@keyframes puls{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 60%,transparent)}100%{box-shadow:0 0 0 34px transparent}}
+.blase{position:absolute;padding:9px 13px;border-radius:16px;background:var(--paper);border:2px solid var(--line);font-size:15px;font-weight:600;line-height:1.2;opacity:0;transform:scale(.6);animation:pop .55s cubic-bezier(.3,1.5,.5,1) forwards;max-width:46%}
+.blase em{display:block;font:600 11px var(--f-b);color:var(--gold);font-style:normal;margin-bottom:2px;letter-spacing:.02em}
+.b1{left:0;top:8px;animation-delay:.3s}.b2{right:0;top:30px;animation-delay:.9s}.b3{left:2px;bottom:18px;animation-delay:1.5s}.b4{right:0;bottom:2px;animation-delay:2.1s}
+@keyframes pop{to{opacity:1;transform:none}}
+
+/* Ring */
+.ringbox{position:relative;width:236px;height:236px;margin:0 auto 14px}
+.ringbox svg{width:100%;height:100%;transform:rotate(0)}
+.arc{fill:none;stroke:var(--line);stroke-width:13;stroke-linecap:round;transition:stroke .45s,stroke-width .45s,opacity .45s}
+.arc.on{stroke:var(--gold);stroke-width:17}
+.arc.luecke{stroke:var(--warn);opacity:.9;stroke-dasharray:5 11;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.mitte{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.mitte b{font:700 56px/1 var(--f-d)}
+.mitte span{font-size:14px;color:var(--mute)}
+.wink{min-height:28px;text-align:center;font-style:italic;color:var(--mute);margin:0 0 14px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.chip{display:flex;align-items:center;gap:10px;text-align:left;padding:12px 13px;min-height:54px;border-radius:15px;border:2px solid var(--line);background:var(--paper);font-weight:600;font-size:16px;line-height:1.15;transition:all .2s}
+.chip i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px;color:transparent;transition:all .2s}
+.chip[aria-pressed="true"]{border-color:var(--gold);background:var(--goldsoft);color:var(--ink)}
+.chip[aria-pressed="true"] i{background:var(--gold);border-color:var(--gold);color:#17120A}
+.chips.eine{grid-template-columns:1fr}
+
+/* Was wäre wenn */
+.szen{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.szen .chip{flex-direction:column;align-items:flex-start;gap:4px}
+.szen .chip b{font-size:25px;line-height:1}
+.szen .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.antwort{margin-top:14px;padding:18px;border-radius:20px;background:var(--paper);border:2px solid var(--line);animation:rein .4s}
+.antwort .st{display:inline-block;font-weight:700;font-size:14px;border-radius:99px;padding:3px 12px;margin-bottom:8px}
+.st.ja{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.st.nein{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.antwort p{margin:0 0 8px}
+
+/* Kaufkraft */
+.muenze{display:grid;place-items:center;height:190px;margin:4px 0 10px}
+.muenze div{width:var(--d,160px);height:var(--d,160px);border-radius:50%;background:radial-gradient(circle at 32% 28%,#F6E39A,var(--gold) 55%,#8A6A12);display:grid;place-items:center;font:700 calc(var(--d,160px)*.26) var(--f-d);color:#2A1F05;transition:all .5s cubic-bezier(.3,1.2,.5,1);box-shadow:0 8px 24px #0003}
+.zahl{text-align:center;font-size:19px}
+.zahl b{font-family:var(--f-d);font-size:30px}
+input[type=range]{width:100%;accent-color:var(--gold);height:36px}
+.jahre{display:flex;justify-content:space-between;font-weight:700;margin-top:4px}
+
+/* Ergebnis */
+.pkt{display:grid;gap:10px;margin:14px 0}
+.pk{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:15px;border-radius:18px;border:2px solid var(--line);background:var(--paper);animation:rein .5s both}
+.pk .n{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 22px var(--f-d)}
+.pk b{display:block;font-size:19px}
+.pk span{color:var(--mute);font-size:16px;line-height:1.3}
+.box{margin:14px 0;padding:16px 18px;border-radius:18px;background:var(--goldsoft);color:var(--ink)}
+.box ul{margin:6px 0 0;padding-left:20px}
+.cta{padding:20px;border-radius:24px;background:var(--ink);color:var(--bg);margin:18px 0}
+.cta h2{font-size:27px}
+.cta p{margin:6px 0 14px;opacity:.85;font-size:16px}
+.cta .btn{width:100%;background:var(--gold);color:#17120A}
+.cta small{display:block;margin-top:12px;opacity:.75;font-size:13.5px;line-height:1.4}
+.cta .kontakt{margin-top:12px;font-size:16px}
+.cta a{color:inherit}
+.zeit{position:relative;margin:10px 0 4px;padding-left:34px}
+.zeit::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:3px}
+.zeit li{list-style:none;position:relative;margin:0 0 12px;line-height:1.3}
+.zeit li::before{content:"";position:absolute;left:-30px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--bg)}
+.zeit b{display:block}
+.zeit span{color:var(--mute);font-size:15.5px}
+.offen{display:grid;gap:8px;margin:10px 0}
+.offen div{padding:13px 15px;border-radius:15px;border:2px solid var(--line);background:var(--paper);font-size:16px;line-height:1.35}
+.offen b{display:block;font-size:17px}
+.mehr{display:block;text-align:center;margin:16px 0;color:var(--mute)}
+.legal{margin-top:22px;font-size:12.5px;line-height:1.45;color:var(--mute)}
+.best{margin:18px 0;padding:20px;border-radius:22px;border:2px solid var(--gold);background:var(--paper);position:relative;overflow:hidden}
+.best::after{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,var(--goldsoft),transparent 70%)}
+.best h3{font-size:24px;margin-bottom:6px;position:relative}
+.best p{margin:0 0 10px;position:relative}
+.best details{margin:0 0 8px;border-radius:15px;background:var(--goldsoft);position:relative}
+.best summary{list-style:none;cursor:pointer;padding:13px 40px 13px 14px;font-weight:700;font-size:16.5px;line-height:1.25;position:relative;min-height:52px}
+.best summary::-webkit-details-marker{display:none}
+.best summary::after{content:"+";position:absolute;right:14px;top:10px;font:700 24px var(--f-d);color:var(--gold)}
+.best details[open] summary::after{content:"–"}
+.best summary span{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:2px}
+.best .inh{padding:0 14px 14px;font-size:15.5px;line-height:1.4}
+.best .inh ul{margin:6px 0 0;padding-left:18px;color:var(--mute)}
+.best .offen2{display:inline-block;margin-bottom:5px;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.best small{display:block;margin-top:10px;font-size:13.5px;color:var(--mute);line-height:1.4;position:relative}
+.film{margin:26px 0 6px}
+.film h3{font-size:22px;margin-bottom:4px}
+.film p{margin:0 0 10px;color:var(--mute);font-size:16px}
+.film video{display:block;width:100%;max-width:340px;margin:0 auto;aspect-ratio:9/16;border-radius:20px;background:#000;box-shadow:0 10px 30px #0003}
+.kacheln{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.kachel{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:15px;min-height:128px;border-radius:20px;border:2px solid var(--line);background:var(--paper);transition:transform .15s,border-color .2s}
+.kachel:active{transform:scale(.97)}.kachel:hover{border-color:var(--gold)}
+.kachel i{font-style:normal;font-size:30px;line-height:1}
+.kachel b{font:700 19px/1.15 var(--f-d)}
+.kachel span{font-size:14px;line-height:1.3;color:var(--mute)}
+.kachel.breit{width:100%;min-height:0;background:var(--ink);color:var(--bg);border-color:var(--ink);padding:18px}
+.kachel.breit b{font-size:21px}.kachel.breit span{color:inherit;opacity:.8;font-size:15px}
+.zurueck{background:none;border:0;padding:12px 0;color:var(--mute);font-weight:600;font-size:16px}
+.punkte{display:grid;gap:10px;margin:14px 0}
+.punkte div{padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--paper);line-height:1.35;animation:rein .5s both}
+.thema-cta{margin:18px 0}
+.thema-cta .btn{width:100%}
+.thema-cta .ghost{width:100%;margin-top:9px}
+#konf{position:fixed;inset:0;pointer-events:none;z-index:50}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.blase{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="konf" aria-hidden="true"></canvas>
+<div class="wrap">
+  <div class="top"><b>Eduard Günther</b><span>Finanzberater der DVAG</span></div>
+  <div id="home">
+    <h1>Wobei darf ich dir helfen?</h1>
+    <p class="lead">Tippe ein Thema an. Du bekommst die wichtigsten Punkte und siehst, was in den Tarifen steckt.</p>
+    <div class="kacheln" id="kacheln"></div>
+    <button class="kachel breit" id="tocheck"><b>Vertrags-Check in 2 Minuten</b><span>Zehn Verträge, ein Ring, dein persönliches Prüf-Paket</span></button>
+    <div class="film"><h3>Lieber erst zuschauen?</h3><p>Mein Konzept in 78 Sekunden. Mit Ton.</p>
+      <video controls playsinline preload="metadata" poster="poster.jpg" src="konzept.mp4" aria-label="Konzeptvideo: Dein Leben, Baustein für Baustein abgesichert"></video></div>
+  </div>
+
+  <div id="thema" hidden></div>
+
+  <div id="check" hidden>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+
+  <!-- 0 Wem glauben Sie -->
+  <section class="step" data-n="0">
+    <h1>Vier Anbieter. Vier Meinungen.</h1>
+    <p class="lead">Jeder erzählt dir etwas anderes. Und wer sieht das Ganze?</p>
+    <div class="orbit" aria-hidden="true">
+      <div class="blase b1"><em>Versicherung</em>„Unsere Police!“</div>
+      <div class="blase b2"><em>Bausparkasse</em>„Unser Vertrag!“</div>
+      <div class="blase b3"><em>Fondsgesellschaft</em>„Unser Fonds!“</div>
+      <div class="blase b4"><em>Bank</em>„Unser Konto!“</div>
+      <div class="du">Du<small>und die Frage</small></div>
+    </div>
+    <p class="lead">Zwei Minuten, zehn Verträge, ein ehrliches Bild. Nichts wird gespeichert, bis du mir selbst schreibst.</p>
+    <div class="nav"><button class="ghost" data-home>Startseite</button><button class="btn grow" data-go="1">Check starten</button></div>
+  </section>
+
+  <!-- 1 Ring -->
+  <section class="step" data-n="1">
+    <h2>Was hast du schon?</h2>
+    <p class="lead">Tippe an, was du hast. Der Ring füllt sich.</p>
+    <div class="ringbox"><svg viewBox="0 0 200 200" id="ring" aria-hidden="true"></svg><div class="mitte"><b id="anz">0</b><span>von 10</span></div></div>
+    <p class="wink" id="wink" aria-live="polite">Noch alles offen.</p>
+    <div class="chips" id="vchips"></div>
+    <div class="nav"><button class="ghost" data-go="0">Zurück</button><button class="btn grow" data-go="2">Weiter</button></div>
+  </section>
+
+  <!-- 2 Lebenslage -->
+  <section class="step" data-n="2">
+    <h2>Was hat sich verändert?</h2>
+    <p class="lead">Verträge werden alt, das Leben nicht. Was trifft auf dich zu?</p>
+    <div class="chips eine" id="lchips"></div>
+    <h3 style="margin:22px 0 10px;font-size:22px">Wann hat zuletzt jemand draufgeschaut?</h3>
+    <div class="chips eine" id="achips"></div>
+    <div class="nav"><button class="ghost" data-go="1">Zurück</button><button class="btn grow" data-go="3">Weiter</button></div>
+  </section>
+
+  <!-- 3 Was wäre wenn -->
+  <section class="step" data-n="3">
+    <h2>Und wenn es passiert?</h2>
+    <p class="lead">Tippe eine Situation an. Ich zeige dir, wer einspringt.</p>
+    <div class="szen" id="szen"></div>
+    <div id="antwort" aria-live="polite"></div>
+    <div class="nav"><button class="ghost" data-go="2">Zurück</button><button class="btn grow" data-go="4">Weiter</button></div>
+  </section>
+
+  <!-- 4 Kaufkraft -->
+  <section class="step" data-n="4">
+    <h2>Und wenn nichts passiert?</h2>
+    <p class="lead">Auch dann passiert etwas: Geld verliert still an Kaufkraft. Zieh am Regler.</p>
+    <div class="muenze"><div id="mz">100 €</div></div>
+    <div class="zahl" id="kz"></div>
+    <input type="range" id="kj" min="0" max="30" value="10" aria-label="Jahre">
+    <div class="jahre"><span>heute</span><span id="kjl">in 10 Jahren</span><span>30 Jahre</span></div>
+    <div class="chips" id="betr" style="margin-top:14px;grid-template-columns:repeat(3,1fr)"></div>
+    <p class="hint" style="margin-top:10px">Beispielrechnung mit 2 % Inflation pro Jahr, keine Prognose.</p>
+    <div class="nav"><button class="ghost" data-go="3">Zurück</button><button class="btn gold grow" data-go="5">Mein Ergebnis</button></div>
+  </section>
+
+  <!-- 5 Ergebnis -->
+  <section class="step" data-n="5">
+    <h2 id="rt">Dein Prüf-Paket</h2>
+    <p class="lead" id="rl"></p>
+    <div class="ringbox" style="width:150px;height:150px"><svg viewBox="0 0 200 200" id="ring2" aria-hidden="true"></svg><div class="mitte"><b id="anz2" style="font-size:40px">0</b><span>von 10</span></div></div>
+    <div class="pkt" id="pkt"></div>
+    <div class="box" id="unterl"></div>
+    <div class="best">
+      <h3>Das steckt drin</h3>
+      <p>Sechs Leistungen aus den Tarifen, mit denen ich arbeite. Tippe eine an, dann siehst du auch die Voraussetzungen.</p>
+      <div id="leist"></div>
+      <small>Stand 12/2026. Alles je nach vereinbartem Tarif, mit Grenzen und Ausnahmen. Verbindlich sind allein die Versicherungsbedingungen.</small>
+    </div>
+    <div class="cta">
+      <h2>Lass uns draufschauen.</h2>
+      <p>Schick mir dein Paket per WhatsApp. Ich melde mich persönlich bei dir.</p>
+      <a class="btn" id="wa" href="#">Per WhatsApp an Eduard</a>
+      <small>Mit dem Absenden stimmst du zu, dass ich dich zu deinem Check per WhatsApp kontaktiere. Du kannst jederzeit „Stopp“ schreiben.</small>
+      <div class="kontakt">Oder ruf an: <a href="tel:+4915123542547">01512 3542547</a> · <a href="mailto:Eduard.Guenther@dvag.de">Eduard.Guenther@dvag.de</a></div>
+    </div>
+    <h3 style="font-size:23px;margin-top:26px">So geht es dann weiter</h3>
+    <ol class="zeit" style="padding-left:34px;margin-top:12px">
+      <li><b>Analyse</b><span>Deine Wünsche, deine Ziele, deine Verträge.</span></li>
+      <li><b>Planung</b><span>Ein Plan für dein ganzes Geld statt vier Einzelmeinungen.</span></li>
+      <li><b>Beratung</b><span>Persönlich und passend zu dir.</span></li>
+      <li><b>Umsetzung</b><span>Nur das, was du willst.</span></li>
+      <li><b>Dauerhafte Partnerschaft</b><span>Ein Ansprechpartner für alles.</span></li>
+    </ol>
+    <h3 style="font-size:23px;margin-top:22px">Offen gesagt</h3>
+    <div class="offen">
+      <div><b>So werde ich bezahlt</b>Vom Produktpartner, einmalig beim Abschluss, bei manchen Produkten auch laufend.</div>
+      <div><b>Du entscheidest</b>Ohne Druck und ohne Zeitlimit. Auch ein Nein ist völlig in Ordnung.</div>
+      <div><b>Vertraulich</b>Deine Angaben behandle ich vertraulich und gebe sie nur mit deiner Einwilligung weiter.</div>
+    </div>
+    <a class="mehr" href="alt.html">Mehr Rechner: Krankenkasse, Sparen, Einkommensausfall</a>
+    <div class="nav"><button class="ghost" data-go="0">Neu starten</button><button class="btn grow" data-home>Zur Startseite</button></div>
+  </section>
+
+  </div>
+
+  <p class="legal">Eduard Günther, Büro für Deutsche Vermögensberatung, Essener Str. 104, 46236 Bottrop. Im Versicherungsbereich gebundener Vermittler gemäß § 34d Abs. 7 GewO auf Provisionsbasis, tätig für Generali Deutschland Lebensversicherung, Generali Deutschland Versicherung, Generali Deutschland Krankenversicherung und ADVOCARD Rechtsschutzversicherung. Registernummer nach § 34d GewO: D-Q7VO-BWIG6-92, www.vermittlerregister.info. Datenschutz: www.datenschutz.dvag. Allgemeine Information, keine individuelle Beratung und kein Angebot. Der Check ist eine Orientierung und ersetzt keine Beratung. Rechenbeispiele sind Veranschaulichungen, keine Prognose oder Zusage. Kapitalanlagen können im Wert schwanken.</p>
+</div>
+
+<script>
+const NR='4915123542547';
+const V=[ // Verträge: Schlüssel, Name, Warum es zählt
+ ['haft','Haftpflicht','Ein Missgeschick, und du haftest mit allem, was du hast.'],
+ ['haus','Hausrat','Brand, Wasser, Einbruch: Was in deinen vier Wänden steht, ist viel wert.'],
+ ['recht','Rechtsschutz','Recht haben und Recht bekommen kosten Geld.'],
+ ['kfz','Kfz','Pflicht ist die Haftpflicht. Bei Schäden am eigenen Auto zählt der Rest.'],
+ ['unfall','Unfall','Die meisten Unfälle passieren in der Freizeit, und dort greift die gesetzliche Absicherung nicht.'],
+ ['bu','Berufsunfähigkeit','Deine Arbeitskraft ist dein größtes Vermögen.'],
+ ['zahn','Zahn und Kranken-Zusatz','Beim Zahnersatz zahlt die Kasse nur einen Teil.'],
+ ['pflege','Pflege','Pflege kostet oft mehr, als die Pflegeversicherung übernimmt.'],
+ ['rente','Private Rente','Die gesetzliche Rente allein reicht vielen nicht für den gewohnten Standard.'],
+ ['bau','Bausparen und Baufinanzierung','Vor jeder Entscheidung über Zinsen und Förderung lohnt der Vergleich.']
+];
+const L=[ // Lebenslagen und welche Verträge dadurch wichtiger werden
+ ['kind','Ein Kind ist dazugekommen',['bu','unfall','haft','zahn']],
+ ['haus','Wir haben gekauft oder gebaut',['haus','bau','haft','rente']],
+ ['job','Neuer Job oder selbstständig',['bu','recht','rente']],
+ ['paar','Zusammengezogen oder geheiratet',['haft','haus','recht']],
+ ['umzug','Umgezogen',['haus','haft']],
+ ['auto','Neues Auto',['kfz','recht']],
+ ['alter','Die Rente rückt näher',['rente','pflege','zahn']]
+];
+const A=[['nie','Noch nie',3],['alt','Vor mehr als 5 Jahren',2],['mid','Vor 2 bis 5 Jahren',1],['neu','In den letzten 2 Jahren',0]];
+const S=[ // Was wäre wenn
+ ['💧','Wasserschaden in der Wohnung',['haus'],'Schäden an deinen Möbeln und Sachen zahlt die Hausratversicherung. Die Wohnung selbst gehört dem Vermieter oder der Gebäudeversicherung.','Ohne Hausrat bleibst du auf dem Schaden an deinen Sachen sitzen.'],
+ ['🚲','Du verletzt jemanden aus Versehen',['haft'],'Schäden, die du anderen zufügst, können schnell groß werden. Die private Haftpflicht springt ein, wenn du schuld bist.','Ohne Haftpflicht haftest du mit deinem eigenen Vermögen, im Extremfall ein Leben lang.'],
+ ['🩺','Du kannst nicht mehr arbeiten',['bu'],'Mit einer Berufsunfähigkeitsversicherung bekommst du eine vereinbarte Rente, wenn die Bedingungen erfüllt sind.','Ohne diesen Schutz bleibt oft nur die gesetzliche Erwerbsminderungsrente, und die liegt deutlich unter einem Gehalt.'],
+ ['⚖️','Streit mit Vermieter oder Arbeitgeber',['recht'],'Rechtsschutz übernimmt im vereinbarten Rahmen Anwalt und Gerichtskosten.','Ohne Rechtsschutz trägst du die Kosten selbst, auch wenn du im Recht bist.'],
+ ['🦷','Zahnersatz oder Klinikaufenthalt',['zahn'],'Eine Zusatzversicherung schließt Lücken, die die gesetzliche Kasse lässt. Wie viel genau, hängt vom Tarif ab.','Die gesetzliche Kasse zahlt beim Zahnersatz nur einen Festzuschuss. Den Rest zahlst du.'],
+ ['🏖️','Die Rente muss reichen',['rente'],'Mit einer privaten Vorsorge baust du dir neben der gesetzlichen Rente etwas Eigenes auf.','Die gesetzliche Rente ersetzt nur einen Teil des letzten Einkommens. Wie groß deine Lücke ist, zeigt eine Rechnung mit deinen Zahlen.']
+];
+const WINK=['Noch alles offen.','Ein Anfang ist gemacht.','Ein Anfang ist gemacht.','Ein Anfang ist gemacht.','Schon ordentlich Substanz.','Schon ordentlich Substanz.','Schon ordentlich Substanz.','Das sieht nach Plan aus.','Das sieht nach Plan aus.','Fast ein Panzer.','Respekt. Dann zählen die Details.'];
+const st={haben:new Set(),lage:new Set(),pruef:null,betrag:10000};
+const $=s=>document.querySelector(s);
+let cur=0;
+
+/* Schritte */
+const steps=[...document.querySelectorAll('.step')];
+const dots=$('#dots');steps.forEach(()=>dots.appendChild(document.createElement('i')));
+function show(v){['home','thema','check'].forEach(x=>{$('#'+x).hidden=x!==v});window.scrollTo({top:0})}
+function go(n){
+  show('check');cur=n;steps.forEach((s,i)=>s.classList.toggle('show',i===n));
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i<=n));
+  if(n===5)ergebnis();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+
+/* Ring */
+const C=2*Math.PI*86;
+function ringBauen(el){
+  el.innerHTML=V.map((v,i)=>`<circle class="arc" data-k="${v[0]}" cx="100" cy="100" r="86" stroke-dasharray="${C/10-10} ${C}" transform="rotate(${i*36-90+3} 100 100)"/>`).join('');
+}
+function ringFaerben(el,luecken){
+  el.querySelectorAll('.arc').forEach(a=>{const h=st.haben.has(a.dataset.k);a.classList.toggle('on',h);a.classList.toggle('luecke',!!luecken&&!h)});
+}
+function zaehle(el,ziel){
+  const von=+el.textContent||0;if(von===ziel)return;el.textContent=ziel;
+  el.animate([{transform:'scale(1.35)',color:'var(--gold)'},{transform:'scale(1)'}],{duration:350,easing:'cubic-bezier(.3,1.5,.5,1)'});
+}
+const rg=$('#ring');ringBauen(rg);
+$('#vchips').innerHTML=V.map(v=>`<button class="chip" aria-pressed="false" data-k="${v[0]}"><i>✓</i>${v[1]}</button>`).join('');
+$('#vchips').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;
+  st.haben.has(k)?st.haben.delete(k):st.haben.add(k);
+  b.setAttribute('aria-pressed',st.haben.has(k));
+  ringFaerben(rg);zaehle($('#anz'),st.haben.size);$('#wink').textContent=WINK[st.haben.size];
+});
+
+/* Lebenslage + letzte Prüfung */
+$('#lchips').innerHTML=L.map(l=>`<button class="chip" aria-pressed="false" data-k="${l[0]}"><i>✓</i>${l[1]}</button>`).join('');
+$('#lchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;st.lage.has(k)?st.lage.delete(k):st.lage.add(k);b.setAttribute('aria-pressed',st.lage.has(k))});
+$('#achips').innerHTML=A.map(a=>`<button class="chip" aria-pressed="false" data-k="${a[0]}"><i>✓</i>${a[1]}</button>`).join('');
+$('#achips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.pruef=b.dataset.k;document.querySelectorAll('#achips .chip').forEach(c=>c.setAttribute('aria-pressed',c===b))});
+
+/* Was wäre wenn */
+$('#szen').innerHTML=S.map((s,i)=>`<button class="chip" aria-pressed="false" data-i="${i}"><b>${s[0]}</b>${s[1]}</button>`).join('');
+$('#szen').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;const s=S[+b.dataset.i];
+  document.querySelectorAll('#szen .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
+  const hat=s[2].every(k=>st.haben.has(k));
+  $('#antwort').innerHTML=`<div class="antwort"><span class="st ${hat?'ja':'nein'}">${hat?'Dafür hast du etwas':'Hier wäre es eng'}</span><p>${s[3]}</p><p><b>${hat?'Offen bleibt nur: Passen Leistung und Summe noch zu deinem Leben heute?':s[4]}</b></p></div>`;
+});
+
+/* Kaufkraft */
+const fmt=n=>Math.round(n).toLocaleString('de-DE')+' €';
+$('#betr').innerHTML=[1000,10000,50000].map(b=>`<button class="chip" style="justify-content:center" aria-pressed="${b===10000}" data-b="${b}">${fmt(b)}</button>`).join('');
+function kauf(){
+  const j=+$('#kj').value,w=st.betrag/Math.pow(1.02,j);
+  $('#mz').textContent=fmt(w);$('#mz').style.setProperty('--d',(70+90*(w/st.betrag))+'px');
+  $('#kjl').textContent=j===0?'heute':`in ${j} Jahren`;
+  $('#kz').innerHTML=j===0?`Deine ${fmt(st.betrag)} sind heute <b>${fmt(st.betrag)}</b> wert.`:`Deine ${fmt(st.betrag)} kaufen dann so viel wie heute <b>${fmt(w)}</b>.`;
+}
+$('#kj').addEventListener('input',kauf);
+$('#betr').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;st.betrag=+b.dataset.b;document.querySelectorAll('#betr .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));kauf()});
+kauf();
+
+/* Ergebnis */
+function waLink(text,el){
+  const t=encodeURIComponent(text),web='https://wa.me/'+NR+'?text='+t,app='whatsapp://send?phone='+NR+'&text='+t;
+  const a=el||$('#wa');a.href=web;a.target='_blank';a.rel='noopener';
+  a.onclick=e=>{
+    if(!/Android|iPhone|iPad/i.test(navigator.userAgent))return;
+    e.preventDefault();location.href=app;
+    setTimeout(()=>{if(!document.hidden)location.href=web},1600); // Rückfall, falls die App nicht aufgeht
+  };
+}
+function ergebnis(){
+  const fehlt=V.filter(v=>!st.haben.has(v[0]));
+  const gew={};fehlt.forEach(v=>gew[v[0]]=1);
+  st.lage.forEach(k=>L.find(l=>l[0]===k)[2].forEach(x=>{if(x in gew)gew[x]+=2}));
+  const top=fehlt.slice().sort((a,b)=>gew[b[0]]-gew[a[0]]).slice(0,3);
+  const alt=(A.find(a=>a[0]===st.pruef)||[0,0,0])[2];
+  const hat=[...st.haben].map(k=>V.find(v=>v[0]===k)[1]);
+  const ring2=$('#ring2');ringBauen(ring2);ringFaerben(ring2,true);zaehle($('#anz2'),st.haben.size);
+  $('#rl').textContent=fehlt.length===0?'Alle zehn Bereiche sind belegt. Jetzt lohnt der Blick auf die Details: Summen, Laufzeiten, Beiträge.':
+    `${st.haben.size} von 10 Bereichen sind belegt. ${fehlt.length} sind offen, die wichtigsten drei stehen unten.`;
+  $('#pkt').innerHTML=top.map((v,i)=>`<div class="pk" style="animation-delay:${i*.15}s"><div class="n">${i+1}</div><div><b>${v[1]}</b><span>${v[2]}</span></div></div>`).join('')||'';
+  let u='<b>Das legst du bereit</b><ul>';
+  if(hat.length)u+=`<li>Versicherungsschein oder Foto der Police für: ${hat.join(', ')}</li>`;
+  u+='<li>Eine Gehaltsabrechnung und dein letzter Rentenbescheid, wenn du ihn hast</li><li>Fünf Minuten Ruhe, mehr ist für den Anfang nicht nötig</li></ul>';
+  if(alt>=2&&hat.length)u+=`<p style="margin:10px 0 0">Deine bestehenden Verträge sind schon länger nicht geprüft worden. Genau dort verstecken sich oft Lücken und veraltete Tarife.</p>`;
+  $('#unterl').innerHTML=u;
+  const luecken=top.map(v=>v[1]).join(', ');
+  waLink(`Hallo Eduard, ich habe deinen Vertrags-Check gemacht (${st.haben.size} von 10 Bereichen belegt).`+(luecken?` Am wichtigsten wäre mir: ${luecken}.`:'')+` Ich möchte meine Verträge prüfen lassen. Ich bin einverstanden, dass du mich dazu per WhatsApp kontaktierst.`);
+  leistungen();
+  konfetti();
+}
+
+
+/* Leistungen, die in den Tarifen stecken (Stand 12/2026, Details und Ausnahmen in den Bedingungen) */
+const LEIST=[
+ {k:'unfall',t:'Unfall: Geld schon nach der Diagnose',p:'Generali Unfall',n:'Bei bestimmten Verletzungen wird die Invaliditätsleistung nach der ärztlichen Diagnose gezahlt. Du musst die Endfeststellung nicht abwarten.',b:['Die Leistungsart muss vereinbart sein','Ärztliches Attest innerhalb von 12 Monaten','Laut Produktbeschreibung bis 10.000 €']},
+ {k:'bu',t:'BU: Die Rente wächst mit',p:'Generali Berufsunfähigkeit',n:'Du kannst die versicherte Rente alle fünf Jahre erhöhen, ganz ohne neue Gesundheitsprüfung.',b:['Bis zum Alter von 50 Jahren','Maximale Erhöhung und Höchstrente je nach Tarif']},
+ {k:'recht',t:'Rechtsschutz: Rat holen, bevor es kracht',p:'ADVOCARD 360° Privat',n:'Bis zu 1.000 € pro Jahr für eine anwaltliche Beratung, auch ohne laufenden Streit.',b:['Drei Monate Sperrfrist','Nur im privaten Bereich','Vereinbarte Selbstbeteiligung fällt an']},
+ {k:'haft',t:'Haftpflicht Optimal: Zwei Extras',p:'Generali Privathaftpflicht',n:'Beschädigst du ein geliehenes Auto, werden Rückstufung und Kasko-Selbstbehalt ausgeglichen. Dazu kommt die Bestleistungs-Garantie: Der Schutz zieht nach, wenn ein Vergleichstarif mehr kann.',b:['Auto muss von Dritten unentgeltlich geliehen sein','Bestleistungs-Garantie nur fünf Jahre ab Vertragsbeginn und nur mit Nachweis des Vergleichstarifs','Versicherungssumme und Selbstbehalte bleiben maßgeblich']},
+ {k:'haus',t:'Hausrat Optimal XXL: Einfacher Diebstahl',p:'Generali Hausrat',n:'Schutz bei einfachem Diebstahl am Versicherungsort. Ein Einbruch ist dafür nicht nötig.',b:['Bis 5.000 €, Wertsachen bis 200 €','Fahrräder, Anhänger, Kinderwagen und Rollstühle sind ausgenommen']},
+ {k:'zahn',t:'Krankenzusatz: Gesundheitsgarantie',p:'Generali „Mein Plan"',n:'Du kannst deinen Schutz später erweitern, ohne erneute Gesundheitsprüfung und ohne Wartezeiten.',b:['Bis zum Alter von 49 Jahren, zu festgelegten Zeitpunkten','Kann bei der Antragstellung eingeschränkt oder ausgeschlossen sein']}
+];
+function leistungen(){
+  $('#leist').innerHTML=LEIST.map(l=>`<details><summary>${l.t}<span>${l.p}</span></summary><div class="inh">${st.haben.has(l.k)?'':'<span class="offen2">In deinem Ring noch offen</span><br>'}${l.n}<ul>${l.b.map(x=>'<li>'+x+'</li>').join('')}</ul></div></details>`).join('');
+}
+
+/* Startseite und Themen */
+const T=[
+ {id:'absichern',i:'🛡️',t:'Absichern',k:'Haftpflicht, Hausrat, Unfall',lead:'Die Basis, damit ein Missgeschick nicht zum Problem wird.',p:['Ein Schaden, den du jemandem zufügst, kann sehr teuer werden. Die Privathaftpflicht ist deshalb die Basis.','Hausrat deckt, was in deinen vier Wänden steht, bei Feuer, Wasser oder Einbruch.','Die meisten Unfälle passieren in der Freizeit, und dort greift die gesetzliche Absicherung nicht.'],l:['haft','haus','unfall']},
+ {id:'gesundheit',i:'🦷',t:'Gesundheit',k:'Zahn, Krankenzusatz, Pflege',lead:'Was die gesetzliche Kasse zahlt, und was bei dir bleibt.',p:['Beim Zahnersatz zahlt die Kasse nur einen Festzuschuss. Den Rest zahlst du.','Pflege kostet oft mehr, als die Pflegeversicherung übernimmt.','Zusatzschutz abzuschließen ist am einfachsten, solange du gesund bist.'],l:['zahn']},
+ {id:'arbeitskraft',i:'💼',t:'Arbeitskraft',k:'Berufsunfähigkeit, Selbstständige',lead:'Dein Einkommen ist dein größtes Vermögen. Schütze es.',p:['Ohne BU-Schutz bleibt oft nur die gesetzliche Erwerbsminderungsrente. Sie liegt deutlich unter einem Gehalt.','Als Selbstständiger fehlt dir der Rückhalt eines Arbeitgebers, deshalb zählt der eigene Schutz doppelt.','Je früher und gesünder du abschließt, desto einfacher ist es.'],l:['bu']},
+ {id:'rente',i:'🏖️',t:'Rente und Vorsorge',k:'Lücke, Kaufkraft, Förderung',lead:'Wie viel bleibt dir später wirklich zum Leben?',p:['Die gesetzliche Rente ersetzt nur einen Teil deines letzten Einkommens. Wie groß deine Lücke ist, zeigt eine Rechnung mit deinen Zahlen.','Geld verliert still an Kaufkraft: Bei 2 % Inflation sind aus 100 € nach 20 Jahren rund 67 € Kaufkraft geworden. Beispielrechnung, keine Prognose.','Nutzt du alle staatlichen Förderungen und Steuervorteile? Das lohnt eine Prüfung.'],l:[]},
+ {id:'bauen',i:'🏠',t:'Haus und Bauen',k:'Finanzierung, Bausparen, Schutz',lead:'Vor der größten Entscheidung lohnt der ruhige Blick.',p:['Bei der Finanzierung zählen Zinsen, Laufzeit und Förderung. Vor der Unterschrift lohnt der Vergleich.','Haus, Hausrat und Haftpflicht gehören zusammen gedacht.','Bausparen kann je nach Lage Zinssicherheit schaffen. Ob es zu dir passt, hängt von deinem Plan ab.'],l:['haus']},
+ {id:'familie',i:'👨‍👩‍👧',t:'Familie und Kinder',k:'Absichern, vorsorgen, planen',lead:'Wenn ein Kind kommt, ändert sich fast alles.',p:['Einkommen, Risiken und Ziele verschieben sich. Dann ist der richtige Zeitpunkt für einen frischen Blick auf alles.','Die ersten Bausteine sind meist die Absicherung der Eltern und der Unfallschutz für die Kinder.','Früh für Kinder vorzusorgen nutzt die Zeit. Auch kleine Beträge können sich über Jahre aufbauen.'],l:['unfall','bu']}
+];
+$('#kacheln').innerHTML=T.map(x=>`<button class="kachel" data-t="${x.id}"><i>${x.i}</i><b>${x.t}</b><span>${x.k}</span></button>`).join('');
+function thema(id){
+  const x=T.find(y=>y.id===id);if(!x)return;
+  const lz=LEIST.filter(l=>x.l.includes(l.k));
+  $('#thema').innerHTML=`<button class="zurueck" data-home>← Startseite</button><h2>${x.t}</h2><p class="lead">${x.lead}</p>
+   <div class="punkte">${x.p.map((q,i)=>`<div style="animation-delay:${i*.12}s">${q}</div>`).join('')}</div>
+   ${lz.length?`<div class="best"><h3>Das steckt drin</h3><div>${lz.map(l=>`<details><summary>${l.t}<span>${l.p}</span></summary><div class="inh">${l.n}<ul>${l.b.map(b=>'<li>'+b+'</li>').join('')}</ul></div></details>`).join('')}</div><small>Stand 12/2026. Alles je nach vereinbartem Tarif, mit Grenzen und Ausnahmen. Verbindlich sind allein die Versicherungsbedingungen.</small></div>`:''}
+   <div class="cta thema-cta"><h2>Wollen wir kurz drüber sprechen?</h2><p>Schreib mir, ich melde mich persönlich bei dir.</p><a class="btn" id="wa2" href="#">Per WhatsApp an Eduard</a>
+   <small>Mit dem Absenden stimmst du zu, dass ich dich zu deiner Anfrage per WhatsApp kontaktiere. Du kannst jederzeit „Stopp“ schreiben.</small>
+   <div class="kontakt">Oder ruf an: <a href="tel:+4915123542547">01512 3542547</a></div></div>
+   <button class="ghost" style="width:100%" data-go="0">Oder mach den Vertrags-Check</button>`;
+  waLink(`Hallo Eduard, mich interessiert das Thema „${x.t}“. Ich möchte mich dazu beraten lassen. Ich bin einverstanden, dass du mich dazu per WhatsApp kontaktierst.`,$('#wa2'));
+  show('thema');
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-t]');if(t){thema(t.dataset.t);return}
+  if(e.target.closest('[data-home]'))show('home');
+  if(e.target.closest('#tocheck'))go(0);
+});
+
+/* Konfetti, kurz und nur ohne reduzierte Bewegung */
+function konfetti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const c=$('#konf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const f=['#E3BD4B','#B8901F','#F1E3B0','#17233A','#2F7A4B'];
+  const p=Array.from({length:110},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,r:4+Math.random()*5,v:2+Math.random()*3.5,w:(Math.random()-.5)*2,c:f[Math.random()*f.length|0],a:Math.random()*6}));
+  let t0=null;
+  (function s(t){t0=t0||t;x.clearRect(0,0,c.width,c.height);
+    p.forEach(q=>{q.y+=q.v;q.x+=q.w+Math.sin(q.a+=.08);x.fillStyle=q.c;x.fillRect(q.x,q.y,q.r,q.r*.6)});
+    if(t-t0<2600)requestAnimationFrame(s);else x.clearRect(0,0,c.width,c.height)})(0);
+}
+show('home');
+</script>
+</body>
+</html>

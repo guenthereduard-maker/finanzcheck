@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dein Finanz-Check</title>
+<meta name="claude:search" content="Interaktiver Finanz-Check auf Deutsch mit drei Teilen: ein Quiz mit sechs Fragen und einem Ergebnis-Typ, ein Wegweiser nach Lebenslage und vier Rechner (Krankenkasse, Kaufkraft, Sparen, Einkommensausfall). Mobil gestaltet in Gold und Tinte, mit Kontaktknopf für WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: eine schmale Spalte, oben Name, darunter drei Reiter */
+:root{--bg:#FFFBF4;--paper:#fff;--ink:#2E2A24;--mute:#6A6255;--line:#EADFC2;--gold:#C5A526;--goldsoft:#F3E7B5;--ok:#3C6E47;--f-d:"Lora",Georgia,serif;--f-b:"Source Sans 3",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17150F;--paper:#221F17;--ink:#F2EBDA;--mute:#B2A88F;--line:#3A3526;--gold:#D9B93A;--goldsoft:#3A3418;--ok:#86C494;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17150F;--paper:#221F17;--ink:#F2EBDA;--mute:#B2A88F;--line:#3A3526;--gold:#D9B93A;--goldsoft:#3A3418;--ok:#86C494;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 var(--f-b);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--f-d);line-height:1.15;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 40px}
+</style>
+</head>
+<body>
+<style>
+.top{padding:22px 0 8px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:15px;color:var(--mute)}
+.top b{color:var(--ink);font-size:17px}
+.hero{padding:10px 0 18px}
+.hero h1{font-size:38px}
+.hero p{margin:10px 0 0;color:var(--mute);max-width:46ch}
+.tabs{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;padding:12px 6px;border:2px solid var(--line);border-radius:14px;background:var(--paper);font-weight:700;font-size:16px;line-height:1.2}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+section.pane{padding:22px 0}
+.pane[hidden]{display:none}
+</style>
+<div class="wrap">
+  <div class="top"><b>Eduard Günther</b><a href="index.html" style="color:inherit">Zurück zum Check</a></div>
+  <header class="hero">
+    <h1>Dein Finanz-Check</h1>
+    <p>Drei Wege, dein Geld besser zu verstehen. Ohne Anmeldung, ohne Datenspeicherung. Nichts verlässt dein Handy, bis du mir schreibst.</p>
+  </header>
+  <div class="tabs" role="tablist" aria-label="Bereiche">
+    <button role="tab" id="t-quiz" aria-selected="true" aria-controls="p-quiz">Typ-Quiz</button>
+    <button role="tab" id="t-lage" aria-selected="false" aria-controls="p-lage">Meine Lage</button>
+    <button role="tab" id="t-rech" aria-selected="false" aria-controls="p-rech">Rechner</button>
+  </div>
+
+<style>
+.card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:22px}
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:18px}
+.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.qn{font-size:15px;color:var(--mute);margin-bottom:6px}
+.q h2{font-size:26px;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);font-size:18px;line-height:1.3}
+.opt:hover,.opt:active{border-color:var(--gold)}
+.res h2{font-size:32px}
+.res .tag{display:inline-block;font-weight:700;font-size:15px;background:var(--goldsoft);padding:4px 12px;border-radius:99px;margin-bottom:12px}
+.res ul{padding-left:20px;margin:14px 0}
+.res li{margin:8px 0}
+.res h3{font-size:20px;margin-top:20px}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;padding:14px 22px;border-radius:99px;border:0;margin-top:14px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink);margin-left:8px}
+.small{font-size:14px;color:var(--mute);margin-top:12px}
+</style>
+  <section class="pane" id="p-quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <div class="card" id="quiz"></div>
+  </section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{padding:10px 16px;border:2px solid var(--line);border-radius:99px;background:var(--paper);font-weight:600;font-size:16px}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#2E2A24}
+.lage h2{font-size:28px}
+.lage .lead{color:var(--mute);margin:6px 0 14px}
+.lage h3{font-size:19px;margin:18px 0 6px}
+.lage ol,.lage ul{margin:0;padding-left:22px}
+.lage li{margin:8px 0}
+.later{background:var(--goldsoft);border-radius:14px;padding:12px 16px;margin-top:16px;font-size:16px}
+</style>
+  <section class="pane" id="p-lage" role="tabpanel" aria-labelledby="t-lage" hidden>
+    <p style="margin-top:0">Tippe an, was gerade bei dir los ist.</p>
+    <div class="chips" id="chips"></div>
+    <div class="card lage" id="lage"></div>
+  </section>
+
+<style>
+.rech{display:grid;gap:16px}
+.rech h2{font-size:24px;margin-bottom:4px}
+.rech .sub{color:var(--mute);font-size:16px;margin:0 0 14px}
+.fld{margin:14px 0}
+.fld label{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:16px}
+.fld output{font-variant-numeric:tabular-nums;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--gold);height:34px;margin:2px 0 0}
+.big{background:var(--goldsoft);border-radius:16px;padding:14px 16px;margin-top:14px}
+.big b{font-family:var(--f-d);font-size:34px;font-variant-numeric:tabular-nums;display:block;line-height:1.1}
+.big span{font-size:16px}
+.wink{margin:10px 0 0;font-size:16px;font-style:italic;color:var(--mute)}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;padding:9px 4px;border:2px solid var(--line);border-radius:10px;background:var(--bg);font-weight:600;font-size:15px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+  <section class="pane" id="p-rech" role="tabpanel" aria-labelledby="t-rech" hidden>
+    <div class="rech">
+      <div class="card">
+        <h2>Krankenkasse</h2>
+        <p class="sub">Was ein anderer Zusatzbeitrag im Jahr für dich ausmacht.</p>
+        <div class="fld"><label for="k-b">Monatliches Brutto <output id="k-bo"></output></label><input id="k-b" type="range" min="1500" max="8000" step="100" value="4000"></div>
+        <div class="fld"><label for="k-d">Zusatzbeitrag-Unterschied <output id="k-do"></output></label><input id="k-d" type="range" min="0.2" max="3" step="0.1" value="2"></div>
+        <div class="big"><b id="k-r"></b><span id="k-s"></span></div>
+        <p class="wink" id="k-w"></p>
+        <p class="small">Beispielrechnung, keine Wechselempfehlung. Der Zusatzbeitrag wird grundsätzlich hälftig mit dem Arbeitgeber getragen und nur bis zur Beitragsbemessungsgrenze berechnet (Stand 2026: 5.812,50 € im Monat). Leistungen und Fristen der Kasse zählen mehr als der Beitrag allein.</p>
+      </div>
+      <div class="card">
+        <h2>Kaufkraft</h2>
+        <p class="sub">Was dein Geld später noch kaufen kann, wenn es nur herumliegt.</p>
+        <div class="fld"><label for="p-b">Betrag heute <output id="p-bo"></output></label><input id="p-b" type="range" min="1000" max="100000" step="1000" value="10000"></div>
+        <div class="fld"><label for="p-j">Jahre <output id="p-jo"></output></label><input id="p-j" type="range" min="1" max="40" step="1" value="20"></div>
+        <div class="fld"><label>Teuerung pro Jahr</label><div class="seg" id="p-t"><button aria-pressed="false" data-v="1">1 %</button><button aria-pressed="true" data-v="2">2 %</button><button aria-pressed="false" data-v="3">3 %</button></div></div>
+        <div class="big"><b id="p-r"></b><span id="p-s"></span></div>
+        <p class="wink" id="p-w"></p>
+        <p class="small">Annahme zur Veranschaulichung, keine Prognose. Wie stark die Preise tatsächlich steigen, weiß niemand.</p>
+      </div>
+      <div class="card">
+        <h2>Sparen</h2>
+        <p class="sub">Was regelmäßig zurückgelegtes Geld ergeben kann.</p>
+        <div class="fld"><label for="s-r">Pro Monat <output id="s-ro"></output></label><input id="s-r" type="range" min="25" max="1000" step="25" value="100"></div>
+        <div class="fld"><label for="s-j">Jahre <output id="s-jo"></output></label><input id="s-j" type="range" min="1" max="40" step="1" value="20"></div>
+        <div class="fld"><label>Angenommene Wertentwicklung pro Jahr</label><div class="seg" id="s-t"><button aria-pressed="false" data-v="0">0 %</button><button aria-pressed="true" data-v="3">3 %</button><button aria-pressed="false" data-v="5">5 %</button></div></div>
+        <div class="big"><b id="s-e"></b><span id="s-s"></span></div>
+        <p class="wink" id="s-w"></p>
+        <p class="small">Rechenbeispiel mit gleichbleibender Annahme, vor Kosten und Steuern, keine Prognose und keine Zusage. Bei Geldanlagen kann der Wert schwanken, auch unter die Einzahlungen.</p>
+      </div>
+      <div class="card">
+        <h2>Wenn das Einkommen ausfällt</h2>
+        <p class="sub">Wie lange deine Rücklage trägt, wenn nichts mehr hereinkommt.</p>
+        <div class="fld"><label for="a-a">Ausgaben pro Monat <output id="a-ao"></output></label><input id="a-a" type="range" min="800" max="5000" step="100" value="2200"></div>
+        <div class="fld"><label for="a-r">Rücklage <output id="a-ro"></output></label><input id="a-r" type="range" min="0" max="50000" step="500" value="4000"></div>
+        <div class="big"><b id="a-m"></b><span id="a-s"></span></div>
+        <p class="wink" id="a-w"></p>
+        <p class="small">Vereinfachte Rechnung ohne Krankengeld, Arbeitslosengeld oder andere Leistungen, die im Einzelfall greifen können.</p>
+      </div>
+    </div>
+  </section>
+
+<style>
+.cta{margin-top:8px;text-align:center}
+.cta h2{font-size:26px}
+.cta p{color:var(--mute);margin:8px 0 0}
+.legal{margin-top:26px;font-size:13px;line-height:1.45;color:var(--mute)}
+</style>
+  <div class="card cta">
+    <h2>Fragen? Schreib mir.</h2>
+    <p>Wir schauen in Ruhe drauf. Unverbindlich, ohne Abschlusszwang.</p>
+    <a class="btn" id="wa" href="#">Per WhatsApp schreiben</a>
+    <p class="small">Oder ruf an: 01512 3542547 · Eduard.Guenther@dvag.de</p>
+  </div>
+  <p class="legal">Eduard Günther, Büro für Deutsche Vermögensberatung, Essener Str. 104, 46236 Bottrop. Im Versicherungsbereich gebundener Vermittler gemäß § 34d Abs. 7 GewO auf Provisionsbasis, tätig für Generali Deutschland Lebensversicherung, Generali Deutschland Versicherung, Generali Deutschland Krankenversicherung und ADVOCARD Rechtsschutzversicherung. Registernummer nach § 34d GewO: D-Q7VO-BWIG6-92, www.vermittlerregister.info. Datenschutz: www.datenschutz.dvag. Allgemeine Information, keine individuelle Beratung und kein Angebot. Kapitalanlagen können im Wert schwanken. Alle Rechenbeispiele sind Veranschaulichungen.</p>
+</div>
+
+<script>
+const NR='4915123542547';
+const wa=(t)=>'https://wa.me/'+NR+'?text='+encodeURIComponent(t);
+const $=s=>document.querySelector(s);
+const eur=n=>Math.round(n).toLocaleString('de-DE')+' €';
+$('#wa').href=wa('Hallo Eduard, ich habe deinen Finanz-Check gesehen und hätte eine Frage.');
+
+/* Reiter */
+const tabs=['quiz','lage','rech'];
+tabs.forEach(k=>$('#t-'+k).addEventListener('click',()=>{
+  tabs.forEach(j=>{$('#t-'+j).setAttribute('aria-selected',j===k);$('#p-'+j).hidden=j!==k});
+  window.scrollTo({top:0});
+}));
+
+/* Quiz */
+const Q=[
+ {t:'Du fällst morgen ein halbes Jahr aus. Dein Konto sagt:',o:['Dann wird es eng.','Ein paar Monate halte ich durch.','Ist geregelt: Rücklage und Absicherung stehen.'],tip:'Rechne durch, wovon du bei Krankheit oder Berufsunfähigkeit leben würdest. Reichen Krankengeld und Rücklage, und wie lange?'},
+ {t:'Dein Fahrrad rollt in ein fremdes Auto. Wer zahlt?',o:['Ich, aus eigener Tasche.','Müsste ich nachschauen.','Meine Privathaftpflicht.'],tip:'Schau nach, ob du eine Privathaftpflicht hast und wie hoch die Deckung ist. Ein Missgeschick kann sonst sehr teuer werden.'},
+ {t:'Wie viel Rente bekommst du später im Monat?',o:['Keine Ahnung.','Grob geschätzt.','Ich kenne meine Rentenauskunft.'],tip:'Hol dir deine Renteninformation und vergleiche sie mit dem, was du später im Monat brauchst. Der Unterschied ist deine Lücke.'},
+ {t:'Wie viele Monatsausgaben liegen auf der hohen Kante?',o:['Weniger als eine.','Etwa zwei bis drei.','Drei bis sechs, auf einem eigenen Konto.'],tip:'Eine Rücklage für Unerwartetes gibt dir Ruhe. Lege fest, wie viele Monate du abdecken willst, und baue sie Schritt für Schritt auf.'},
+ {t:'Deine Versicherungen sind:',o:['Irgendwo in einer Schublade.','Grob im Kopf.','Mit Übersicht, Beiträgen und Laufzeiten sortiert.'],tip:'Mach eine Liste: Was hast du, was kostet es, wann kannst du kündigen? Oft wird dabei sichtbar, was fehlt und was doppelt ist.'},
+ {t:'Geld, das du gerade nicht brauchst:',o:['Liegt auf dem Girokonto.','Liegt auf Tagesgeld oder Sparbuch.','Hat einen Plan mit Ziel und Zeitraum.'],tip:'Gib deinem Geld einen Zweck und einen Zeitraum. Erst dann lässt sich sagen, welche Form dazu passt. Bei Anlagen kann der Wert schwanken.'}
+];
+const TYPES=[
+ {max:4,n:'Der Optimist',d:'Du lebst nach dem Motto „Wird schon“. Sympathisch, und bisher hat es ja geklappt. Ein Plan würde dir trotzdem gut stehen.'},
+ {max:8,n:'Der Fast-Fertige',d:'Das Meiste hast du im Blick, ein paar Stellen sind noch offen. Mit wenig Aufwand wird daraus ein rundes Bild.'},
+ {max:12,n:'Der Planer',d:'Respekt, du hast Ordnung in deinen Finanzen. Es lohnt sich, sie ab und zu gegen deine Lebenslage zu prüfen.'}
+];
+let qi=0,ans=[];
+function drawQ(){
+  const el=$('#quiz');
+  if(qi>=Q.length)return drawR();
+  const q=Q[qi];
+  el.innerHTML='<div class="prog"><i style="width:'+(qi/Q.length*100)+'%"></i></div><div class="q"><div class="qn">Frage '+(qi+1)+' von '+Q.length+'</div><h2>'+q.t+'</h2><div class="opts">'+q.o.map((o,i)=>'<button class="opt" data-i="'+i+'">'+o+'</button>').join('')+'</div></div>';
+  el.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{ans.push(+b.dataset.i);qi++;drawQ()}));
+}
+function drawR(){
+  const sum=ans.reduce((a,b)=>a+b,0);
+  const ty=TYPES.find(t=>sum<=t.max);
+  const open=ans.map((v,i)=>({v,i})).filter(x=>x.v<2).sort((a,b)=>a.v-b.v).slice(0,3);
+  const tips=open.length?open.map(x=>'<li>'+Q[x.i].tip+'</li>').join(''):'<li>Alles abgehakt. Prüfe einmal im Jahr, ob deine Absicherung noch zu deiner Lebenslage passt.</li>';
+  $('#quiz').innerHTML='<div class="res"><span class="tag">Dein Ergebnis: '+sum+' von 12 Punkten</span><h2>'+ty.n+'</h2><p>'+ty.d+'</p><h3>Hier lohnt sich ein Blick</h3><ul>'+tips+'</ul><a class="btn" href="'+wa('Hallo Eduard, mein Ergebnis im Finanz-Check: '+ty.n+' ('+sum+' von 12). Ich würde gern darüber sprechen.')+'">Ergebnis mit Eduard besprechen</a><button class="btn alt" id="again">Nochmal</button><p class="small">Das Quiz bleibt auf deinem Handy. Es ist eine Orientierung und keine Beratung.</p></div>';
+  $('#again').addEventListener('click',()=>{qi=0;ans=[];drawQ()});
+}
+drawQ();
+
+/* Lebenslagen */
+const L=[
+ {k:'Erster Job',lead:'Du verdienst zum ersten Mal eigenes Geld. Jetzt legst du die Basis.',now:['Privathaftpflicht, falls noch nicht vorhanden','Berufsunfähigkeit früh prüfen: Gesundheit und Beitrag sind jetzt am günstigsten','Kleine Rücklage anlegen und einen Sparplan starten'],later:'Große Anlageentscheidungen. Erst Basis, dann Ziele.'},
+ {k:'Kind kommt',lead:'Plötzlich zählt jede Entscheidung für mehr als eine Person.',now:['Absicherung der Einkommen: Risikoleben und Berufsunfähigkeit prüfen','Privathaftpflicht mit Kindern im Blick, Unfallschutz fürs Kind','Elterngeld, Familienleistungen und Krankenversicherung klären'],later:'Langfristige Vorsorge fürs Kind, sobald der Alltag sich eingespielt hat.'},
+ {k:'Haus bauen oder kaufen',lead:'Die größte Entscheidung braucht eine ehrliche Rechnung.',now:['Wie viel Rate trägt dein Budget wirklich, auch bei Zinsänderung?','Nebenkosten und Rücklage für Unerwartetes einplanen','Wohngebäude, Hausrat und Absicherung der Familie abstimmen'],later:'Solar, Speicher und Ausbau, wenn die Finanzierung steht.'},
+ {k:'Selbstständig werden',lead:'Freiheit, aber auch: Du bist dein eigener Arbeitgeber.',now:['Einkommensausfall absichern, es gibt kein Gehalt im Krankheitsfall','Kranken- und Altersvorsorge neu aufstellen','Rücklage für Steuern und schwache Monate'],later:'Optimierung von Betriebsversicherungen, wenn das Geschäft läuft.'},
+ {k:'Zusammenziehen oder Heirat',lead:'Zwei Haushalte werden einer. Gut, jetzt einmal Ordnung zu machen.',now:['Doppelte Verträge finden: Hausrat, Haftpflicht, Rechtsschutz','Einkommen und Verantwortung füreinander absichern','Gemeinsame Rücklage und ein gemeinsames Ziel festlegen'],later:'Detailfragen zu Erbe und Vollmachten, sobald das Wichtigste steht.'},
+ {k:'Rente rückt näher',lead:'Jetzt wird aus Vorsorge ein konkreter Monatsbetrag.',now:['Renteninformation holen: Was kommt wirklich im Monat an?','Lücke zu deinen Ausgaben berechnen','Gesundheit und Pflege im Alter mitdenken'],later:'Neue Risiken am Markt. Jetzt zählt Planbarkeit.'}
+];
+$('#chips').innerHTML=L.map((l,i)=>'<button class="chip" aria-pressed="false" data-i="'+i+'">'+l.k+'</button>').join('');
+function showL(i){
+  const l=L[i];
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.i===i));
+  $('#lage').innerHTML='<h2>'+l.k+'</h2><p class="lead">'+l.lead+'</p><h3>Jetzt wichtig</h3><ol>'+l.now.map(x=>'<li>'+x+'</li>').join('')+'</ol><div class="later"><b>Kann warten:</b> '+l.later+'</div><a class="btn" href="'+wa('Hallo Eduard, bei mir ist gerade dieses Thema dran: '+l.k+'. Können wir kurz sprechen?')+'">Dazu mit Eduard sprechen</a><p class="small">Allgemeine Orientierung, keine individuelle Beratung.</p>';
+}
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>showL(+c.dataset.i)));
+showL(0);
+
+/* Rechner */
+const num=id=>+$(id).value;
+const seg=(sel,fn)=>{document.querySelectorAll(sel+' button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll(sel+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn()}))};
+const segv=sel=>+document.querySelector(sel+' [aria-pressed="true"]').dataset.v;
+function kk(){
+  const b=num('#k-b'),d=num('#k-d'),eff=Math.min(b,5812.5);
+  const m=eff*d/100/2,y=m*12;
+  $('#k-bo').textContent=eur(b);$('#k-do').textContent=d.toFixed(1).replace('.',',')+' Prozentpunkte';
+  $('#k-r').textContent=eur(y)+' im Jahr';$('#k-s').textContent=eur(m)+' im Monat, dein Anteil';
+  $('#k-w').textContent=y>=400?'Das ist ein Wochenende zu zweit. Prüfe aber zuerst die Leistungen.':'Kleiner Betrag. Hier entscheidet eher der Service als der Preis.';
+}
+function pk(){
+  const b=num('#p-b'),j=num('#p-j'),t=segv('#p-t')/100,w=b/Math.pow(1+t,j);
+  $('#p-bo').textContent=eur(b);$('#p-jo').textContent=j+' Jahre';
+  $('#p-r').textContent='≈ '+eur(w);$('#p-s').textContent='so viel kaufst du später mit dem, was heute '+eur(b)+' kauft';
+  $('#p-w').textContent=w<b*0.6?'Das Geld ist noch da. Es hat nur den Mut verloren.':'Das Geld schläft ruhig. Preise leider nicht.';
+}
+function sp(){
+  const r=num('#s-r'),j=num('#s-j'),p=segv('#s-t')/100,n=j*12,i=p/12;
+  const ein=r*n,end=i===0?ein:r*((Math.pow(1+i,n)-1)/i);
+  $('#s-ro').textContent=eur(r);$('#s-jo').textContent=j+' Jahre';
+  $('#s-e').textContent='≈ '+eur(end);$('#s-s').textContent='bei '+eur(ein)+' Einzahlung, angenommen '+(p*100)+' % pro Jahr';
+  $('#s-w').textContent=p===0?'Ohne Wertentwicklung bleibt es ehrliches Zusammenlegen. Auch das ist ein Anfang.':'Die Zeit arbeitet mit. Sie verlangt nur Geduld und keine Panik im Tief.';
+}
+function au(){
+  const a=num('#a-a'),r=num('#a-r'),m=r/a;
+  $('#a-ao').textContent=eur(a);$('#a-ro').textContent=eur(r);
+  $('#a-m').textContent=m.toFixed(1).replace('.',',')+' Monate';$('#a-s').textContent='trägt deine Rücklage, wenn nichts hereinkommt';
+  $('#a-w').textContent=m<3?'Das reicht für einen langen Urlaub, aber nicht für eine Krise.':(m<6?'Solide Basis. Bei einem langen Ausfall wird es knapp.':'Das ist eine echte Pufferzone. Gut gemacht.');
+}
+['#k-b','#k-d'].forEach(s=>$(s).addEventListener('input',kk));
+['#p-b','#p-j'].forEach(s=>$(s).addEventListener('input',pk));
+['#s-r','#s-j'].forEach(s=>$(s).addEventListener('input',sp));
+['#a-a','#a-r'].forEach(s=>$(s).addEventListener('input',au));
+seg('#p-t',pk);seg('#s-t',sp);kk();pk();sp();au();
+</script>
+</body>
+</html>
