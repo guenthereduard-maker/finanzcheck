@@ -12,10 +12,12 @@
 <title>Dein Vertrags-Check</title>
 <meta name="claude:search" content="Interaktiver Vertrags-Check auf Deutsch in sechs Schritten: Absicherungs-Ring mit zehn Verträgen, Lebenslagen, Was wäre wenn, Kaufkraft-Rechner und ein persönliches Prüf-Paket mit WhatsApp-Kontakt zu Eduard Günther, Finanzberater der DVAG in Bottrop.">
 <script>document.documentElement.className="js"</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Lora";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/lora-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Lora";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/lora-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-700-normal.woff2) format("woff2")}
 :root{--bg:#F5EFE3;--paper:#FFFDF8;--ink:#17233A;--mute:#5E6679;--line:#E2D8C2;--gold:#B8901F;--goldsoft:#F1E3B0;--ok:#2F7A4B;--warn:#B5521B;--f-d:"Lora",Georgia,serif;--f-b:"Source Sans 3",system-ui,sans-serif;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#0C1424;--paper:#16223A;--ink:#EEF1F7;--mute:#9EA9C2;--line:#2A3858;--gold:#E3BD4B;--goldsoft:#3A3318;--ok:#7BD196;--warn:#F0A06A;color-scheme:dark}}
 *{box-sizing:border-box}
@@ -47,10 +49,10 @@ h2{font-size:29px;margin-bottom:8px}
 
 /* Schritt 0: Wem glauben Sie? */
 .orbit{position:relative;height:330px;margin:6px 0 10px}
-.du{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 22px var(--f-d);text-align:center;line-height:1.1;box-shadow:0 0 0 0 var(--gold);animation:puls 2.6s 2.6s infinite}
+.du{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 22px var(--f-d);text-align:center;line-height:1.1;box-shadow:0 0 0 0 var(--gold)}
 .du small{display:block;font:600 12px var(--f-b);opacity:.8}
 @keyframes puls{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 60%,transparent)}100%{box-shadow:0 0 0 34px transparent}}
-.blase{position:absolute;padding:9px 13px;border-radius:16px;background:var(--paper);border:2px solid var(--line);font-size:15px;font-weight:600;line-height:1.2;opacity:0;transform:scale(.6);animation:pop .55s cubic-bezier(.3,1.5,.5,1) forwards;max-width:46%}
+.blase{position:absolute;padding:9px 13px;border-radius:16px;background:var(--paper);border:2px solid var(--line);font-size:15px;font-weight:600;line-height:1.2;opacity:0;transform:translateY(10px);animation:pop .8s cubic-bezier(.2,.8,.2,1) forwards;max-width:46%}
 .blase em{display:block;font:600 11px var(--f-b);color:var(--gold);font-style:normal;margin-bottom:2px;letter-spacing:.02em}
 .b1{left:0;top:8px;animation-delay:.3s}.b2{right:0;top:30px;animation-delay:.9s}.b3{left:2px;bottom:18px;animation-delay:1.5s}.b4{right:0;bottom:2px;animation-delay:2.1s}
 @keyframes pop{to{opacity:1;transform:none}}
@@ -60,7 +62,7 @@ h2{font-size:29px;margin-bottom:8px}
 .ringbox svg{width:100%;height:100%;transform:rotate(0)}
 .arc{fill:none;stroke:var(--line);stroke-width:13;stroke-linecap:round;transition:stroke .45s,stroke-width .45s,opacity .45s}
 .arc.on{stroke:var(--gold);stroke-width:17}
-.arc.luecke{stroke:var(--warn);opacity:.9;stroke-dasharray:5 11;animation:blink 1.6s infinite}
+.arc.luecke{stroke:var(--warn);opacity:.9;stroke-dasharray:5 11;animation:blink 3s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
 .mitte{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
 .mitte b{font:700 56px/1 var(--f-d)}
@@ -76,7 +78,8 @@ h2{font-size:29px;margin-bottom:8px}
 /* Was wäre wenn */
 .szen{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .szen .chip{flex-direction:column;align-items:flex-start;gap:4px}
-.szen .chip b{font-size:25px;line-height:1}
+.szen .chip b{font-size:26px;line-height:1;color:var(--gold)}
+.szen .chip[aria-pressed="true"] b{color:var(--gold)}
 .szen .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .antwort{margin-top:14px;padding:18px;border-radius:20px;background:var(--paper);border:2px solid var(--line);animation:rein .4s}
 .antwort .st{display:inline-block;font-weight:700;font-size:14px;border-radius:99px;padding:3px 12px;margin-bottom:8px}
@@ -86,7 +89,7 @@ h2{font-size:29px;margin-bottom:8px}
 
 /* Kaufkraft */
 .muenze{display:grid;place-items:center;height:190px;margin:4px 0 10px}
-.muenze div{width:var(--d,160px);height:var(--d,160px);border-radius:50%;background:radial-gradient(circle at 32% 28%,#F6E39A,var(--gold) 55%,#8A6A12);display:grid;place-items:center;font:700 calc(var(--d,160px)*.26) var(--f-d);color:#2A1F05;transition:all .5s cubic-bezier(.3,1.2,.5,1);box-shadow:0 8px 24px #0003}
+.muenze div{width:var(--d,160px);height:var(--d,160px);border-radius:50%;background:var(--gold);display:grid;place-items:center;font:700 calc(var(--d,160px)*.26) var(--f-d);color:#2A1F05;transition:all .5s cubic-bezier(.3,1.2,.5,1);}
 .zahl{text-align:center;font-size:19px}
 .zahl b{font-family:var(--f-d);font-size:30px}
 input[type=range]{width:100%;accent-color:var(--gold);height:36px}
@@ -151,183 +154,173 @@ input[type=range]{width:100%;accent-color:var(--gold);height:36px}
 .thema-cta .btn{width:100%}
 .thema-cta .ghost{width:100%;margin-top:9px}
 
-/* ===== Lebendige Startseite ===== */
-:root{--b1:rgba(184,144,31,.20);--b2:rgba(23,35,58,.09);--b3:rgba(47,122,75,.10)}
-@media (prefers-color-scheme:dark){:root{--b1:rgba(227,189,75,.13);--b2:rgba(90,130,210,.20);--b3:rgba(123,209,150,.08)}}
-.amb{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.amb i{position:absolute;width:75vmax;height:75vmax;border-radius:50%;will-change:transform}
-.amb i:nth-child(1){left:-25vmax;top:-30vmax;background:radial-gradient(circle,var(--b1),transparent 62%);animation:drift1 26s ease-in-out infinite alternate}
-.amb i:nth-child(2){right:-30vmax;top:25vh;background:radial-gradient(circle,var(--b2),transparent 62%);animation:drift2 32s ease-in-out infinite alternate}
-.amb i:nth-child(3){left:-10vmax;bottom:-40vmax;background:radial-gradient(circle,var(--b3),transparent 62%);animation:drift1 38s ease-in-out infinite alternate-reverse}
-@keyframes drift1{to{transform:translate(18vmax,14vmax) scale(1.15)}}
-@keyframes drift2{to{transform:translate(-16vmax,-12vmax) scale(.9)}}
-.amb b{position:absolute;bottom:-20px;width:var(--s);height:var(--s);border-radius:50%;background:var(--gold);opacity:0;animation:steig var(--t) linear var(--d) infinite}
-@keyframes steig{0%{transform:translate(0,0);opacity:0}12%{opacity:.5}85%{opacity:.35}100%{transform:translate(var(--x),-108vh);opacity:0}}
+/* ===== Ruhige Startseite ===== */
+:root{--b1:rgba(184,144,31,.13);--b2:rgba(23,35,58,.07)}
+@media (prefers-color-scheme:dark){:root{--b1:rgba(227,189,75,.09);--b2:rgba(90,130,210,.16)}}
+.amb{position:fixed;inset:-10vh 0;z-index:-1;overflow:hidden;pointer-events:none;transform:translateY(calc(var(--sy,0)*-.03px))}
+.amb i{position:absolute;width:80vmax;height:80vmax;border-radius:50%;will-change:transform}
+.amb i:nth-child(1){left:-30vmax;top:-34vmax;background:radial-gradient(circle,var(--b1),transparent 62%);animation:drift1 70s ease-in-out infinite alternate}
+.amb i:nth-child(2){right:-36vmax;top:20vh;background:radial-gradient(circle,var(--b2),transparent 62%);animation:drift2 90s ease-in-out infinite alternate}
+.amb i:nth-child(3){display:none}
+@keyframes drift1{to{transform:translate(12vmax,8vmax)}}
+@keyframes drift2{to{transform:translate(-10vmax,-8vmax)}}
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block}
+body{font-variant-numeric:lining-nums}
 
 body[data-v=home] .wrap{max-width:1040px;padding-bottom:110px}
 body[data-v=home] .top{padding-top:18px}
-.hero{display:grid;gap:8px;align-items:center;padding:6px 0 30px}
-.hero h1{font-size:clamp(42px,11.5vw,68px);line-height:1.02;letter-spacing:-.01em;margin-bottom:14px}
-.hero .big{font-size:clamp(18px,4.6vw,21px);max-width:30em;color:var(--mute);margin:0 0 20px}
-.hero-t>*{animation:rein .8s cubic-bezier(.2,.8,.2,1) both}
-.hero-t>*:nth-child(2){animation-delay:.12s}.hero-t>*:nth-child(3){animation-delay:.24s}.hero-t>*:nth-child(4){animation-delay:.36s}
+.hero{display:grid;gap:8px;align-items:center;padding:6px 0 34px}
+.hero h1{font-size:clamp(42px,11.5vw,68px);line-height:1.02;letter-spacing:-.012em;margin-bottom:16px}
+.hero .big{font-size:clamp(18px,4.6vw,21px);max-width:30em;color:var(--mute);margin:0 0 22px}
+.hero-t>*:not(h1){animation:rein 1s cubic-bezier(.2,.8,.2,1) both}
+.hero-t>*:nth-child(2){animation-delay:.5s}.hero-t>*:nth-child(3){animation-delay:.65s}.hero-t>*:nth-child(4){animation-delay:.8s}
+.wipe{animation:wipe 1.2s cubic-bezier(.65,0,.35,1) .1s both}
+@keyframes wipe{from{clip-path:inset(-.1em 100% -.1em 0)}to{clip-path:inset(-.1em -.1em -.1em -.1em)}}
+.js .rv:not(.in) .wipeh{clip-path:inset(-.1em 100% -.1em 0)}
+.rv.in .wipeh{animation:wipe 1.1s cubic-bezier(.65,0,.35,1) .1s both}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px}
-.btn.gold.pulse{position:relative;overflow:hidden;animation:atem 2.4s ease-in-out infinite}
-.btn.gold.pulse::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:glanz 3.6s ease-in-out 1.2s infinite}
-@keyframes atem{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 55%,transparent)}60%{box-shadow:0 0 0 16px transparent}}
-@keyframes glanz{0%{left:-60%}38%,100%{left:130%}}
+.hero-cta .btn{padding:0 18px;flex:1 1 auto;max-width:240px}
+.btn.gold:hover{filter:brightness(1.07)}
 .btn.line{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .btn.line:hover{background:var(--ink);color:var(--bg)}
-.fakten{display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;margin:18px 0 0;padding:0;font-size:15px;color:var(--mute)}
-.fakten li{display:flex;align-items:center;gap:7px}
-.fakten li::before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#17120A;font-weight:700;font-size:12px;animation:haken 5s ease-in-out infinite}
-.fakten li:nth-child(2)::before{animation-delay:.5s}.fakten li:nth-child(3)::before{animation-delay:1s}
-@keyframes haken{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.35)}}
+a.btn{font-weight:700}
+.fakten{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;margin:20px 0 0;padding:0;font-size:15px;color:var(--mute)}
+.fakten li{display:flex;align-items:center;gap:8px}
+.fakten li::before{content:"";width:16px;height:2px;background:var(--gold)}
 
-.heroring{position:relative;width:min(84vw,400px);aspect-ratio:1;margin:8px auto 0}
-.heroring svg{position:absolute;inset:9%;width:82%;height:82%}
-.heroring .arc{stroke-width:11}
-.heroring .arc.luecke{stroke-dasharray:var(--sg)}
-.heroring .arc.on{stroke-width:15;animation:glimm 3s ease-in-out infinite}
-@keyframes glimm{50%{filter:drop-shadow(0 0 6px var(--gold))}}
-.heroring .mitte b{font-size:clamp(64px,19vw,92px)}
+.heroring{position:relative;width:min(80vw,380px);aspect-ratio:1;margin:10px auto 0;transform:translateY(calc(var(--sy,0)*-.05px))}
+.heroring svg.rim{position:absolute;inset:0;width:100%;height:100%}
+.rim circle{fill:none;stroke:var(--line);stroke-width:.6}
+.rim line{stroke:var(--mute);stroke-width:.7;opacity:.55}
+.heroring svg#ring3{position:absolute;inset:8%;width:84%;height:84%}
+.heroring .arc{stroke-width:5;stroke:var(--line)}
+.heroring .arc.on{stroke:var(--gold);stroke-width:8;transition:stroke .8s,stroke-width .8s}
+.heroring .arc.luecke{stroke-dasharray:var(--sg);stroke:var(--warn);stroke-width:5;opacity:.85;animation:blink 3.2s ease-in-out infinite}
+.heroring .mitte b{font-size:clamp(64px,19vw,92px);font-weight:600;font-variant-numeric:tabular-nums}
 .heroring .mitte span{font:600 17px/1.2 var(--f-b);color:var(--ink);min-height:21px;margin-top:2px}
 .heroring .mitte em{font-style:normal;font-size:13px;color:var(--mute);margin-top:4px}
-.spin{position:absolute;inset:0;border-radius:50%;border:2px dashed color-mix(in srgb,var(--gold) 55%,transparent);animation:dreh 50s linear infinite}
-.spin.r2{inset:4%;border-style:dotted;border-color:color-mix(in srgb,var(--ink) 18%,transparent);animation-duration:70s;animation-direction:reverse}
-.spin u{position:absolute;left:50%;top:-6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold)}
-.spin.r2 u{width:8px;height:8px;margin-left:-4px;top:-4px;background:var(--ink);box-shadow:none;opacity:.5}
-@keyframes dreh{to{transform:rotate(360deg)}}
-.sym{position:absolute;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--paper);border:2px solid var(--line);font-size:26px;box-shadow:0 8px 20px #0002;animation:schweb 5s ease-in-out infinite}
-.sym:nth-of-type(1){left:-2%;top:12%}.sym:nth-of-type(2){right:-2%;top:22%;animation-delay:-1.4s}.sym:nth-of-type(3){left:2%;bottom:6%;animation-delay:-2.6s}.sym:nth-of-type(4){right:3%;bottom:10%;animation-delay:-3.7s}
-@keyframes schweb{50%{transform:translateY(-12px) rotate(4deg)}}
 
-.sect{padding:34px 0 6px}
-.sect>h2{font-size:clamp(28px,7vw,40px);margin-bottom:6px}
+.sect{padding:40px 0 6px}
+.sect>h2{font-size:clamp(28px,7vw,40px);margin-bottom:8px}
 .sect>.lead{max-width:34em}
-.band{overflow:hidden;margin:14px -18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-.spur{display:flex;gap:10px;width:max-content;padding:5px 0;animation:lauf 46s linear infinite}
-.band.rev .spur{animation-direction:reverse;animation-duration:58s}
-.spur span{white-space:nowrap;padding:11px 18px;border-radius:99px;background:var(--paper);border:2px solid var(--line);font-weight:600;font-size:16px}
-.band.rev .spur span{background:var(--goldsoft);border-color:transparent}
+.band{overflow:hidden;margin:20px -18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.spur{display:flex;gap:30px;width:max-content;padding:6px 0;animation:lauf 120s linear infinite}
+.spur span{display:flex;align-items:center;gap:30px;white-space:nowrap;font:600 clamp(22px,5.6vw,32px)/1.1 var(--f-d);color:color-mix(in srgb,var(--ink) 52%,transparent)}
+.spur span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
 @keyframes lauf{to{transform:translateX(-50%)}}
 
-.so{display:grid;gap:12px;list-style:none;margin:16px 0 0;padding:0;counter-reset:so}
-.so li{position:relative;padding:18px 18px 18px 74px;border-radius:22px;border:2px solid var(--line);background:var(--paper);transition:border-color .5s,transform .5s,box-shadow .5s}
-.so li::before{counter-increment:so;content:counter(so);position:absolute;left:16px;top:16px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:700 22px var(--f-d);transition:background .5s,color .5s,transform .5s}
+.so{position:relative;display:grid;gap:14px;list-style:none;margin:20px 0 0;padding:0;counter-reset:so}
+.so::before{content:"";position:absolute;left:37px;top:30px;bottom:30px;width:2px;background:var(--line)}
+.so::after{content:"";position:absolute;left:37px;top:30px;width:2px;height:calc((100% - 60px)*var(--p,0));background:var(--gold)}
+.so li{position:relative;z-index:1;padding:18px 18px 18px 74px;border-radius:22px;border:2px solid var(--line);background:var(--paper);transition:border-color .7s}
+.so li::before{counter-increment:so;content:counter(so);position:absolute;left:16px;top:16px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:2px solid var(--line);color:var(--mute);font:700 21px var(--f-d);transition:background .7s,color .7s,border-color .7s}
 .so li b{display:block;font:700 21px/1.15 var(--f-d);margin-bottom:3px}
 .so li span{color:var(--mute);font-size:16px;line-height:1.35}
-.so li.act{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 12px 28px color-mix(in srgb,var(--gold) 25%,transparent)}
-.so li.act::before{background:var(--gold);color:#17120A;transform:scale(1.12) rotate(-6deg)}
+.so li.act{border-color:var(--gold)}
+.so li.act::before{background:var(--gold);border-color:var(--gold);color:#17120A}
 
-body[data-v=home] .kachel{position:relative;overflow:hidden}
-body[data-v=home] .kachel i{display:inline-block;animation:wipp 4.5s ease-in-out infinite}
-body[data-v=home] .kachel:nth-child(2n) i{animation-delay:-1.2s}body[data-v=home] .kachel:nth-child(3n) i{animation-delay:-2.4s}
-@keyframes wipp{0%,80%,100%{transform:none}88%{transform:translateY(-7px) rotate(-8deg)}94%{transform:translateY(0) rotate(5deg)}}
-.kachel:hover{transform:translateY(-4px);box-shadow:0 14px 30px #0002}
+body[data-v=home] .kachel i{font-size:30px;color:var(--gold);font-style:normal}
+.kachel:hover{border-color:var(--gold)}
 
-.kauf{display:grid;gap:14px;align-items:center;margin-top:16px;padding:22px;border-radius:26px;background:var(--ink);color:var(--bg)}
-.kauf .mz2{display:grid;place-items:center;height:210px}
-.kauf .mz2 div{width:var(--d,170px);height:var(--d,170px);border-radius:50%;background:radial-gradient(circle at 32% 28%,#F6E39A,var(--gold) 55%,#8A6A12);display:grid;place-items:center;font:700 calc(var(--d,170px)*.25) var(--f-d);color:#2A1F05;box-shadow:0 10px 30px #0006}
+.kauf{display:grid;gap:18px;align-items:center;margin-top:18px;padding:24px;border-radius:26px;background:var(--ink);color:var(--bg)}
+.kauf .mz2{display:grid;place-items:center}
+.kauf svg{width:min(60vw,220px);height:auto}
+.kauf .o{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1;stroke-dasharray:3 4}
+.kauf #kc{fill:var(--gold)}
+.kauf text{font:600 30px var(--f-d);fill:#17120A;text-anchor:middle;font-variant-numeric:tabular-nums}
 .kauf p{margin:0 0 8px}
 .kauf .jahr{font:700 clamp(30px,8vw,44px)/1.05 var(--f-d)}
-.kauf .jahr small{font:600 16px var(--f-b);opacity:.8}
-.kauf .balken{height:8px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden;margin:12px 0 4px}
-.kauf .balken i{display:block;height:100%;width:0;background:var(--gold);border-radius:9px}
+.kauf .balken{height:3px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;margin:14px 0 6px}
+.kauf .balken i{display:block;height:100%;width:0;background:var(--gold)}
 .kauf .btn{margin-top:12px;background:var(--gold);color:#17120A}
 .kauf small.fn{display:block;margin-top:10px;font-size:13.5px;opacity:.75}
 
-.ich{display:grid;gap:16px;margin-top:34px;padding:24px;border-radius:28px;border:2px solid var(--gold);background:var(--paper);position:relative;overflow:hidden}
-.ich::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,var(--goldsoft),transparent 70%);animation:atmen 6s ease-in-out infinite}
-@keyframes atmen{50%{transform:scale(1.25)}}
-.mono{position:relative;width:78px;height:78px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 28px var(--f-d)}
-.mono::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--gold);border-top-color:transparent;animation:dreh 4s linear infinite}
-.ich h2{font-size:clamp(26px,6.4vw,34px);position:relative}
-.ich p{margin:0;position:relative}
-.ich .zeile{display:flex;flex-wrap:wrap;gap:10px;position:relative}
-.ich small{font-size:13.5px;line-height:1.4;color:var(--mute);position:relative}
+.ich{display:grid;gap:16px;margin-top:38px;padding:26px;border-radius:28px;border:2px solid var(--gold);background:var(--paper)}
+.mono{width:78px;height:78px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 27px var(--f-d);box-shadow:0 0 0 6px var(--paper),0 0 0 8px var(--gold)}
+.ich h2{font-size:clamp(26px,6.4vw,34px)}
+.ich p{margin:0}
+.ich .zeile{display:flex;flex-wrap:wrap;gap:10px}
+.ich small{font-size:13.5px;line-height:1.4;color:var(--mute)}
 .ich .kontakt a{color:inherit}
+.ich .txt{display:grid;gap:12px}
 
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:10px;justify-content:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:10px;justify-content:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .bar.zeig{transform:none}
-.ich .txt{position:relative;z-index:1}
-a.btn{font-weight:700}
 .bar .btn{min-height:48px;padding:0 20px;font-size:17px;flex:1;max-width:260px}
 
 html:not(.js) .rv{opacity:1;transform:none}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv{opacity:0;transform:translateY(14px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
-.rv.in:nth-child(2){transition-delay:.08s}.rv.in:nth-child(3){transition-delay:.16s}
 
 @media (min-width:820px){
  .hero{grid-template-columns:1.1fr .9fr;gap:30px;padding-top:30px}
  .heroring{margin:0 auto}
- .band{margin-left:0;margin-right:0;border-radius:18px}
- .so{grid-template-columns:repeat(3,1fr)}
- .so li{padding:76px 18px 20px}
+ .band{margin-left:0;margin-right:0}
+ .so{grid-template-columns:repeat(3,1fr);gap:20px}
+ .so::before{left:0;right:0;top:21px;bottom:auto;width:auto;height:2px}
+ .so::after{left:0;top:21px;width:calc(100%*var(--p,0));height:2px}
+ .so li{background:transparent;border:0;padding:64px 6px 0 0;border-radius:0}
+ .so li::before{left:0;top:0}
+ .so li.act{border:0}
  body[data-v=home] .kacheln{grid-template-columns:repeat(3,1fr)}
- .kauf{grid-template-columns:260px 1fr;padding:30px 36px}
- .ich{grid-template-columns:auto 1fr;gap:26px;align-items:center;padding:34px 40px}
- .ich .txt{display:grid;gap:12px}
- body[data-v=home] .film{max-width:none}
+ .kauf{grid-template-columns:260px 1fr;padding:32px 40px}
+ .ich{grid-template-columns:auto 1fr;gap:30px;align-items:center;padding:36px 42px}
 }
 
 #konf{position:fixed;inset:0;pointer-events:none;z-index:50}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.blase{opacity:1;transform:none}.rv{opacity:1;transform:none}.bar{transition:none}.amb b{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.blase{opacity:1;transform:none}.rv{opacity:1;transform:none}.bar{transition:none}.js .rv:not(.in) .wipeh{clip-path:none}}
 </style>
 </head>
 <body>
-<div class="amb" id="amb" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="amb" id="amb" aria-hidden="true"><i></i><i></i></div>
 <canvas id="konf" aria-hidden="true"></canvas>
 <main class="wrap">
   <div class="top"><b>Eduard Günther</b><span>Finanzberater der DVAG</span></div>
   <div id="home">
     <section class="hero">
       <div class="hero-t">
-        <h1>Wie rund ist dein Schutz?</h1>
+        <h1 class="wipe">Wie rund ist dein Schutz?</h1>
         <p class="big">Zehn Bereiche, ein Ring. Tippe an, was du hast, und sieh in zwei Minuten, wo noch etwas fehlt.</p>
         <div class="hero-cta">
-          <button class="btn gold pulse" id="tocheck">Check starten</button>
+          <button class="btn gold" id="tocheck">Check starten</button>
           <a class="btn line" id="wa0" href="#">Eduard schreiben</a>
         </div>
         <ul class="fakten"><li>2 Minuten</li><li>Ohne Anmeldung</li><li>Nichts wird gespeichert</li></ul>
       </div>
       <div class="heroring" aria-hidden="true">
-        <div class="spin"><u></u></div><div class="spin r2"><u></u></div>
+        <svg class="rim" viewBox="0 0 200 200"><circle cx="100" cy="100" r="99"/><circle cx="100" cy="100" r="74"/><line x1="100.00" y1="6.00" x2="100.00" y2="1.50"/><line x1="155.25" y1="23.95" x2="157.90" y2="20.31"/><line x1="189.40" y1="70.95" x2="193.68" y2="69.56"/><line x1="189.40" y1="129.05" x2="193.68" y2="130.44"/><line x1="155.25" y1="176.05" x2="157.90" y2="179.69"/><line x1="100.00" y1="194.00" x2="100.00" y2="198.50"/><line x1="44.75" y1="176.05" x2="42.10" y2="179.69"/><line x1="10.60" y1="129.05" x2="6.32" y2="130.44"/><line x1="10.60" y1="70.95" x2="6.32" y2="69.56"/><line x1="44.75" y1="23.95" x2="42.10" y2="20.31"/></svg>
         <svg viewBox="0 0 200 200" id="ring3"></svg>
         <div class="mitte"><b id="h-anz">0</b><span id="h-name">&nbsp;</span><em id="h-sub">von 10</em></div>
-        <div class="sym">🛡️</div><div class="sym">🏠</div><div class="sym">🦷</div><div class="sym">💼</div>
       </div>
     </section>
 
     <section class="sect rv">
-      <h2>Und wenn es passiert?</h2>
+      <h2 class="wipeh">Und wenn es passiert?</h2>
       <p class="lead">Das Leben hält sich nicht an den Vertragsplan. Hier siehst du, wofür der Ring da ist.</p>
       <div class="band" aria-hidden="true"><div class="spur" id="spur1"></div></div>
-      <div class="band rev" aria-hidden="true"><div class="spur" id="spur2"></div></div>
     </section>
 
     <section class="sect rv">
-      <h2>So läuft dein Check</h2>
+      <h2 class="wipeh">So läuft dein Check</h2>
       <ol class="so" id="so">
-        <li class="act"><b>Ring füllen</b><span>Tippe an, was du schon hast. Der Ring zeigt dir sofort, wie rund dein Schutz ist.</span></li>
+        <li><b>Ring füllen</b><span>Tippe an, was du schon hast. Der Ring zeigt dir sofort, wie rund dein Schutz ist.</span></li>
         <li><b>Lücken sehen</b><span>Was wäre wenn? Du siehst, wer einspringt und wo es eng wird.</span></li>
         <li><b>Prüf-Paket mitnehmen</b><span>Die wichtigsten drei Punkte für dich. Wenn du magst, schickst du sie mir per WhatsApp.</span></li>
       </ol>
     </section>
 
     <section class="sect rv">
-      <h2>Oder fang bei deinem Thema an</h2>
+      <h2 class="wipeh">Oder fang bei deinem Thema an</h2>
       <p class="lead">Tippe ein Thema an. Du bekommst die wichtigsten Punkte und siehst, was in den Tarifen steckt.</p>
       <div class="kacheln" id="kacheln"></div>
     </section>
 
-    <section class="sect rv">
-      <h2>Und wenn nichts passiert?</h2>
+    <section class="sect rv" id="kaufsect">
+      <h2 class="wipeh">Und wenn nichts passiert?</h2>
       <div class="kauf">
-        <div class="mz2"><div id="kmz">100 €</div></div>
+        <div class="mz2"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="o" cx="100" cy="100" r="92"/><circle id="kc" cx="100" cy="100" r="92"/><text id="kmz" x="100" y="110">100 €</text></svg></div>
         <div>
-          <p>Auch dann passiert etwas: Geld verliert still an Kaufkraft.</p>
+          <p>Auch dann passiert etwas: Geld verliert still an Kaufkraft. Die gestrichelte Linie zeigt, wie viel es heute ist.</p>
           <div class="jahr" id="kjahr">heute</div>
           <p id="ktext">100 € sind 100 € wert.</p>
           <div class="balken"><i id="kbal"></i></div>
@@ -484,13 +477,26 @@ const L=[ // Lebenslagen und welche Verträge dadurch wichtiger werden
  ['alter','Die Rente rückt näher',['rente','pflege','zahn']]
 ];
 const A=[['nie','Noch nie',3],['alt','Vor mehr als 5 Jahren',2],['mid','Vor 2 bis 5 Jahren',1],['neu','In den letzten 2 Jahren',0]];
+const ICO={
+ schild:'<path d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ zahn:'<g transform="translate(1 0)"><path d="M8 3.5c-2.3 0-4 1.7-4 4 0 2.2.9 3.4 1.4 5.6.5 2.2.6 6.4 2.3 6.4 1.5 0 1.3-3.4 2.3-3.4s.8 3.4 2.3 3.4c1.7 0 1.8-4.2 2.3-6.4.5-2.2 1.4-3.4 1.4-5.6 0-2.3-1.7-4-4-4-1.2 0-2.1.6-3 .6S9.2 3.5 8 3.5z"/></g>',
+ koffer:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M3 13h18"/>',
+ sonne:'<path d="M3 19h18M6.5 19a5.5 5.5 0 0111 0M12 5v3M4.8 9.8l1.8 1.8M19.2 9.8l-1.8 1.8"/>',
+ haus:'<path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/>',
+ familie:'<circle cx="9" cy="7.5" r="3"/><circle cx="17.5" cy="9.5" r="2.2"/><path d="M3 20c0-3.300 2.700-6 6-6s6 2.700 6 6M16 14.200c2.900.2 5 2.200 5 5.300"/>',
+ tropfen:'<path d="M12 3s6.500 6.500 6.500 11a6.500 6.500 0 01-13 0C5.500 9.500 12 3 12 3z"/>',
+ alarm:'<path d="M12 4l9 16H3z"/><path d="M12 10v4.500M12 17.500v.01"/>',
+ puls:'<path d="M3 12h4l2.500-6 4 12 2.500-6H21"/>',
+ waage:'<path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z"/>'
+};
+const ico=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]||''}</svg>`;
 const S=[ // Was wäre wenn
- ['💧','Wasserschaden in der Wohnung',['haus'],'Schäden an deinen Möbeln und Sachen zahlt die Hausratversicherung. Die Wohnung selbst gehört dem Vermieter oder der Gebäudeversicherung.','Ohne Hausrat bleibst du auf dem Schaden an deinen Sachen sitzen.'],
- ['🚲','Du verletzt jemanden aus Versehen',['haft'],'Schäden, die du anderen zufügst, können schnell groß werden. Die private Haftpflicht springt ein, wenn du schuld bist.','Ohne Haftpflicht haftest du mit deinem eigenen Vermögen, im Extremfall ein Leben lang.'],
- ['🩺','Du kannst nicht mehr arbeiten',['bu'],'Mit einer Berufsunfähigkeitsversicherung bekommst du eine vereinbarte Rente, wenn die Bedingungen erfüllt sind.','Ohne diesen Schutz bleibt oft nur die gesetzliche Erwerbsminderungsrente, und die liegt deutlich unter einem Gehalt.'],
- ['⚖️','Streit mit Vermieter oder Arbeitgeber',['recht'],'Rechtsschutz übernimmt im vereinbarten Rahmen Anwalt und Gerichtskosten.','Ohne Rechtsschutz trägst du die Kosten selbst, auch wenn du im Recht bist.'],
- ['🦷','Zahnersatz oder Klinikaufenthalt',['zahn'],'Eine Zusatzversicherung schließt Lücken, die die gesetzliche Kasse lässt. Wie viel genau, hängt vom Tarif ab.','Die gesetzliche Kasse zahlt beim Zahnersatz nur einen Festzuschuss. Den Rest zahlst du.'],
- ['🏖️','Die Rente muss reichen',['rente'],'Mit einer privaten Vorsorge baust du dir neben der gesetzlichen Rente etwas Eigenes auf.','Die gesetzliche Rente ersetzt nur einen Teil des letzten Einkommens. Wie groß deine Lücke ist, zeigt eine Rechnung mit deinen Zahlen.']
+ ['tropfen','Wasserschaden in der Wohnung',['haus'],'Schäden an deinen Möbeln und Sachen zahlt die Hausratversicherung. Die Wohnung selbst gehört dem Vermieter oder der Gebäudeversicherung.','Ohne Hausrat bleibst du auf dem Schaden an deinen Sachen sitzen.'],
+ ['alarm','Du verletzt jemanden aus Versehen',['haft'],'Schäden, die du anderen zufügst, können schnell groß werden. Die private Haftpflicht springt ein, wenn du schuld bist.','Ohne Haftpflicht haftest du mit deinem eigenen Vermögen, im Extremfall ein Leben lang.'],
+ ['puls','Du kannst nicht mehr arbeiten',['bu'],'Mit einer Berufsunfähigkeitsversicherung bekommst du eine vereinbarte Rente, wenn die Bedingungen erfüllt sind.','Ohne diesen Schutz bleibt oft nur die gesetzliche Erwerbsminderungsrente, und die liegt deutlich unter einem Gehalt.'],
+ ['waage','Streit mit Vermieter oder Arbeitgeber',['recht'],'Rechtsschutz übernimmt im vereinbarten Rahmen Anwalt und Gerichtskosten.','Ohne Rechtsschutz trägst du die Kosten selbst, auch wenn du im Recht bist.'],
+ ['zahn','Zahnersatz oder Klinikaufenthalt',['zahn'],'Eine Zusatzversicherung schließt Lücken, die die gesetzliche Kasse lässt. Wie viel genau, hängt vom Tarif ab.','Die gesetzliche Kasse zahlt beim Zahnersatz nur einen Festzuschuss. Den Rest zahlst du.'],
+ ['sonne','Die Rente muss reichen',['rente'],'Mit einer privaten Vorsorge baust du dir neben der gesetzlichen Rente etwas Eigenes auf.','Die gesetzliche Rente ersetzt nur einen Teil des letzten Einkommens. Wie groß deine Lücke ist, zeigt eine Rechnung mit deinen Zahlen.']
 ];
 const WINK=['Noch alles offen.','Ein Anfang ist gemacht.','Ein Anfang ist gemacht.','Ein Anfang ist gemacht.','Schon ordentlich Substanz.','Schon ordentlich Substanz.','Schon ordentlich Substanz.','Das sieht nach Plan aus.','Das sieht nach Plan aus.','Fast ein Panzer.','Respekt. Dann zählen die Details.'];
 const st={haben:new Set(),lage:new Set(),pruef:null,betrag:10000};
@@ -500,7 +506,7 @@ let cur=0;
 /* Schritte */
 const steps=[...document.querySelectorAll('.step')];
 const dots=$('#dots');steps.forEach(()=>dots.appendChild(document.createElement('i')));
-function show(v){['home','thema','check'].forEach(x=>{$('#'+x).hidden=x!==v});document.body.dataset.v=v;window.scrollTo({top:0});if(window.leiste)leiste()}
+function show(v){['home','thema','check'].forEach(x=>{$('#'+x).hidden=x!==v});document.body.dataset.v=v;window.scrollTo({top:0});if(window.leiste)leiste();if(window.zeichneHome)zeichneHome()}
 function go(n){
   show('check');cur=n;steps.forEach((s,i)=>s.classList.toggle('show',i===n));
   [...dots.children].forEach((d,i)=>d.classList.toggle('on',i<=n));
@@ -519,7 +525,7 @@ function ringFaerben(el,luecken){
 }
 function zaehle(el,ziel){
   const von=+el.textContent||0;if(von===ziel)return;el.textContent=ziel;
-  el.animate([{transform:'scale(1.35)',color:'var(--gold)'},{transform:'scale(1)'}],{duration:350,easing:'cubic-bezier(.3,1.5,.5,1)'});
+  el.animate([{opacity:.35,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1)'});
 }
 const rg=$('#ring');ringBauen(rg);
 $('#vchips').innerHTML=V.map(v=>`<button class="chip" aria-pressed="false" data-k="${v[0]}"><i>✓</i>${v[1]}</button>`).join('');
@@ -537,7 +543,7 @@ $('#achips').innerHTML=A.map(a=>`<button class="chip" aria-pressed="false" data-
 $('#achips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.pruef=b.dataset.k;document.querySelectorAll('#achips .chip').forEach(c=>c.setAttribute('aria-pressed',c===b))});
 
 /* Was wäre wenn */
-$('#szen').innerHTML=S.map((s,i)=>`<button class="chip" aria-pressed="false" data-i="${i}"><b>${s[0]}</b>${s[1]}</button>`).join('');
+$('#szen').innerHTML=S.map((s,i)=>`<button class="chip" aria-pressed="false" data-i="${i}"><b>${ico(s[0])}</b>${s[1]}</button>`).join('');
 $('#szen').addEventListener('click',e=>{
   const b=e.target.closest('.chip');if(!b)return;const s=S[+b.dataset.i];
   document.querySelectorAll('#szen .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
@@ -606,14 +612,14 @@ function leistungen(){
 
 /* Startseite und Themen */
 const T=[
- {id:'absichern',i:'🛡️',t:'Absichern',k:'Haftpflicht, Hausrat, Unfall',lead:'Die Basis, damit ein Missgeschick nicht zum Problem wird.',p:['Ein Schaden, den du jemandem zufügst, kann sehr teuer werden. Die Privathaftpflicht ist deshalb die Basis.','Hausrat deckt, was in deinen vier Wänden steht, bei Feuer, Wasser oder Einbruch.','Die meisten Unfälle passieren in der Freizeit, und dort greift die gesetzliche Absicherung nicht.'],l:['haft','haus','unfall']},
- {id:'gesundheit',i:'🦷',t:'Gesundheit',k:'Zahn, Krankenzusatz, Pflege',lead:'Was die gesetzliche Kasse zahlt, und was bei dir bleibt.',p:['Beim Zahnersatz zahlt die Kasse nur einen Festzuschuss. Den Rest zahlst du.','Pflege kostet oft mehr, als die Pflegeversicherung übernimmt.','Zusatzschutz abzuschließen ist am einfachsten, solange du gesund bist.'],l:['zahn']},
- {id:'arbeitskraft',i:'💼',t:'Arbeitskraft',k:'Berufsunfähigkeit, Selbstständige',lead:'Dein Einkommen ist dein größtes Vermögen. Schütze es.',p:['Ohne BU-Schutz bleibt oft nur die gesetzliche Erwerbsminderungsrente. Sie liegt deutlich unter einem Gehalt.','Als Selbstständiger fehlt dir der Rückhalt eines Arbeitgebers, deshalb zählt der eigene Schutz doppelt.','Je früher und gesünder du abschließt, desto einfacher ist es.'],l:['bu']},
- {id:'rente',i:'🏖️',t:'Rente und Vorsorge',k:'Lücke, Kaufkraft, Förderung',lead:'Wie viel bleibt dir später wirklich zum Leben?',p:['Die gesetzliche Rente ersetzt nur einen Teil deines letzten Einkommens. Wie groß deine Lücke ist, zeigt eine Rechnung mit deinen Zahlen.','Geld verliert still an Kaufkraft: Bei 2 % Inflation sind aus 100 € nach 20 Jahren rund 67 € Kaufkraft geworden. Beispielrechnung, keine Prognose.','Nutzt du alle staatlichen Förderungen und Steuervorteile? Das lohnt eine Prüfung.'],l:[]},
- {id:'bauen',i:'🏠',t:'Haus und Bauen',k:'Finanzierung, Bausparen, Schutz',lead:'Vor der größten Entscheidung lohnt der ruhige Blick.',p:['Bei der Finanzierung zählen Zinsen, Laufzeit und Förderung. Vor der Unterschrift lohnt der Vergleich.','Haus, Hausrat und Haftpflicht gehören zusammen gedacht.','Bausparen kann je nach Lage Zinssicherheit schaffen. Ob es zu dir passt, hängt von deinem Plan ab.'],l:['haus']},
- {id:'familie',i:'👨‍👩‍👧',t:'Familie und Kinder',k:'Absichern, vorsorgen, planen',lead:'Wenn ein Kind kommt, ändert sich fast alles.',p:['Einkommen, Risiken und Ziele verschieben sich. Dann ist der richtige Zeitpunkt für einen frischen Blick auf alles.','Die ersten Bausteine sind meist die Absicherung der Eltern und der Unfallschutz für die Kinder.','Früh für Kinder vorzusorgen nutzt die Zeit. Auch kleine Beträge können sich über Jahre aufbauen.'],l:['unfall','bu']}
+ {id:'absichern',i:'schild',t:'Absichern',k:'Haftpflicht, Hausrat, Unfall',lead:'Die Basis, damit ein Missgeschick nicht zum Problem wird.',p:['Ein Schaden, den du jemandem zufügst, kann sehr teuer werden. Die Privathaftpflicht ist deshalb die Basis.','Hausrat deckt, was in deinen vier Wänden steht, bei Feuer, Wasser oder Einbruch.','Die meisten Unfälle passieren in der Freizeit, und dort greift die gesetzliche Absicherung nicht.'],l:['haft','haus','unfall']},
+ {id:'gesundheit',i:'zahn',t:'Gesundheit',k:'Zahn, Krankenzusatz, Pflege',lead:'Was die gesetzliche Kasse zahlt, und was bei dir bleibt.',p:['Beim Zahnersatz zahlt die Kasse nur einen Festzuschuss. Den Rest zahlst du.','Pflege kostet oft mehr, als die Pflegeversicherung übernimmt.','Zusatzschutz abzuschließen ist am einfachsten, solange du gesund bist.'],l:['zahn']},
+ {id:'arbeitskraft',i:'koffer',t:'Arbeitskraft',k:'Berufsunfähigkeit, Selbstständige',lead:'Dein Einkommen ist dein größtes Vermögen. Schütze es.',p:['Ohne BU-Schutz bleibt oft nur die gesetzliche Erwerbsminderungsrente. Sie liegt deutlich unter einem Gehalt.','Als Selbstständiger fehlt dir der Rückhalt eines Arbeitgebers, deshalb zählt der eigene Schutz doppelt.','Je früher und gesünder du abschließt, desto einfacher ist es.'],l:['bu']},
+ {id:'rente',i:'sonne',t:'Rente und Vorsorge',k:'Lücke, Kaufkraft, Förderung',lead:'Wie viel bleibt dir später wirklich zum Leben?',p:['Die gesetzliche Rente ersetzt nur einen Teil deines letzten Einkommens. Wie groß deine Lücke ist, zeigt eine Rechnung mit deinen Zahlen.','Geld verliert still an Kaufkraft: Bei 2 % Inflation sind aus 100 € nach 20 Jahren rund 67 € Kaufkraft geworden. Beispielrechnung, keine Prognose.','Nutzt du alle staatlichen Förderungen und Steuervorteile? Das lohnt eine Prüfung.'],l:[]},
+ {id:'bauen',i:'haus',t:'Haus und Bauen',k:'Finanzierung, Bausparen, Schutz',lead:'Vor der größten Entscheidung lohnt der ruhige Blick.',p:['Bei der Finanzierung zählen Zinsen, Laufzeit und Förderung. Vor der Unterschrift lohnt der Vergleich.','Haus, Hausrat und Haftpflicht gehören zusammen gedacht.','Bausparen kann je nach Lage Zinssicherheit schaffen. Ob es zu dir passt, hängt von deinem Plan ab.'],l:['haus']},
+ {id:'familie',i:'familie',t:'Familie und Kinder',k:'Absichern, vorsorgen, planen',lead:'Wenn ein Kind kommt, ändert sich fast alles.',p:['Einkommen, Risiken und Ziele verschieben sich. Dann ist der richtige Zeitpunkt für einen frischen Blick auf alles.','Die ersten Bausteine sind meist die Absicherung der Eltern und der Unfallschutz für die Kinder.','Früh für Kinder vorzusorgen nutzt die Zeit. Auch kleine Beträge können sich über Jahre aufbauen.'],l:['unfall','bu']}
 ];
-$('#kacheln').innerHTML=T.map(x=>`<button class="kachel" data-t="${x.id}"><i>${x.i}</i><b>${x.t}</b><span>${x.k}</span></button>`).join('');
+$('#kacheln').innerHTML=T.map(x=>`<button class="kachel" data-t="${x.id}"><i>${ico(x.i)}</i><b>${x.t}</b><span>${x.k}</span></button>`).join('');
 function thema(id){
   const x=T.find(y=>y.id===id);if(!x)return;
   const lz=LEIST.filter(l=>x.l.includes(l.k));
@@ -634,7 +640,7 @@ document.addEventListener('click',e=>{
 });
 
 /* Konfetti, kurz und nur ohne reduzierte Bewegung */
-function konfetti(){
+function konfetti(){return;
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const c=$('#konf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
   const f=['#E3BD4B','#B8901F','#F1E3B0','#17233A','#2F7A4B'];
@@ -645,71 +651,68 @@ function konfetti(){
     if(t-t0<2600)requestAnimationFrame(s);else x.clearRect(0,0,c.width,c.height)})(0);
 }
 
-/* ===== Lebendige Startseite ===== */
+/* ===== Ruhige Startseite ===== */
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const HALLO='Hallo Eduard, ich habe mir deine Seite angeschaut und habe eine Frage. Ich bin einverstanden, dass du mich dazu per WhatsApp kontaktierst.';
 ['#wa0','#wa3','#wabar'].forEach(q=>waLink(HALLO,$(q)));
 
-/* Hintergrund: aufsteigende Goldpunkte */
-(function(){const a=$('#amb');if(RM)return;
-  for(let i=0;i<16;i++){const b=document.createElement('b');
-    b.style.cssText=`left:${Math.random()*100}%;--s:${3+Math.random()*5}px;--t:${14+Math.random()*16}s;--d:${-Math.random()*24}s;--x:${(Math.random()-.5)*120}px`;a.appendChild(b)}
-})();
-
-/* Laufbänder */
+/* Laufband: reine Schrift */
 (function(){
-  const r1=S.map(x=>`<span>${x[0]} ${x[1]}</span>`).concat(['<span>🚗 Unfall im Straßenverkehr</span>','<span>👶 Ein Kind kommt dazu</span>']);
-  const r2=V.map(v=>`<span>${v[1]}</span>`);
-  $('#spur1').innerHTML=r1.join('')+r1.join('');
-  $('#spur2').innerHTML=r2.join('')+r2.join('');
+  const r=S.map(x=>`<span>${x[1]}</span>`).concat(['<span>Unfall im Straßenverkehr</span>','<span>Ein Kind kommt dazu</span>']).join('');
+  $('#spur1').innerHTML=r+r;
 })();
 
-/* Hero-Ring: füllt sich in Schleife von selbst */
+/* Hero-Ring: füllt sich in ruhiger Schleife */
 (function(){
   const el=$('#ring3');ringBauen(el);
-  const arcs=[...el.querySelectorAll('.arc')];arcs.forEach(a=>a.style.setProperty('--sg',a.getAttribute('stroke-dasharray')));const num=$('#h-anz'),nm=$('#h-name'),sub=$('#h-sub');
+  const arcs=[...el.querySelectorAll('.arc')];arcs.forEach(a=>a.style.setProperty('--sg',a.getAttribute('stroke-dasharray')));
+  const num=$('#h-anz'),nm=$('#h-name'),sub=$('#h-sub');
   const order=[0,5,2,8,1,6,3,9,4,7];
-  const set=(n,name,subtxt)=>{num.textContent=n;nm.textContent=name;sub.textContent=subtxt};
-  if(RM){order.slice(0,7).forEach(i=>arcs[i].classList.add('on'));arcs.forEach(a=>{if(!a.classList.contains('on'))a.classList.add('luecke')});set(7,'Und die anderen drei?','von 10');return}
+  const set=(n,name,t)=>{num.textContent=n;nm.textContent=name;sub.textContent=t};
+  if(RM){order.slice(0,7).forEach(i=>arcs[i].classList.add('on'));set(7,'Drei Bereiche offen','von 10');return}
+  const zeig=()=>num.animate([{opacity:.3,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.2,.8,.2,1)'});
   let n=0,T;
-  const pop=()=>num.animate([{transform:'scale(1.3)',color:'var(--gold)'},{transform:'scale(1)'}],{duration:380,easing:'cubic-bezier(.3,1.5,.5,1)'});
   function fill(){
-    if(n<7){const i=order[n];arcs[i].classList.add('on');n++;set(n,V[i][1],'von 10');pop();T=setTimeout(fill,620)}
-    else if(n===7){arcs.forEach(a=>{if(!a.classList.contains('on'))a.classList.add('luecke')});set(7,'Und hier?','3 Lücken blinken');T=setTimeout(()=>{n=8;fill()},2600)}
-    else if(n<=10){const i=order[n-1];arcs[i].classList.remove('luecke');arcs[i].classList.add('on');set(n,V[i][1],'von 10');pop();n++;T=setTimeout(fill,520)}
-    else{set(10,'Rund.','alle zehn belegt');pop();T=setTimeout(()=>{arcs.forEach(a=>a.classList.remove('on','luecke'));n=0;set(0,'\u00a0','von 10');T=setTimeout(fill,900)},2200)}
+    if(n<7){const i=order[n];arcs[i].classList.add('on');n++;set(n,V[i][1],'von 10');zeig();T=setTimeout(fill,950)}
+    else if(n===7){arcs.forEach(a=>{if(!a.classList.contains('on'))a.classList.add('luecke')});set(7,'Drei Bereiche offen','von 10');T=setTimeout(()=>{n=8;fill()},3200)}
+    else if(n<=10){const i=order[n-1];arcs[i].classList.remove('luecke');arcs[i].classList.add('on');set(n,V[i][1],'von 10');zeig();n++;T=setTimeout(fill,800)}
+    else{set(10,'Alles belegt','von 10');zeig();T=setTimeout(()=>{arcs.forEach(a=>a.classList.remove('on','luecke'));n=0;set(0,'\u00a0','von 10');T=setTimeout(fill,1100)},3000)}
   }
-  set(0,'\u00a0','von 10');T=setTimeout(fill,900);
-})();
-
-/* Ablauf: hebt reihum den nächsten Schritt hervor */
-(function(){
-  const li=[...document.querySelectorAll('#so li')];let k=0;
-  if(RM)return;
-  setInterval(()=>{li[k].classList.remove('act');k=(k+1)%li.length;li[k].classList.add('act')},2600);
-})();
-
-/* Kaufkraft: Münze schrumpft von selbst */
-(function(){
-  const mz=$('#kmz'),jh=$('#kjahr'),tx=$('#ktext'),bl=$('#kbal');
-  const draw=j=>{const w=100/Math.pow(1.02,j);
-    mz.textContent=Math.round(w)+' €';mz.parentNode.style.setProperty('--d',(80+92*(w/100))+'px');
-    jh.innerHTML=j<1?'heute':`in ${Math.round(j)} Jahren`;
-    tx.textContent=j<1?'100 € sind 100 € wert.':`100 € kaufen dann so viel wie heute ${Math.round(w)} €.`;
-    bl.style.width=(j/30*100)+'%'};
-  if(RM){draw(20);return}
-  let t0=null;
-  (function f(t){t0=t0||t;const c=((t-t0)/1000)%11; // 0..4 hin, 4..5 halten, 5..9 zurück, 9..11 halten
-    const j=c<4?30*(1-Math.pow(1-c/4,3)):c<5?30:c<9?30*(1-(c-5)/4):0;
-    draw(j);requestAnimationFrame(f)})(0);
+  set(0,'\u00a0','von 10');T=setTimeout(fill,1200);
 })();
 
 /* Einblenden beim Scrollen */
 (function(){
   const els=document.querySelectorAll('.rv');
   if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
   els.forEach(e=>io.observe(e));
+})();
+
+/* Scroll-gesteuert: Zeitleiste, Kaufkraft, leichte Tiefe */
+(function(){
+  const so=$('#so'),li=[...so.children],ks=$('#kaufsect'),kc=$('#kc'),kmz=$('#kmz'),kj=$('#kjahr'),kt=$('#ktext'),kb=$('#kbal');
+  const cl=x=>Math.max(0,Math.min(1,x));
+  function draw(){
+    if(document.body.dataset.v!=='home')return;
+    const vh=innerHeight,root=document.documentElement;
+    if(!RM)root.style.setProperty('--sy',scrollY);
+    const r=so.getBoundingClientRect();
+    const p=RM?1:cl((vh*.78-r.top)/(r.height+vh*.1));
+    so.style.setProperty('--p',p.toFixed(3));
+    li.forEach((l,i)=>l.classList.toggle('act',p>=(i+.35)/li.length));
+    const k=ks.getBoundingClientRect();
+    const q=RM?.66:cl((vh*.85-k.top)/(k.height+vh*.5));
+    const j=30*q,w=100/Math.pow(1.02,j);
+    kc.setAttribute('r',(92*Math.sqrt(w/100)).toFixed(1));
+    kmz.textContent=Math.round(w)+' €';
+    kj.textContent=j<1?'heute':`in ${Math.round(j)} Jahren`;
+    kt.textContent=j<1?'100 € sind 100 € wert.':`100 € kaufen dann so viel wie heute ${Math.round(w)} €.`;
+    kb.style.width=(q*100)+'%';
+  }
+  let pend=false;const tick=()=>{if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;draw()})};
+  addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);
+  window.zeichneHome=draw;draw();
 })();
 
 /* Mitwandernde Leiste: erscheint, sobald der Start-Knopf aus dem Bild ist */
