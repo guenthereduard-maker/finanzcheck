@@ -38,6 +38,35 @@ button{color:inherit}
 .runter.zeig{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .runter svg{width:18px;height:18px;animation:wipp 2.4s ease-in-out infinite}
 @keyframes wipp{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+.gruss{margin:10px 0 4px;padding:20px 20px 16px;border-radius:24px;background:var(--paper);border:2px solid var(--line);box-shadow:0 10px 30px rgba(23,35,58,.07);animation:rein .7s cubic-bezier(.2,.8,.2,1) both}
+.gruss[hidden]{display:none}
+.gruss .gt{font-size:20px;line-height:1.35;margin:0 0 14px}
+.gruss .gt b{font-family:var(--f-d);font-size:24px}
+.gruss .gb{display:flex;flex-wrap:wrap;gap:10px}
+.gruss .gb .btn{flex:1 1 180px;min-height:52px}
+.gruss .lnk{display:block;margin-top:12px;background:none;border:0;padding:6px 0;color:var(--mute);font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:3px}
+.gruss .kacheln{margin:0 0 12px}
+.gruss .kachel{min-height:0;padding:12px 14px}
+.gruss .kachel span{display:none}
+.fstat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 20px}
+.fstat button{border:0;background:none;padding:0;text-align:left;font:600 14px/1.2 var(--f-b);color:var(--mute)}
+.fstat button i{display:block;height:5px;border-radius:9px;background:var(--line);margin-bottom:7px;transition:background .4s}
+.fstat button.on{color:var(--ink)}
+.fstat button.on i{background:var(--gold)}
+.fkarte{animation:rein .55s cubic-bezier(.2,.8,.2,1) both}
+.fkarte h2{font-size:clamp(30px,8vw,38px);margin-bottom:12px}
+.fkarte p{margin:0 0 12px}
+.fkarte .ringbox{width:200px;height:200px}
+.fkarte .arc.luecke{stroke-dasharray:var(--sg);animation:none;opacity:.8}
+.fkarte .vs{display:grid;gap:12px;margin:14px 0}
+.fkarte .vs div{padding:15px 16px;border-radius:18px;border:2px solid var(--line);background:var(--paper)}
+.fkarte .vs b{display:block;font-size:19px;margin-bottom:2px}
+.fkarte .vs span{color:var(--mute);font-size:16.5px;line-height:1.35}
+.fkarte .folge{list-style:none;padding:0;margin:14px 0;display:grid;gap:12px;counter-reset:f}
+.fkarte .folge li{counter-increment:f;display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center;line-height:1.3}
+.fkarte .folge li::before{content:counter(f);width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 18px var(--f-d)}
+.fkarte .acts{display:grid;gap:10px;margin:18px 0}
+.fkarte .acts .btn,.fkarte .acts .ghost{width:100%}
 .dots{display:flex;gap:6px;padding:6px 0 14px}
 .dots i{flex:1;height:5px;border-radius:9px;background:var(--line);transition:background .4s}
 .dots i.on{background:var(--gold)}
@@ -298,6 +327,7 @@ html:not(.js) .rv{opacity:1;transform:none}
 <main class="wrap">
   <div class="top"><b>Eduard Günther</b><span>Finanzberater der DVAG</span></div>
   <div id="home">
+    <section class="gruss" id="gruss" aria-live="polite"></section>
     <section class="hero">
       <div class="hero-t">
         <h1 class="wipe">Wie rund ist dein Schutz?</h1>
@@ -370,6 +400,7 @@ html:not(.js) .rv{opacity:1;transform:none}
   </div>
 
   <div id="thema" hidden></div>
+  <div id="fuehrung" hidden></div>
 
   <div id="check" hidden>
   <div class="dots" id="dots" aria-hidden="true"></div>
@@ -534,7 +565,7 @@ let cur=0;
 /* Schritte */
 const steps=[...document.querySelectorAll('.step')];
 const dots=$('#dots');steps.forEach(()=>dots.appendChild(document.createElement('i')));
-function show(v){['home','thema','check'].forEach(x=>{$('#'+x).hidden=x!==v});document.body.dataset.v=v;window.scrollTo({top:0});if(window.leiste)leiste();if(window.zeichneHome)zeichneHome()}
+function show(v){['home','thema','check','fuehrung'].forEach(x=>{$('#'+x).hidden=x!==v});document.body.dataset.v=v;window.scrollTo({top:0});if(window.leiste)leiste();if(window.zeichneHome)zeichneHome()}
 function go(n){
   show('check');cur=n;steps.forEach((s,i)=>s.classList.toggle('show',i===n));
   [...dots.children].forEach((d,i)=>d.classList.toggle('on',i<=n));
@@ -746,12 +777,52 @@ const HALLO='Hallo Eduard, ich habe mir deine Seite angeschaut und habe eine Fra
   window.zeichneHome=draw;draw();
 })();
 
+/* Begleiter: begrüßt, fragt Kunde oder neu, führt in vier Stationen */
+const RK='ec_rolle';
+const rolle=()=>{try{return localStorage.getItem(RK)}catch(e){return null}};
+const rolleSetzen=v=>{try{localStorage.setItem(RK,v)}catch(e){}};
+let grussAus=false;
+function gruss(){
+  const g=$('#gruss');if(!g)return;
+  if(grussAus){g.hidden=true;return}
+  g.hidden=false;const r=rolle();
+  if(r==='kunde'){
+    g.innerHTML=`<p class="gt"><b>Schön, dass du wieder da bist.</b><br>Was möchtest du erkunden?</p><div class="kacheln">${$('#kacheln').innerHTML}</div><div class="gb"><button class="btn gold" data-go="0">Neuen Check machen</button><a class="btn line" id="wag" href="#">Eduard schreiben</a></div><button class="lnk" data-rolle="neu">Ich bin neu hier</button>`;
+    waLink(HALLO,$('#wag'));
+  }else if(r==='neu'){
+    g.innerHTML=`<p class="gt"><b>Schön, dass du hier bist.</b><br>Ich zeige dir die Seite in vier kurzen Schritten.</p><div class="gb"><button class="btn gold" data-f="0">Führung starten</button><button class="btn line" data-go="0">Gleich den Check machen</button></div><button class="lnk" data-rolle="kunde">Ich bin schon Kunde</button>`;
+  }else{
+    g.innerHTML=`<p class="gt"><b>Hallo!</b><br>Ich begleite dich durch diese Seite. Bist du schon Kunde bei Eduard?</p><div class="gb"><button class="btn gold" data-rolle="neu">Ich bin neu hier</button><button class="btn line" data-rolle="kunde">Ich bin schon Kunde</button></div><button class="lnk" data-rolle="aus">Erst mal selbst umsehen</button>`;
+  }
+}
+const STAT=['Aufgepasst','So läuft’s','Das ist drin','Ich will’s'];
+function fuehrung(n){
+  const f=$('#fuehrung');
+  const kopf=`<button class="zurueck" data-home>← Startseite</button><div class="fstat">${STAT.map((t,i)=>`<button class="${i<=n?'on':''}" data-f="${i}"><i></i>${t}</button>`).join('')}</div>`;
+  let k='';
+  if(n===0)k=`<h2>Die meisten wissen nicht genau, was sie haben.</h2><div class="ringbox"><svg viewBox="0 0 200 200" id="fring" aria-hidden="true"></svg><div class="mitte"><b>3</b><span>von 10</span></div></div><p>Viele Verträge laufen seit Jahren. Ob Wohnung, Familie oder Job sich inzwischen geändert haben, merkt der Vertrag nicht.</p><p><b>Zehn Bereiche gehören zu einem runden Schutz. Wo stehst du?</b></p>`;
+  if(n===1)k=`<h2>Ein Gespräch, das bei dir anfängt.</h2><ol class="folge"><li><span>Du bringst deine Verträge mit oder schickst sie mir.</span></li><li><span>Wir schauen in Ruhe drüber: Was passt noch, was fehlt, was brauchst du nicht mehr?</span></li><li><span>Du entscheidest. Ohne Druck und ohne Zeitlimit.</span></li></ol><p>Das Gespräch ist unverbindlich. Es gibt keinen Abschlusszwang.</p>`;
+  if(n===2)k=`<h2>Drei Dinge, die sich lohnen.</h2><div class="vs"><div><b>Überblick</b><span>Alles an einem Ort, statt verteilt auf zehn Ordner.</span></div><div><b>Lücken sehen</b><span>Du erkennst, wo es im Ernstfall eng würde.</span></div><div><b>Förderung nutzen</b><span>Staatliche Zuschüsse und Steuervorteile, die oft liegen bleiben.</span></div></div><p>Und dein Geld? Es wird nicht mehr, es kauft weniger.</p><button class="ghost" data-go="4" style="width:100%">Kaufkraft ansehen</button>`;
+  if(n===3)k=`<h2>Dann fangen wir an.</h2><p>Such dir den Weg aus, der zu dir passt. Du bestimmst das Tempo.</p><div class="acts"><button class="btn gold" data-go="1">Check starten</button><a class="btn line" id="waf" href="#">Per WhatsApp schreiben</a><a class="ghost btn" href="tel:+4915123542547" style="min-height:52px">Anrufen: 01512 3542547</a></div>`;
+  const nav=n<3?`<div class="nav" style="margin-top:20px">${n>0?`<button class="ghost" data-f="${n-1}">Zurück</button>`:''}<button class="btn grow" data-f="${n+1}">Weiter</button></div>`:`<div class="nav" style="margin-top:6px"><button class="ghost" data-f="${n-1}">Zurück</button></div>`;
+  f.innerHTML=kopf+`<div class="fkarte">${k}</div>`+nav;
+  if(n===0){const r=$('#fring');ringBauen(r);r.querySelectorAll('.arc').forEach((a,i)=>{if(i<3)a.classList.add('on');else{a.style.setProperty('--sg',a.getAttribute('stroke-dasharray'));a.classList.add('luecke')}})}
+  if(n===3)waLink(HALLO,$('#waf'));
+  show('fuehrung');
+}
+document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-rolle]');
+  if(r){const v=r.dataset.rolle;if(v==='aus'){grussAus=true;gruss();return}rolleSetzen(v);if(v==='neu'&&!r.closest('.lnk')){gruss();fuehrung(0)}else gruss();return}
+  const f=e.target.closest('[data-f]');if(f){fuehrung(+f.dataset.f)}
+});
+gruss();
+
 /* Hinweis: Hier geht es weiter unten weiter */
 (function(){
   const b=$('#runter');let t=0,benutzt=false;
   const upd=()=>{
     const rest=document.documentElement.scrollHeight-scrollY-innerHeight;
-    b.classList.toggle('zeig',scrollY<60&&rest>160&&!benutzt);
+    b.classList.toggle('zeig',document.body.dataset.v!=='fuehrung'&&scrollY<60&&rest>160&&!benutzt);
   };
   b.addEventListener('click',()=>{scrollBy({top:innerHeight*.75,behavior:RM?'auto':'smooth'})});
   addEventListener('scroll',()=>{if(scrollY>60)benutzt=true;upd()},{passive:true});
