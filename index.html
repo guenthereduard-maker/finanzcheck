@@ -319,6 +319,195 @@ html:not(.js) .rv{opacity:1;transform:none}
 
 #konf{position:fixed;inset:0;pointer-events:none;z-index:50}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.blase{opacity:1;transform:none}.rv{opacity:1;transform:none}.bar{transition:none}.js .rv:not(.in) .wipeh{clip-path:none}}
+
+/* ===== Lebendig: Natur, Tiere, Menschen ===== */
+@font-face{font-family:"Caveat";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/caveat-latin-600-normal.woff2) format("woff2")}
+:root{--hand:"Caveat","Segoe Script",cursive;
+ --bg:#F8F1E2;--paper:#FFFCF5;--line:#E6DAC0;--leaf:#4E7B4C;--wiese:#E4EDD3;--herbst:#34503F;
+ --sk1:#BDDDE9;--sk2:#FDE8C2;--sun:#FFD36B;--glut:#FFB35A;--wolke:#FFFFFF;--vogel:#4A5A6E;--stern:0;
+ --h1:#CFE0B8;--h2:#B0CC94;--h3:#88AD6C;--gr:#628F53;--gr2:#406F3D;--baum1:#4D7C48;--baum2:#6C9B56;--weg:#EBD7AE;--licht:#FFE9A8;--sh:0 14px 34px rgba(61,52,28,.10)}
+@media (prefers-color-scheme:dark){:root{--bg:#0D1526;--paper:#16223A;--line:#2A3858;--leaf:#8FC28A;--wiese:#12211E;--herbst:#13291F;
+ --sk1:#0E1A36;--sk2:#4A4463;--sun:#F6EBC8;--glut:#8E87B8;--wolke:#6C6A8E;--vogel:#C9D0E6;--stern:.9;
+ --h1:#26384F;--h2:#1F3C40;--h3:#183429;--gr:#12291F;--gr2:#2D5C3F;--baum1:#1C4A34;--baum2:#256042;--weg:#3B3A3C;--licht:#FFD98A;--sh:0 14px 34px rgba(0,0,0,.35)}}
+body{overflow-x:hidden}
+.szene-host{position:relative;margin:0 -18px;height:clamp(250px,68vw,340px);border-radius:0 0 40px 40px;overflow:hidden;box-shadow:var(--sh)}
+.szene{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (min-width:900px){.szene-host{margin:0;height:430px;border-radius:40px}}
+.wolke{animation:wdrift linear infinite alternate}
+@keyframes wdrift{from{translate:-30px 0}to{translate:40px 0}}
+.glut{animation:atmen 7s ease-in-out infinite alternate;transform-origin:590px 178px}
+@keyframes atmen{from{transform:scale(.94);opacity:.85}to{transform:scale(1.06);opacity:1}}
+.vflug{animation:flug linear infinite both}
+@keyframes flug{from{translate:-60px 0}to{translate:var(--dx) -26px}}
+.vflug .fl{animation:flatter .7s ease-in-out infinite alternate;transform-origin:center}
+@keyframes flatter{from{transform:scaleY(1)}to{transform:scaleY(-.7)}}
+.baum{transform-box:fill-box;transform-origin:50% 100%;animation:wiegen 7s ease-in-out infinite alternate}
+@keyframes wiegen{from{transform:rotate(-.8deg)}to{transform:rotate(.9deg)}}
+.gras{transform-box:fill-box;transform-origin:50% 100%;animation:halm 5s ease-in-out infinite alternate}
+@keyframes halm{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.blume{transform-box:fill-box;transform-origin:50% 100%;animation:halm 6s ease-in-out infinite alternate}
+.falter{transform-box:fill-box;transform-origin:center;animation:fl2 .35s ease-in-out infinite alternate}
+@keyframes fl2{from{transform:scaleX(1)}to{transform:scaleX(.45)}}
+.fluegel{animation:fl3 .12s linear infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes fl3{from{transform:scaleY(1)}to{transform:scaleY(.4)}}
+.rauch{animation:rauch 6s ease-out infinite;opacity:0}
+.rauch.r2{animation-delay:3s}
+@keyframes rauch{0%{opacity:.8;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(16px,-46px) scale(2)}}
+.schwanz{transform-box:fill-box;transform-origin:0 100%;animation:wedel .5s ease-in-out infinite alternate}
+@keyframes wedel{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+.hund{animation:hundatmen 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes hundatmen{50%{transform:scale(1.015,.985)}}
+.ohr{transform-box:fill-box;transform-origin:50% 100%;animation:ohr 6s ease-in-out infinite}
+.ohr2{transform-box:fill-box;transform-origin:50% 100%;animation:ohr 6s ease-in-out 2.4s infinite}
+@keyframes ohr{0%,86%,100%{transform:rotate(0)}91%{transform:rotate(-14deg)}95%{transform:rotate(4deg)}}
+.mensch{animation:menschatmen 4.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes menschatmen{50%{transform:scale(1.006,.994)}}
+/* Begleiter-Vogel */
+.begl{width:68px;height:auto;display:block;overflow:visible}
+.begl .hupf{animation:hupf 4.5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes hupf{0%,70%,100%{transform:translateY(0)}76%{transform:translateY(-6px)}82%{transform:translateY(0)}88%{transform:translateY(-3px)}}
+.begl .kopf{transform-box:fill-box;transform-origin:30% 80%;animation:neigen 6s ease-in-out infinite}
+@keyframes neigen{0%,60%,100%{transform:rotate(0)}70%,80%{transform:rotate(-9deg)}}
+.begl .auge{transform-box:fill-box;transform-origin:center;animation:blinzeln 5s infinite}
+@keyframes blinzeln{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.gruss{position:relative;margin:-16px 6px 8px;padding:18px 18px 14px;z-index:3;border-radius:28px 28px 26px 26px;box-shadow:var(--sh)}
+.gruss .begl-h{position:absolute;left:26px;top:-40px;pointer-events:none}
+.gruss .gt{font-size:19px}
+.gruss .gt b{font-family:var(--f-d);font-size:24px}
+.gruss .hand{font:600 27px/1 var(--hand);color:var(--leaf);display:block;margin-bottom:2px}
+@media (min-width:900px){.gruss{max-width:560px;margin:-60px auto 10px 28px}}
+/* Wiesen-Abschnitte mit weicher Kante */
+.wiesig{position:relative;margin:58px 0 0;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:46px calc(50vw - 50% + 0px) 50px;background:var(--wiese)}
+.wiesig::before{content:"";position:absolute;left:0;right:0;top:-37px;height:38px;background:var(--wiese);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V24C120 -4 250 -6 380 14S640 44 800 18 1070 -8 1200 22V40Z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V24C120 -4 250 -6 380 14S640 44 800 18 1070 -8 1200 22V40Z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+.wiesig>*{max-width:1040px;margin-left:auto;margin-right:auto}
+.wiesig>.sect{padding-top:0}
+.herbstig{background:var(--herbst);color:#F6EFDD}
+.herbstig::before{background:var(--herbst)}
+body[data-v=home] .wrap{overflow:visible}
+/* Kaufkraft im Herbstlaub */
+.kauf{background:transparent;padding:0;color:inherit;border-radius:0}
+.kauf p,.kauf .jahr,.kauf small{color:#F6EFDD}
+.kauf .o{stroke:rgba(255,245,220,.5)}
+.blatt{position:absolute;top:-30px;width:16px;height:12px;border-radius:0 80% 0 80%;opacity:0;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.9}100%{transform:translate(60px,420px) rotate(260deg);opacity:0}}
+.herbstig .sect>h2{color:#F6EFDD}
+/* Themen als Wiese */
+.wiesig .kachel{box-shadow:var(--sh);border-width:1.5px;border-radius:24px;background:var(--paper)}
+.wiesig .kachel:hover{transform:translateY(-3px) rotate(-.4deg)}
+.wiesig .lead{color:var(--ink);opacity:.78}
+/* Eduard, Handschrift */
+.ich{position:relative;border:0;background:var(--paper);box-shadow:var(--sh);border-radius:34px 34px 30px 30px}
+.ich .begl-h{position:absolute;right:26px;top:-44px;pointer-events:none}
+.ich .hand{font:600 34px/1 var(--hand);color:var(--leaf);margin-top:2px}
+.mono{background:var(--leaf);color:#fff;box-shadow:0 0 0 6px var(--paper),0 0 0 8px var(--sonne,#F2B544)}
+.endwiese{margin:30px calc(50% - 50vw) 24px;height:120px;overflow:hidden;position:relative}
+.endwiese .wiese-svg{position:absolute;inset:0;width:100%;height:100%}
+.top b{font-family:var(--f-d)}
+.btn.gold{background:linear-gradient(180deg,#D4A532,#B8901F)}
+/* Rente-Teaser und Rente-Seite */
+.rteaser{display:grid;gap:16px;margin-top:18px}
+.rteaser .pill{display:flex;flex-wrap:wrap;gap:8px}
+.rteaser .pill span{padding:8px 14px;border-radius:99px;background:var(--paper);box-shadow:0 2px 8px rgba(61,52,28,.08);font-weight:600;font-size:16px}
+body[data-v=rente] .wrap{max-width:760px}
+body[data-v=rente] #runter{display:none!important}
+.rente h2.rt{font-size:clamp(34px,8.4vw,52px);line-height:1.04;margin:6px 0 12px}
+.rente .szene-host{margin:0 -18px;height:clamp(180px,48vw,260px)}
+@media (min-width:900px){.rente .szene-host{margin:0;height:300px}}
+.rente .hand{font:600 30px/1 var(--hand);color:var(--leaf)}
+.rente section{margin:34px 0 0}
+.rente h3{font-size:clamp(26px,6.4vw,34px);margin-bottom:8px}
+.rente .fragen{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 4px}
+.rente .fragen button{padding:14px;border-radius:22px;border:0;background:var(--paper);box-shadow:var(--sh);text-align:left;font:600 17px/1.25 var(--f-b);min-height:84px;transition:transform .2s}
+.rente .fragen button:hover{transform:translateY(-3px)}
+.rente .fragen button em{display:block;font:600 24px/1 var(--hand);color:var(--leaf);font-style:normal;margin-bottom:4px}
+.brief{position:relative;margin:16px auto;max-width:430px;padding:22px 22px 26px;background:#FFFEFA;color:#1d2a3f;border-radius:6px;box-shadow:0 18px 40px rgba(61,52,28,.18);transform:rotate(-1deg)}
+.brief::after{content:"";position:absolute;inset:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);pointer-events:none}
+.brief small{display:block;color:#6b7385;font-size:12.5px}
+.brief h4{margin:10px 0 2px;font:700 16px var(--f-b)}
+.brief .zeil{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:8px 0;padding:8px 10px;border-radius:10px;border:0;width:100%;text-align:left;background:#F6F1E4;font-size:15px;line-height:1.25;color:inherit;transition:background .25s,transform .25s}
+.brief .zeil b{white-space:nowrap;font-family:var(--f-d);font-size:17px}
+.brief .zeil.mark{background:#FBE8A6}
+.brief .zeil:hover{transform:translateX(3px);background:#FBE8A6}
+.brief .stempel{position:absolute;right:12px;bottom:10px;font:600 20px var(--hand);color:#B5523A;border:2px solid #B5523A;border-radius:8px;padding:2px 8px;transform:rotate(8deg);opacity:.85}
+.erkl{margin:8px auto 0;max-width:430px;min-height:76px;padding:14px 16px;border-radius:18px;background:var(--goldsoft);color:#2A1F05;font-size:17px;line-height:1.35}
+.acc{display:grid;gap:10px;margin-top:14px}
+.acc details{border-radius:20px;background:var(--paper);box-shadow:0 2px 10px rgba(61,52,28,.08);overflow:hidden}
+.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:15px 16px;font:700 18px/1.2 var(--f-b);min-height:58px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--wiese);color:var(--leaf);font-style:normal}
+.acc summary::after{content:"+";margin-left:auto;font:600 26px var(--f-b);color:var(--leaf);transition:transform .3s}
+.acc details[open] summary::after{transform:rotate(45deg)}
+.acc details p{margin:0;padding:0 18px 16px 62px;color:var(--mute);line-height:1.45}
+.rechner{padding:20px;border-radius:30px;background:var(--paper);box-shadow:var(--sh)}
+.rechner label{display:block;font-weight:700;margin:12px 0 6px}
+.rechner input[type=number]{width:100%;min-height:54px;padding:0 16px;border-radius:16px;border:2px solid var(--line);background:var(--bg);font:700 22px var(--f-d);color:var(--ink)}
+.rechner .zeile2{display:flex;justify-content:space-between;font-weight:700}
+.chips6{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.chips6 .chip{justify-content:center;padding:10px 2px;min-height:48px;font-size:15px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 6px;text-align:center;align-items:end}
+.zwei .sp{display:grid;justify-items:center;gap:8px}
+.zwei .mu{height:150px;width:100%;display:grid;place-items:center}
+.zwei .mu div{border-radius:50%;display:grid;place-items:center;font:700 calc(var(--d,130px)*.17) var(--f-d);white-space:nowrap;transition:all .5s cubic-bezier(.3,1.2,.5,1)}
+.zwei .a .mu div{width:130px;height:130px;border:3px dashed var(--mute)}
+.zwei .b .mu div{background:var(--gold);color:#2A1F05}
+.zwei small{font-size:15px;line-height:1.25;color:var(--mute)}.zwei small b{display:block;color:var(--ink);font-size:16px}
+.fazit{margin:14px 0 0;padding:14px 16px;border-radius:18px;background:var(--goldsoft);color:#2A1F05;font-size:18px;line-height:1.4}
+.heat{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:14px 0 4px}
+.heat div{padding:8px 2px;border-radius:10px;text-align:center;font-size:14px;line-height:1.15;color:#fff;font-weight:700}
+.heat div span{display:block;font-weight:600;font-size:12px;opacity:.85}
+.zettel{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.zettel>div{padding:16px 14px;border-radius:6px;background:#FFFEF6;color:#2a2a2a;box-shadow:0 14px 30px rgba(61,52,28,.16)}
+.zettel .alt{transform:rotate(-1.6deg);background:#FFFBEA}
+.zettel .neu{transform:rotate(1.2deg);border-radius:26px;background:#101827;color:#EAF0FB;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.zettel h4{margin:0 0 8px;font:600 25px/1 var(--hand)}
+.zettel .alt h4{font-size:24px}
+.zettel{align-items:start}.zettel .z{display:flex;justify-content:space-between;gap:6px;padding:5px 0;border-bottom:1px dashed rgba(0,0,0,.2);font:600 18px/1.1 var(--hand)}.zettel .z span:last-child{white-space:nowrap}
+.zettel .neu .z{border-color:rgba(255,255,255,.2);font:600 15.5px/1.2 var(--f-b)}
+.zettel .sum{display:flex;justify-content:space-between;margin-top:8px;font:700 18px var(--f-d)}
+.zettel .neu .sum{color:#FFD36B}
+.mehr{margin:6px 0 0;font:600 30px/1.1 var(--hand);color:var(--leaf);text-align:center}
+.zahlen{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.zahlen div{padding:16px 14px;border-radius:24px;background:var(--paper);box-shadow:0 2px 10px rgba(61,52,28,.08)}
+.zahlen b{display:block;font:700 clamp(30px,8vw,40px)/1 var(--f-d);color:var(--leaf)}
+.zahlen span{font-size:15px;line-height:1.3;color:var(--mute)}
+.gen{display:grid;gap:12px;margin:14px 0}
+.gen .reihe{padding:14px 16px;border-radius:22px;background:var(--paper);box-shadow:0 2px 10px rgba(61,52,28,.08)}
+.gen .reihe h5{margin:0 0 6px;font:600 25px/1 var(--hand);color:var(--leaf)}
+.gen .figs{display:flex;align-items:flex-end;flex-wrap:wrap;gap:4px}
+.gen .fig{width:24px;height:40px;position:relative}
+.gen .fig::before{content:"";position:absolute;left:6px;top:0;width:12px;height:12px;border-radius:50%;background:#F0C8A4}
+.gen .fig::after{content:"";position:absolute;left:3px;top:13px;width:18px;height:26px;border-radius:9px 9px 4px 4px;background:var(--c,#3E7C8C)}
+.gen .fig.rentner::after{background:#D9694A}
+.gen .fig.rentner{height:44px}
+.gen .fig.rentner::before{background:#E9D8C8}
+.gen .fig{animation:rein .5s both}
+.gen p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.balk2{display:grid;gap:8px;margin:12px 0}
+.balk2 .b{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-weight:600;font-size:16px}
+.balk2 .b i{grid-column:1/-1;height:16px;border-radius:99px;background:var(--wiese);overflow:hidden}
+.balk2 .b i s{display:block;height:100%;width:var(--w);border-radius:99px;background:var(--leaf);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.balk2 .b.r i s{background:#D9694A}
+.js .rente .rv:not(.in) .balk2 .b i s{width:0}
+.land{display:grid;gap:12px;margin-top:12px}
+.land select{width:100%;min-height:56px;padding:0 14px;border-radius:16px;border:2px solid var(--line);background:var(--paper);font:700 19px var(--f-b);color:var(--ink)}
+.vsr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vsr div{padding:14px;border-radius:20px;background:var(--paper);box-shadow:0 2px 10px rgba(61,52,28,.08);text-align:center}
+.vsr b{display:block;font:700 28px var(--f-d)}
+.vsr span{font-size:15px;color:var(--mute)}
+.vsr .m b{color:#3E7C8C}.vsr .f b{color:#D9694A}
+.quell{font-size:13.5px;line-height:1.4;color:var(--mute);margin-top:12px}
+.rcta{margin:30px 0 0;padding:24px 20px;border-radius:32px;background:var(--herbst);color:#F6EFDD;position:relative}
+.rcta .hand{color:#FFD98A}
+.rcta h3{color:#fff}
+.rcta .acts{display:grid;gap:10px;margin-top:14px}
+.rcta .acts .btn{width:100%}
+.rcta .btn.line{color:#F6EFDD;border-color:#F6EFDD}
+.rcta ol{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:rr}
+.rcta ol li{counter-increment:rr;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center}
+.rcta ol li::before{content:counter(rr);width:34px;height:34px;border-radius:50%;background:#FFD98A;color:#2A1F05;display:grid;place-items:center;font:700 17px var(--f-d)}
+@media (max-width:420px){.chips6{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){.blatt{display:none}}
+
 </style>
 </head>
 <body>
@@ -327,6 +516,7 @@ html:not(.js) .rv{opacity:1;transform:none}
 <main class="wrap">
   <div class="top"><b>Eduard Günther</b><span>Finanzberater der DVAG</span></div>
   <div id="home">
+    <div class="szene-host" data-szene role="img" aria-label="Gezeichnete Landschaft bei Sonnenaufgang: eine Familie mit Hund auf dem Weg zum Haus, Hase, Vögel und Schmetterlinge"></div>
     <section class="gruss" id="gruss" aria-live="polite"></section>
     <section class="hero">
       <div class="hero-t">
@@ -361,13 +551,21 @@ html:not(.js) .rv{opacity:1;transform:none}
       </ol>
     </section>
 
-    <section class="sect rv">
+    <section class="sect rv wiesig">
       <h2 class="wipeh">Oder fang bei deinem Thema an</h2>
       <p class="lead">Tippe ein Thema an. Du bekommst die wichtigsten Punkte und siehst, was in den Tarifen steckt.</p>
       <div class="kacheln" id="kacheln"></div>
     </section>
 
-    <section class="sect rv" id="kaufsect">
+    <section class="sect rv rteaser">
+      <span class="hand" style="font:600 30px/1 var(--hand);color:var(--leaf)">Der Brief im Ordner</span>
+      <h2 class="wipeh">Meine Rente: Wie viel bekomme ich wirklich?</h2>
+      <p class="lead">Einmal im Jahr kommt ein Brief von der Rentenversicherung. Wir lesen ihn zusammen, Zeile für Zeile, und du siehst, was dein Geld später noch kaufen kann.</p>
+      <div class="pill"><span>Brief verstehen</span><span>Kaufkraft ausrechnen</span><span>Einkaufszettel 1983 gegen heute</span></div>
+      <button class="btn gold" data-rente>Meine Rente ansehen</button>
+    </section>
+
+    <section class="sect rv wiesig herbstig" id="kaufsect">
       <h2 class="wipeh">Und wenn nichts passiert?</h2>
       <div class="kauf">
         <div class="mz2"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="o" cx="100" cy="100" r="92"/><circle id="kc" cx="100" cy="100" r="92"/><text id="kmz" x="100" y="104">100 €</text><text id="kml" x="100" y="132">Kaufkraft</text></svg></div>
@@ -388,6 +586,7 @@ html:not(.js) .rv{opacity:1;transform:none}
     </section>
 
     <section class="ich rv" id="ich">
+      <div class="begl-h" data-begl></div>
       <div class="mono" aria-hidden="true">EG</div>
       <div class="txt">
         <h2>Ich schaue gern mit dir drauf.</h2>
@@ -397,9 +596,11 @@ html:not(.js) .rv{opacity:1;transform:none}
         <small>So werde ich bezahlt: vom Produktpartner, einmalig beim Abschluss, bei manchen Produkten auch laufend. Du entscheidest ohne Druck und ohne Zeitlimit. Mit dem Absenden stimmst du zu, dass ich dich per WhatsApp kontaktiere. Du kannst jederzeit „Stopp“ schreiben.</small>
       </div>
     </section>
+    <div class="endwiese" data-wiese></div>
   </div>
 
   <div id="thema" hidden></div>
+  <div id="rente" class="rente" hidden></div>
   <div id="fuehrung" hidden></div>
 
   <div id="check" hidden>
@@ -565,7 +766,7 @@ let cur=0;
 /* Schritte */
 const steps=[...document.querySelectorAll('.step')];
 const dots=$('#dots');steps.forEach(()=>dots.appendChild(document.createElement('i')));
-function show(v){['home','thema','check','fuehrung'].forEach(x=>{$('#'+x).hidden=x!==v});document.body.dataset.v=v;window.scrollTo({top:0});if(window.leiste)leiste();if(window.zeichneHome)zeichneHome()}
+function show(v){['home','thema','check','fuehrung','rente'].forEach(x=>{$('#'+x).hidden=x!==v});document.body.dataset.v=v;window.scrollTo({top:0});if(window.leiste)leiste();if(window.zeichneHome)zeichneHome()}
 function go(n){
   show('check');cur=n;steps.forEach((s,i)=>s.classList.toggle('show',i===n));
   [...dots.children].forEach((d,i)=>d.classList.toggle('on',i<=n));
@@ -696,7 +897,7 @@ function thema(id){
   show('thema');
 }
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-t]');if(t){thema(t.dataset.t);return}
+  const t=e.target.closest('[data-t]');if(t){if(t.dataset.t==='rente'){rente();return}thema(t.dataset.t);return}
   if(e.target.closest('[data-home]'))show('home');
   if(e.target.closest('#tocheck'))go(0);
 });
@@ -777,12 +978,248 @@ const HALLO='Hallo Eduard, ich habe mir deine Seite angeschaut und habe eine Fra
   window.zeichneHome=draw;draw();
 })();
 
+/* ===== Lebendige Bilder: Szene, Tiere, Menschen (alles selbst gezeichnet, passt sich Hell/Dunkel an) ===== */
+function rng(seed){let s=seed;return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+const HAUT='#F0C8A4';
+function mensch(x,y,h,kl,haar,hose,o){
+  o=o||{};const hd=h*.115,bw=h*.165;
+  return `<g transform="translate(${x} ${y})"><g class="mensch">
+  <rect x="${-h*.06}" y="${-h*.3}" width="${h*.05}" height="${h*.3}" rx="${h*.02}" fill="${hose}"/>
+  <rect x="${h*.012}" y="${-h*.3}" width="${h*.05}" height="${h*.3}" rx="${h*.02}" fill="${hose}"/>
+  <path d="M${-bw} ${-h*.29} Q${-bw*1.08} ${-h*.6} ${-bw*.55} ${-h*.775} L${bw*.55} ${-h*.775} Q${bw*1.08} ${-h*.6} ${bw} ${-h*.29}Z" fill="${kl}"/>
+  <circle cx="0" cy="${-h*.88}" r="${hd}" fill="${HAUT}"/>
+  <path d="M${-hd*1.05} ${-h*.875} a${hd*1.05} ${hd*1.05} 0 0 1 ${hd*2.1} 0 q${-hd*.5} ${-hd*.7} ${-hd*1.05} ${-hd*.55} q${-hd*.55} ${-hd*.15} ${-hd*1.05} ${hd*.55}z" fill="${haar}"/>
+  ${o.lang?`<path d="M${-hd*1.02} ${-h*.9} q${-hd*.25} ${hd*1.8} ${hd*.35} ${hd*2.1} L${-hd*.5} ${-h*.88}z" fill="${haar}"/>`:''}
+  </g></g>`;
+}
+function baum(x,y,s,c1,c2){
+  return `<g transform="translate(${x} ${y}) scale(${s})"><g class="baum"><rect x="-3" y="-22" width="6" height="22" rx="2" fill="#7A5A3E"/><circle cx="0" cy="-36" r="19" fill="${c1}"/><circle cx="-13" cy="-27" r="13" fill="${c2}"/><circle cx="13" cy="-28" r="12" fill="${c2}"/><circle cx="3" cy="-46" r="11" fill="${c2}"/></g></g>`;
+}
+function tuff(x,y,r){
+  const a=[];for(let i=0;i<3;i++){const dx=(r()-.5)*6,h=9+r()*9,b=(r()-.5)*7;a.push(`M${x+dx} ${y} q${b} ${-h*.6} ${b*1.6} ${-h}`)}
+  return `<path class="gras" d="${a.join(' ')}" style="animation-delay:${(r()*4).toFixed(1)}s"/>`;
+}
+function blume(x,y,c,r0){return `<g class="blume"><path d="M${x} ${y} v${-8-r0*5}" stroke="var(--gr2)" stroke-width="1.4" fill="none"/><circle cx="${x}" cy="${y-9-r0*5}" r="3.1" fill="${c}"/><circle cx="${x}" cy="${y-9-r0*5}" r="1.1" fill="#FFE9A0"/></g>`}
+function falter(x,y,c1,c2,d,pfad){
+  return `<g transform="translate(${x} ${y})"><g><animateMotion dur="${d}s" repeatCount="indefinite" path="${pfad}"/><g class="falter"><ellipse cx="-4.5" cy="-2" rx="5" ry="3.6" fill="${c1}" transform="rotate(-25 -4.5 -2)"/><ellipse cx="-3.5" cy="3" rx="3.5" ry="2.6" fill="${c2}"/><ellipse cx="4.5" cy="-2" rx="5" ry="3.6" fill="${c1}" transform="rotate(25 4.5 -2)"/><ellipse cx="3.5" cy="3" rx="3.5" ry="2.6" fill="${c2}"/><rect x="-.7" y="-4" width="1.4" height="9" rx=".7" fill="#4A3A2E"/></g></g></g>`;
+}
+function biene(x,y,d,pfad){
+  return `<g transform="translate(${x} ${y})"><g><animateMotion dur="${d}s" repeatCount="indefinite" path="${pfad}"/><g><ellipse cx="0" cy="0" rx="4.4" ry="3" fill="#F2C233"/><rect x="-1.6" y="-3" width="1.3" height="6" fill="#3B2E1E"/><rect x="1" y="-3" width="1.3" height="6" fill="#3B2E1E"/><ellipse class="fluegel" cx="-1" cy="-4" rx="3" ry="1.8" fill="#fff" opacity=".7"/></g></g></g>`;
+}
+function vogelFlug(x,y,s,d,dx,del){
+  return `<g class="vflug" style="--dx:${dx}px;animation-duration:${d}s;animation-delay:${del}s" transform="translate(${x} ${y}) scale(${s})"><path class="fl" d="M-9 0 q4.5 -7 9 0 q4.5 -7 9 0" fill="none" stroke="var(--vogel)" stroke-width="2" stroke-linecap="round"/></g>`;
+}
+function wolke(x,y,s,d){return `<g class="wolke" style="animation-duration:${d}s" transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="34" ry="9" fill="var(--wolke)"/><ellipse cx="-14" cy="-7" rx="17" ry="10" fill="var(--wolke)"/><ellipse cx="9" cy="-9" rx="20" ry="12" fill="var(--wolke)"/></g>`}
+function hund(x,y,s){
+  return `<g transform="translate(${x} ${y}) scale(${s})"><g class="hund"><path class="schwanz" d="M17 -17 q9 -12 4 -22" fill="none" stroke="#B07A45" stroke-width="4.5" stroke-linecap="round"/><ellipse cx="0" cy="-15" rx="19" ry="9.5" fill="#C48A52"/><ellipse cx="-5" cy="-10.5" rx="9" ry="5.5" fill="#F4E6D0"/><circle cx="-20" cy="-24" r="8.6" fill="#C48A52"/><ellipse cx="-27" cy="-22" rx="5.2" ry="3.7" fill="#F4E6D0"/><circle cx="-31" cy="-22.5" r="1.7" fill="#3A2A22"/><ellipse cx="-16.5" cy="-30" rx="3.6" ry="6" fill="#8B5A2E" transform="rotate(-18 -16.5 -30)"/><circle cx="-21" cy="-26" r="1.3" fill="#3A2A22"/><rect x="-14" y="-8" width="4.4" height="9" rx="2" fill="#B07A45"/><rect x="-7" y="-8" width="4.4" height="9" rx="2" fill="#C48A52"/><rect x="8" y="-8" width="4.4" height="9" rx="2" fill="#B07A45"/><rect x="14" y="-8" width="4.4" height="9" rx="2" fill="#C48A52"/></g></g>`;
+}
+function hase(x,y,s){
+  return `<g class="hase" transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="-12" rx="17" ry="12" fill="#CDB9A2"/><circle cx="-4" cy="-4" r="0" /><circle cx="19" cy="-28" r="10" fill="#D8C6B1"/><g class="ohr"><ellipse cx="15" cy="-46" rx="3.6" ry="11" fill="#D8C6B1" transform="rotate(-8 15 -46)"/><ellipse cx="15.6" cy="-45" rx="1.7" ry="8" fill="#EBB6B0" transform="rotate(-8 15.6 -45)"/></g><g class="ohr2"><ellipse cx="23.5" cy="-46" rx="3.6" ry="11" fill="#CDB9A2" transform="rotate(10 23.5 -46)"/></g><circle cx="23" cy="-29" r="1.5" fill="#33261C"/><circle cx="28" cy="-26" r="1.6" fill="#E59A9A"/><circle cx="-17" cy="-14" r="5.2" fill="#F6EFE6"/><ellipse cx="9" cy="-2" rx="7" ry="3.4" fill="#C2AD95"/></g>`;
+}
+function marienkaefer(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="6" ry="5" fill="#D9442F"/><path d="M0 -5 v10" stroke="#2D1E1A" stroke-width=".9"/><circle cx="-2.5" cy="-1.5" r="1.1" fill="#2D1E1A"/><circle cx="2.5" cy="1.5" r="1.1" fill="#2D1E1A"/><circle cx="2.4" cy="-2" r=".9" fill="#2D1E1A"/><circle cx="0" cy="-6" r="2.2" fill="#2D1E1A"/></g>`}
+function begleiterVogel(){
+  return `<svg class="begl" viewBox="0 0 80 66" aria-hidden="true"><g class="hupf"><path d="M18 40 L2 50 L7 42 L1 38Z" fill="#6E5139"/><ellipse cx="38" cy="38" rx="24" ry="19" fill="#8A6B4C"/><path d="M40 33 q14 4 14 18 q-14 6 -26 -3z" fill="#E9874A"/><ellipse cx="31" cy="38" rx="13" ry="8" fill="#6E5139" transform="rotate(-18 31 38)"/><g class="kopf"><circle cx="53" cy="23" r="13.5" fill="#8A6B4C"/><path d="M47 28 q9 10 18 1 q-2 8 -9 9 q-8 -1 -9 -10z" fill="#E9874A"/><circle cx="57" cy="20" r="3.6" fill="#fff"/><circle class="auge" cx="58" cy="20.3" r="2" fill="#2B2018"/><path d="M64 21 l9 3.2 l-9 3.2z" fill="#E8B23A"/></g><path d="M34 56 v8 M43 56 v8" stroke="#6E5139" stroke-width="2.2" stroke-linecap="round"/></g></svg>`;
+}
+function szeneSVG(id,opt){
+  opt=opt||{};const r=rng(opt.seed||7);let gr='',bl='';
+  for(let i=0;i<70;i++){const x=r()*800,y=400+r()*58;gr+=tuff(x,y,r)}
+  const fc=['#F7F3E8','#F2B544','#E9805C','#F2D1E0','#9FC3E8'];
+  for(let i=0;i<26;i++){bl+=blume(10+r()*780,414+r()*42,fc[Math.floor(r()*fc.length)],r())}
+  let st='';for(let i=0;i<34;i++){st+=`<circle cx="${(r()*800).toFixed(0)}" cy="${(r()*210).toFixed(0)}" r="${(.6+r()*1.3).toFixed(1)}" fill="#fff" opacity="${(.4+r()*.6).toFixed(2)}"/>`}
+  return `<svg class="szene" viewBox="0 0 800 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="sk${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sk1)"/><stop offset="1" stop-color="var(--sk2)"/></linearGradient>
+  <radialGradient id="gl${id}"><stop offset="0" stop-color="var(--glut)" stop-opacity=".7"/><stop offset="1" stop-color="var(--glut)" stop-opacity="0"/></radialGradient></defs>
+  <rect width="800" height="460" fill="url(#sk${id})"/>
+  <g class="sterne" style="opacity:var(--stern)">${st}</g>
+  <circle class="glut" cx="590" cy="178" r="210" fill="url(#gl${id})"/>
+  <circle cx="590" cy="178" r="42" fill="var(--sun)"/>
+  ${wolke(140,86,1,95)}${wolke(430,56,.7,120)}${wolke(690,110,.8,105)}
+  ${vogelFlug(250,120,1.1,26,330,0)}${vogelFlug(285,138,.8,26,330,.6)}${vogelFlug(120,170,.9,34,460,5)}
+  <path d="M0 292 C110 252 215 268 330 290 C450 312 560 252 680 262 C742 268 780 282 800 290 L800 460 L0 460Z" fill="var(--h1)"/>
+  <path d="M0 338 C90 298 200 306 300 328 C420 352 520 306 640 314 C720 319 772 338 800 348 L800 460 L0 460Z" fill="var(--h2)"/>
+  ${baum(60,336,1.05,'var(--baum1)','var(--baum2)')}${baum(98,330,.8,'var(--baum2)','var(--baum1)')}${baum(380,346,.9,'var(--baum1)','var(--baum2)')}${baum(742,330,1.1,'var(--baum2)','var(--baum1)')}
+  <g transform="translate(176 322)"><rect x="0" y="-34" width="52" height="34" rx="2" fill="#EBD0A6"/><path d="M-7 -33 L26 -62 L59 -33Z" fill="#B8553C"/><rect x="38" y="-62" width="8" height="20" fill="#8A4B3A"/><rect x="8" y="-25" width="13" height="13" rx="1.5" fill="var(--licht)"/><rect x="31" y="-23" width="11" height="23" rx="1.5" fill="#7A4E36"/>
+  <circle class="rauch" cx="42" cy="-68" r="4" fill="var(--wolke)"/><circle class="rauch r2" cx="42" cy="-68" r="4" fill="var(--wolke)"/></g>
+  <path d="M0 386 C120 356 250 376 400 392 C540 408 680 364 800 376 L800 460 L0 460Z" fill="var(--h3)"/>
+  <path d="M318 460 L398 460 C386 428 300 410 222 350 L208 352 C272 418 344 432 318 460Z" fill="var(--weg)"/>
+  ${baum(30,396,1.3,'var(--baum1)','var(--baum2)')}${baum(770,392,1.35,'var(--baum1)','var(--baum2)')}
+  <path d="M0 410 C140 392 300 420 460 412 C600 405 700 392 800 402 L800 460 L0 460Z" fill="var(--gr)"/>
+  <g stroke="var(--gr2)" stroke-width="1.7" fill="none" stroke-linecap="round">${gr}</g>
+  ${bl}
+  ${hase(120,438,.95)}${marienkaefer(214,448,1)}
+  ${mensch(548,418,96,'#D9694A','#3A2B22','#3B4A63',{lang:1})}
+  ${mensch(595,418,58,'#E8B84A','#B9783A','#4B6E8B')}
+  ${mensch(641,418,100,'#3E7C8C','#2F2620','#33425A')}
+  <path d="M556 346 L561 372 M562 372 L582 391 M609 391 L631 372 M634 346 L632 372" stroke="#D9694A" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+  <path d="M561 372 L582 391 M609 391 L632 372" stroke="${HAUT}" stroke-width="3" stroke-linecap="round" fill="none"/>
+  ${hund(725,424,1.05)}
+  ${falter(300,420,'#F2B544','#E9805C',16,'M0 0 c30 -40 70 -20 90 -50 s30 40 70 10 s20 -30 -20 -30 s-60 40 -140 70')}
+  ${falter(500,430,'#9FC3E8','#F7F3E8',20,'M0 0 c-30 -30 -70 -10 -90 -40 s-20 30 -60 20 s10 -40 50 -30 s60 30 100 50')}
+  ${biene(420,424,9,'M0 0 c20 -14 40 -6 52 -20 s-6 24 -30 18 s-30 -20 -22 2')}
+  </svg>`;
+}
+function wieseSVG(){
+  const r=rng(11);let gr='',bl='';for(let i=0;i<46;i++){gr+=tuff(r()*800,70+r()*28,r)}
+  const fc=['#F7F3E8','#F2B544','#E9805C','#F2D1E0','#9FC3E8'];
+  for(let i=0;i<20;i++){bl+=blume(10+r()*780,82+r()*20,fc[Math.floor(r()*fc.length)],r())}
+  return `<svg class="wiese-svg" viewBox="0 0 800 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><path d="M0 40 C140 18 300 46 460 34 C600 24 700 14 800 28 L800 100 L0 100Z" fill="var(--h3)"/><path d="M0 56 C150 40 300 62 460 52 C600 44 700 36 800 46 L800 100 L0 100Z" fill="var(--gr)"/><g stroke="var(--gr2)" stroke-width="1.7" fill="none" stroke-linecap="round">${gr}</g>${bl}${hase(640,92,1)}${marienkaefer(300,92,1.3)}${falter(180,70,'#F2B544','#E9805C',14,'M0 0 c20 -20 50 -10 60 -30 s20 20 50 10 s10 -20 -20 -20 s-50 20 -90 40')}</svg>`;
+}
+document.querySelectorAll('[data-szene]').forEach((el,i)=>{el.innerHTML=szeneSVG(i,{seed:7+i})});
+document.querySelectorAll('[data-wiese]').forEach(el=>{el.innerHTML=wieseSVG()});
+document.querySelectorAll('[data-begl]').forEach(el=>{el.innerHTML=begleiterVogel()});
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('svg').forEach(s=>{try{s.pauseAnimations()}catch(e){}});
+
+function befuellen(R){R.querySelectorAll("[data-szene]").forEach((el,i)=>{el.innerHTML=szeneSVG(i+3,{seed:21+i})});R.querySelectorAll("[data-wiese]").forEach(el=>{el.innerHTML=wieseSVG()});R.querySelectorAll("[data-begl]").forEach(el=>{el.innerHTML=begleiterVogel()})}
+
+/* ===== Meine Rente: Brief verstehen, Kaufkraft, System, Zahlen ===== */
+const LAENDER=[['Baden-Württemberg',1679],['Bayern',1617],['Berlin-Ost',1686],['Berlin-West',1565],['Brandenburg',1572],['Bremen',1603],['Hamburg',1674],['Hessen',1678],['Mecklenburg-Vorpommern',1527],['Niedersachsen',1616],['Nordrhein-Westfalen',1708],['Rheinland-Pfalz',1644],['Saarland',1741],['Sachsen',1529],['Sachsen-Anhalt',1515],['Schleswig-Holstein',1625],['Thüringen',1509]];
+const BRIEF=[
+ ['Rente bei voller Erwerbsminderung','1.384 €','Das bekämst du, wenn du heute aus gesundheitlichen Gründen weniger als drei Stunden am Tag arbeiten könntest. Das gilt nur für diesen Fall, und oft ist es deutlich weniger als ein Gehalt.'],
+ ['Regelaltersrente, ohne Erhöhungen','1.480 €','So viel Rente bekämst du ab der Regelaltersgrenze, wenn du bis dahin so weiter einzahlst wie in den letzten fünf Jahren. Gerechnet wird mit dem heutigen Rentenwert, also ohne künftige Erhöhungen. Eine Schätzung, keine Zusage.'],
+ ['Wenn die Rente jedes Jahr um 1 % steigt','1.680 €','Dieselbe Rechnung, aber mit einer Erhöhung von 1 % pro Jahr. Die Zahl wird größer. Ob du damit am Ende mehr kaufen kannst, hängt davon ab, wie stark die Preise steigen.'],
+ ['Wenn die Rente jedes Jahr um 2 % steigt','1.910 €','Noch einmal dieselbe Rechnung, diesmal mit 2 % pro Jahr. Auch hier gilt: Die Zahl im Brief sagt nicht, was du später dafür kaufen kannst.']];
+const HINWEISE=[
+ ['Steuern','Gesetzliche Renten sind grundsätzlich steuerpflichtig. Wie viel davon versteuert wird, hängt von deinem Rentenbeginn und deinen anderen Einkünften ab. Seit 2005 steigt der steuerpflichtige Anteil Schritt für Schritt. Wer später in Rente geht, versteuert deshalb einen größeren Teil.'],
+ ['Rentenbeginn','Wann du ohne Abschläge in Rente gehst, hängt von deinem Geburtsjahr ab. Die Regelaltersgrenze wird schrittweise von 65 auf 67 Jahre angehoben.'],
+ ['Kranken- und Pflegeversicherung','Auch als Rentner zahlst du Beiträge. Bei gesetzlich Versicherten werden sie direkt von der Rente abgezogen. Darum landet auf dem Konto weniger, als im Brief steht. Wie viel, hängt vom Beitragssatz und von deinen Renteneinkünften ab.'],
+ ['Erwerbsminderung','Wenn du aus gesundheitlichen Gründen weniger als drei Stunden am Tag arbeiten kannst, kann dir eine Rente wegen voller Erwerbsminderung zustehen. Dafür müssen die Versicherungszeiten stimmen, und du brauchst eine ärztliche Bestätigung.'],
+ ['Was du schon erworben hast','Ansprüche, die du dir erarbeitet hast, bleiben dir in vollem Umfang erhalten, auch wenn du irgendwann nichts mehr einzahlst. Sie werden ab der Regelaltersgrenze ohne Abschläge ausgezahlt.'],
+ ['Die Hochrechnung','Die Rentenversicherung rechnet aus, was du bekämst, wenn du weiter so verdienst und einzahlst wie in den letzten fünf Jahren. Verdienst du später mehr oder weniger, ändert sich das Ergebnis.'],
+ ['Der Hinweis zur Kaufkraft','Der wichtigste Satz im Brief wird am häufigsten überlesen: Die Preise steigen, und deshalb kannst du später mit demselben Betrag weniger kaufen. Wie viel weniger, rechnest du gleich selbst aus.']];
+const ZETTEL=[['0,5 l Bier',.45,1.25],['1 Roggenbrot',1.5,4],['1 kg Kartoffeln',.5,2],['1 l Vollmilch',.6,1.1],['250 g Butter',1.3,2.2],['10 frische Eier',1.35,3.5]];
+const eu=n=>n.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const eu0=n=>Math.round(n).toLocaleString('de-DE')+' €';
+const RS={rente:1623,jahre:20,infl:2,land:'Nordrhein-Westfalen'};
+function figs(n,rent){let h='';const g=Math.floor(n);for(let i=0;i<g;i++)h+=`<span class="fig" style="--c:${['#3E7C8C','#E8B84A','#6C9B56','#9B6FA8'][i%4]};animation-delay:${i*.08}s"></span>`;const f=n-g;if(f>.05)h+=`<span class="fig" style="--c:#3E7C8C;clip-path:inset(0 ${Math.round((1-f)*100)}% 0 0)"></span>`;return `<span class="fig rentner"></span><span style="width:10px"></span>`+h}
+function rente(){
+  const R=$('#rente');
+  const s83=ZETTEL.reduce((a,z)=>a+z[1],0),s23=ZETTEL.reduce((a,z)=>a+z[2],0);
+  R.innerHTML=`<button class="zurueck" data-home>← Startseite</button>
+  <div class="szene-host" data-szene role="img" aria-label="Gezeichnete Landschaft mit Familie und Hund bei Sonnenaufgang"></div>
+  <div style="margin-top:18px"><span class="hand">Rente, einfach erklärt</span>
+  <h2 class="rt">Meine Rente: Wie viel bekomme ich wirklich?</h2>
+  <p class="lead">Einmal im Jahr kommt ein Brief von der Rentenversicherung. Viele legen ihn ungelesen in den Ordner, weil er kompliziert wirkt. Hier verstehst du ihn in ein paar Minuten und siehst, was deine Rente später wert ist.</p></div>
+  <div class="fragen">
+   <button data-anker="r-brief"><em>1</em>Was steht in meinem Brief?</button>
+   <button data-anker="r-kauf"><em>2</em>Was kann ich später dafür kaufen?</button>
+   <button data-anker="r-system"><em>3</em>Wie funktioniert das System?</button>
+   <button data-anker="r-fazit"><em>4</em>Warum selbst vorsorgen?</button>
+  </div>
+
+  <section id="r-brief" class="rv"><h3>Dein Brief, Zeile für Zeile</h3>
+   <p>Ab dem 27. Lebensjahr bekommst du ihn einmal im Jahr, wenn du mindestens fünf Jahre eingezahlt hast. Auf der ersten Seite fallen vier Beträge auf. Tippe sie an, dann erkläre ich dir, was dahintersteckt.</p>
+   <div class="brief"><span class="stempel">Beispiel</span><small>Deutsche Rentenversicherung · Renteninformation (Beispiel, keine echten Daten)</small><h4>Ihre Renteninformation</h4>
+    ${BRIEF.map((b,i)=>`<button class="zeil${i===1?' mark':''}" data-b="${i}"><span>${b[0]}</span><b>${b[1]}</b></button>`).join('')}
+   </div>
+   <div class="erkl" id="erkl" aria-live="polite">${BRIEF[1][2]}</div>
+   <h3 style="margin-top:26px">Was sonst noch im Brief steht</h3>
+   <div class="acc">${HINWEISE.map((h,i)=>`<details><summary><i>${i+1}</i>${h[0]}</summary><p>${h[1]}</p></details>`).join('')}</div>
+  </section>
+
+  <section id="r-kauf" class="rv"><h3>Auf dem Konto bleibt die Zahl. Gekauft wird weniger.</h3>
+   <p>Die Zahl im Brief sagt nicht, was du später dafür bekommst. Probier es mit deiner eigenen Rente aus.</p>
+   <div class="rechner">
+    <label for="rr">Deine Rente laut Brief (monatlich)</label>
+    <input id="rr" type="number" inputmode="numeric" min="100" max="10000" step="10" value="${RS.rente}">
+    <small class="quell" style="margin:6px 0 0;display:block">Vorbelegt mit der durchschnittlichen Bruttorente von 1.623 € (Destatis, Stand 2023).</small>
+    <label for="rj"><span class="zeile2"><span>In wie vielen Jahren?</span><span id="rjl">${RS.jahre} Jahren</span></span></label>
+    <input id="rj" type="range" min="1" max="45" value="${RS.jahre}" style="width:100%;accent-color:var(--gold);height:36px">
+    <label>Preissteigerung pro Jahr</label>
+    <div class="chips6" id="ri">${[1,1.5,2,2.5,3,3.5].map(v=>`<button class="chip" aria-pressed="${v===RS.infl}" data-i="${v}">${String(v).replace('.',',')} %</button>`).join('')}</div>
+    <div class="zwei"><div class="sp a"><div class="mu"><div id="rka">0 €</div></div><small><b>Im Brief steht</b>und bleibt gleich</small></div><div class="sp b"><div class="mu"><div id="rkb">0 €</div></div><small><b>Das kaufst du dann</b>so viel kostet es heute</small></div></div>
+    <p class="fazit" id="rfaz"></p>
+    <div class="heat" id="rheat"></div>
+    <small class="quell">Gerechnet ohne Rentenerhöhung: Betrag ÷ (1 + Preissteigerung) hoch Jahre. Die Rente wird in der Regel jeden 1. Juli angepasst. Ob sie mit den Preisen Schritt hält, weiß heute niemand. Beispielrechnung, keine Prognose.</small>
+   </div>
+   <h3 style="margin-top:30px">Dein Einkaufszettel, 1983 und 2023</h3>
+   <p>Seit der Einführung des Euro 2002 sind die Verbraucherpreise um knapp 48 % gestiegen. Wie sich das anfühlt, siehst du am Einkaufskorb.</p>
+   <div class="zettel"><div class="alt"><h4>Einkaufsliste Tante Emma, 1983</h4>${ZETTEL.map(z=>`<div class="z"><span>${z[0]}</span><span>${eu(z[1])}</span></div>`).join('')}<div class="sum"><span>Summe</span><span>${eu(s83)}</span></div></div>
+   <div class="neu"><h4>Dein Handy, 2023</h4>${ZETTEL.map(z=>`<div class="z"><span>${z[0]}</span><span>${eu(z[2])}</span></div>`).join('')}<div class="sum"><span>Summe</span><span>${eu(s23)}</span></div></div></div>
+   <p class="mehr">Derselbe Einkauf kostet heute rund ${Math.round((s23/s83-1)*100)} % mehr.</p>
+   <div class="acc" style="margin-top:12px"><details><summary style="font-size:17px"><i>?</i>Warum fühlt sich Inflation höher an, als sie ist?</summary><p>Wir merken uns Preissprünge bei Dingen, die wir oft kaufen, zum Beispiel bei Brot, Milch oder Sprit, stärker als den Durchschnitt. Schlechte Nachrichten bleiben außerdem länger im Kopf als gute. Und viele Preise schwanken, etwa nach einer schlechten Ernte oder wenn Lieferketten stocken. Das Gefühl bleibt oft, auch wenn die Preise später wieder langsamer steigen.</p></details></div>
+   <small class="quell">Quelle: Statistisches Bundesamt (Destatis) 2024. Preise von 1983 von D-Mark in Euro umgerechnet.</small>
+  </section>
+
+  <section id="r-system" class="rv"><h3>Wie die gesetzliche Rente funktioniert</h3>
+   <p>Die Rente ist ein Generationenvertrag: Was heute eingezahlt wird, bekommen heute die Rentnerinnen und Rentner. Dein eigenes Geld liegt nicht auf einem Konto, das auf dich wartet. Entscheidend ist also, wie viele einzahlen und wie viele Rente bekommen.</p>
+   <div class="gen">
+    <div class="reihe"><h5>1962: 1 Rentner, 6 Beitragszahler</h5><div class="figs">${figs(6)}</div></div>
+    <div class="reihe"><h5>1992: 1 Rentner, 2,7 Beitragszahler</h5><div class="figs">${figs(2.7)}</div></div>
+    <div class="reihe"><h5>2023: 1 Rentner, 2 Beitragszahler</h5><div class="figs">${figs(2)}</div><p>Das Eintrittsalter ist seit Jahren gestiegen und liegt im Schnitt bei etwa 64,4 Jahren (2023).</p></div>
+   </div>
+   <div class="zahlen">
+    <div><b>58 Mio.</b><span>Menschen sind in der Rentenversicherung versichert</span></div>
+    <div><b>39,9 Mio.</b><span>zahlen aktuell aktiv auf ihr Rentenkonto ein</span></div>
+    <div><b>18,6 %</b><span>des Bruttolohns gehen in die Rente, je zur Hälfte Arbeitnehmer und Arbeitgeber</span></div>
+    <div><b>651 €</b><span>gehen bei 3.500 € Brutto in die Rente, davon 325,50 € vom Arbeitnehmer</span></div>
+   </div>
+   <p><b>2023 in Milliarden Euro</b></p>
+   <div class="balk2 rv">
+    <div class="b"><span>Einnahmen gesamt</span><span>381,2</span><i><s style="--w:100%"></s></i></div>
+    <div class="b"><span>davon aus Beiträgen</span><span>289,6</span><i><s style="--w:76%"></s></i></div>
+    <div class="b"><span>davon vom Bund (Zuschuss)</span><span>91,6</span><i><s style="--w:24%"></s></i></div>
+    <div class="b r"><span>Ausgaben gesamt</span><span>379,8</span><i><s style="--w:99.6%"></s></i></div>
+    <div class="b r"><span>davon für Renten</span><span>340,4</span><i><s style="--w:89.3%"></s></i></div>
+   </div>
+   <p>Etwa jeder vierte Euro kommt also vom Bund. Weil auf eine Rentnerin oder einen Rentner immer weniger Beitragszahler kommen, wurde das System bisher durch Reformen und höhere Zuschüsse stabil gehalten. Wie es langfristig finanziert wird, ist politisch offen.</p>
+   <small class="quell">Quellen: Statistisches Bundesamt (Destatis) 2024, Deutsche Rentenversicherung 2024, Bundesinstitut für Bevölkerungsforschung. Zahlen Stand 2023.</small>
+  </section>
+
+  <section class="rv"><h3>Wo du wohnst, und wer du bist</h3>
+   <p>Die Durchschnittsrenten unterscheiden sich je nach Bundesland, und zwischen Männern und Frauen liegen Welten.</p>
+   <div class="land"><label for="rl" style="font-weight:700">Dein Bundesland</label><select id="rl">${LAENDER.map(l=>`<option${l[0]===RS.land?' selected':''}>${l[0]}</option>`).join('')}</select><div class="fazit" id="rlt"></div></div>
+   <div class="vsr" style="margin-top:14px"><div class="m"><b>1.809 €</b><span>Männer, Bundesschnitt</span></div><div class="f"><b>1.394 €</b><span>Frauen, Bundesschnitt</span></div></div>
+   <p style="margin-top:12px">Frauen bekommen im Schnitt rund 415 € weniger im Monat. Das liegt häufig an der Zeit der Kindererziehung oder an Teilzeit. Darum ist es für Frauen besonders wichtig, die eigene Rentenlücke früh zu schließen.</p>
+   <small class="quell">Durchschnittliche Bruttorente nach mindestens 35 Versicherungsjahren, Daten aus 2023. Quellen: Destatis 2024, Deutsche Rentenversicherung 2024. Nur 224 Personen in Deutschland bekommen eine Nettorente von mehr als 3.000 € im Monat.</small>
+  </section>
+
+  <section id="r-fazit" class="rcta rv"><div class="begl-h" data-begl style="position:absolute;right:22px;top:-46px"></div>
+   <span class="hand">Mit welchem Bauchgefühl denkst du an deine Rente?</span>
+   <h3>Dann schauen wir gemeinsam auf deinen Brief.</h3>
+   <p>Viele beschäftigen sich kaum mit ihrer Rente. Das Thema wirkt kompliziert, und wichtige Aussagen im Brief gehen unter. Das ist nicht schlimm, und du musst es nicht allein klären.</p>
+   <p><b>Wenn die gesetzliche Rente nicht reicht, schauen wir gemeinsam, wie sich die Lücke schließen lässt.</b> Auch staatlich geförderte Vorsorge kann dabei eine Rolle spielen, wenn sie zu deiner Situation passt.</p>
+   <ol><li><span>Hol deinen Brief aus dem Ordner.</span></li><li><span>Markier die vier Beträge im Kasten oben.</span></li><li><span>Bring ihn mit oder schreib mir kurz. Ich schaue in Ruhe mit dir drauf.</span></li></ol>
+   <div class="acts"><a class="btn gold" id="war" href="#">Per WhatsApp schreiben</a><button class="btn line" data-go="1">Erst den Vertrags-Check machen</button></div>
+   <small style="display:block;margin-top:14px;opacity:.8;line-height:1.4">Allgemeine Information, keine individuelle Beratung und kein Angebot. Beispielrechnungen sind Veranschaulichungen, keine Prognose oder Zusage. Die gesetzliche Rente wird jedes Jahr zum 1. Juli angepasst, die Zahlen auf dieser Seite stammen aus 2023 und 2024 und können sich ändern.</small>
+  </section>
+  <div class="endwiese" data-wiese></div>`;
+  befuellen(R);
+  waLink('Hallo Eduard, ich habe mir deine Seite zur Rente angeschaut und möchte meine Renteninformation mit dir ansehen. Ich bin einverstanden, dass du mich dazu per WhatsApp kontaktierst.',$('#war'));
+  rechnen();landText();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  R.querySelectorAll('.rv').forEach(x=>io.observe(x));
+  show('rente');
+}
+function rechnen(){
+  const a=Math.max(0,+$('#rr').value||0),j=+$('#rj').value,i=RS.infl/100;
+  RS.rente=a;RS.jahre=j;$('#rjl').textContent=j===1?'1 Jahr':j+' Jahren';
+  const w=a/Math.pow(1+i,j);
+  $('#rka').textContent=eu0(a);
+  const d=Math.max(70,Math.round(60+70*(w/Math.max(a,1))));
+  const b=$('#rkb');b.textContent=eu0(w);b.style.width=b.style.height=d+'px';
+  $('#rfaz').innerHTML=`Im Brief steht in ${j===1?'einem Jahr':j+' Jahren'} weiter <b>${eu0(a)}</b>. Kaufen kannst du dafür dann nur noch, was heute <b>${eu0(w)}</b> kostet. Das sind <b>${eu0(a-w)}</b> weniger im Monat.`;
+  $('#rheat').innerHTML=[5,10,20,30,40,45].map(y=>{const v=a/Math.pow(1+i,y),t=Math.min(1,(1-v/Math.max(a,1))/.75);const col=`hsl(${Math.round(48-t*48)} ${Math.round(70+t*10)}% ${Math.round(40-t*10)}%)`;return `<div style="background:${col}"><span>${y} Jahre</span>${eu0(v)}</div>`}).join('');
+}
+function landText(){
+  const l=LAENDER.find(x=>x[0]===$('#rl').value)||LAENDER[0],d=l[1]-1623;
+  $('#rlt').innerHTML=`In ${l[0]} liegt die durchschnittliche Bruttorente bei <b>${l[1].toLocaleString('de-DE')} €</b>. Das sind ${d===0?'genau so viel wie':Math.abs(d)+' € '+(d>0?'mehr':'weniger')+' als'} im Bundesschnitt (1.623 €).`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-b]');if(b){const i=+b.dataset.b;$('#erkl').textContent=BRIEF[i][2];document.querySelectorAll('.brief .zeil').forEach(z=>z.classList.toggle('mark',z===b));return}
+  const an=e.target.closest('[data-anker]');if(an){const t=document.getElementById(an.dataset.anker);if(t)t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});return}
+  const ci=e.target.closest('#ri [data-i]');if(ci){RS.infl=+ci.dataset.i;document.querySelectorAll('#ri .chip').forEach(c=>c.setAttribute('aria-pressed',c===ci));rechnen();return}
+  if(e.target.closest('[data-rente]'))rente();
+});
+document.addEventListener('input',e=>{if(e.target.id==='rr'||e.target.id==='rj')rechnen()});
+document.addEventListener('change',e=>{if(e.target.id==='rl')landText()});
+
 /* Begleiter: begrüßt, fragt Kunde oder neu, führt in vier Stationen */
 const RK='ec_rolle';
 const rolle=()=>{try{return localStorage.getItem(RK)}catch(e){return null}};
 const rolleSetzen=v=>{try{localStorage.setItem(RK,v)}catch(e){}};
 let grussAus=false;
-function gruss(){
+function gruss(){gruss0();const g=$('#gruss');if(g&&!g.hidden)g.insertAdjacentHTML('afterbegin','<div class="begl-h" aria-hidden="true">'+begleiterVogel()+'</div>')}
+function gruss0(){
   const g=$('#gruss');if(!g)return;
   if(grussAus){g.hidden=true;return}
   g.hidden=false;const r=rolle();
