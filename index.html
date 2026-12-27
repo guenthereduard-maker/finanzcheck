@@ -2002,7 +2002,7 @@ show('home');
 
 /* Version prüfen: lädt frisch, falls eine ältere Fassung im Zwischenspeicher liegt */
 (function(){
-  const BUILD='20261228-0043';
+  const BUILD='20261228-0054';
   try{
     fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();
       if(v&&v!==BUILD&&!sessionStorage.getItem('ec_reload_'+v)){sessionStorage.setItem('ec_reload_'+v,'1');location.replace(location.pathname+'?v='+v+location.hash)}}).catch(()=>{});
