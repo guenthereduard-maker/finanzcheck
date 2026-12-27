@@ -1799,7 +1799,7 @@ quizZeichnen();
   function musikAus(schnell){
     clearTimeout(mt);try{if(ac&&master){master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(master.gain.value,ac.currentTime);master.gain.linearRampToValueAtTime(0,ac.currentTime+(schnell?.4:2.2));setTimeout(()=>{try{ac.suspend()}catch(e){}},schnell?600:2400)}}catch(e){}
   }
-  let ov,tm=[],run=0,cur=0;
+  let ov,tm=[],run=0,cur=0,justOn=false;
   function stop(){tm.forEach(clearTimeout);tm=[];try{speechSynthesis.cancel()}catch(e){}musikAus();ton=false;try{sessionStorage.setItem('ec_intro','1')}catch(e){}
     const o=ov;ov=null;document.body.style.overflow='';
     if(!o)return;
@@ -1810,15 +1810,16 @@ quizZeichnen();
   function play(){
     if(ov)return;
     ov=document.createElement('div');ov.className='vorspann';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Kurzfilm');
-    ov.innerHTML=`<div class="fprog">${SC.map(()=>'<i><s></s></i>').join('')}</div><button class="fskip" type="button">Überspringen</button><div class="fhinw" hidden></div><button class="fton" type="button" id="fton">🔊 Ton an</button><div class="fbuehne"></div>
+    ov.innerHTML=`<div class="fprog">${SC.map(()=>'<i><s></s></i>').join('')}</div><button class="fskip" type="button">Überspringen</button><div class="fhinw" hidden></div><button class="fton" type="button" id="fton">🔊 Tippen für Ton</button><div class="fbuehne"></div>
     <div class="faktion"><button class="btn gold" data-fa="check">Check starten</button><button class="btn line" data-fa="wa">Eduard schreiben</button></div><span class="fnat" aria-hidden="true"></span>${Array.from({length:12},(_,k)=>`<i class="mote" style="left:${(k*8.3+3)%100}%;animation-delay:${-k*1.3}s;animation-duration:${9+k%5*2}s"></i>`).join('')}`;
     document.body.appendChild(ov);document.body.style.overflow='hidden';
     const wa=ov.querySelector('[data-fa=wa]');waLink('Hallo Eduard, ich habe deinen Kurzfilm gesehen und habe eine Frage. Ich bin einverstanden, dass du mich dazu per WhatsApp kontaktierst.',wa);
     ov.querySelector('.fskip').onclick=stop;
     const tb=ov.querySelector('#fton');
-    tb.onclick=()=>{ton=!ton;tb.classList.toggle('an',ton);tb.textContent=ton?'🔇 Ton aus':'🔊 Ton an';try{localStorage.setItem('ec_ton',ton?'1':'0')}catch(e){}
+    tb.onclick=()=>{ton=!ton;tb.classList.toggle('an',ton);tb.textContent=ton?'🔇 Ton aus':'🔊 Tippen für Ton';try{localStorage.setItem('ec_ton',ton?'1':'0')}catch(e){}
       if(ton){if(!('speechSynthesis' in window))hinweis('Der Sprecher geht auf diesem Gerät nicht. Die Musik läuft.');musikAn();sprich(SAY[cur])}else{musikAus(true);try{speechSynthesis.cancel()}catch(e){}}};
-    ton=false;ov.querySelector('.fbuehne').onclick=()=>{if(i<SC.length-1){tm.forEach(clearTimeout);tm=[];i++;next()}};
+    ton=false;
+    ov.addEventListener('pointerdown',e=>{if(ton||e.target.closest('.fskip,.fton,.faktion'))return;justOn=true;setTimeout(()=>justOn=false,400);tb.click()},true);ov.querySelector('.fbuehne').onclick=()=>{if(justOn){justOn=false;return}if(i<SC.length-1){tm.forEach(clearTimeout);tm=[];i++;next()}};
     ov.addEventListener('click',e=>{const b=e.target.closest('[data-fa=check]');if(b){stop();go(0)}});
     const bu=ov.querySelector('.fbuehne'),pr=[...ov.querySelectorAll('.fprog i')];
     let i=0;
