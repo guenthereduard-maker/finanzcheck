@@ -1852,10 +1852,8 @@ quizZeichnen();
       if(want&&!laeuft()){pending=false;starten();return}
       want=!want;try{sessionStorage.setItem('ec_mute',want?'0':'1')}catch(e){}
       anzeige();pending=false;if(want)starten();else{ton=false;musikAus(true);if(sprEl){try{sprEl.pause()}catch(x){}sprEl=null}}};
-    ov.addEventListener('pointerdown',e=>{if(!want||e.target.closest('.fskip,.faktion'))return;if(!pending&&laeuft())return;
-      pending=false;starten();skipClick=true;justOn=!e.target.closest('.fton');setTimeout(()=>{skipClick=false;justOn=false},450)},true);
     ov.querySelector('.fbuehne').onclick=()=>{if(justOn){justOn=false;return}if(i<SC.length-1){tm.forEach(clearTimeout);tm=[];i++;next()}};
-    const entsperre=e=>{if(!ov||!want||pending===false&&laeuft())return;if(e.target&&e.target.closest&&e.target.closest('.fskip,.faktion,.fton'))return;pending=false;starten()};
+    const entsperre=e=>{if(!ov||!want||pending===false&&laeuft())return;if(e.target&&e.target.closest&&e.target.closest('.fskip,.faktion,.fton'))return;pending=false;starten();justOn=true;setTimeout(()=>{justOn=false},600)};
     ['touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,entsperre,{capture:true}));
     anzeige();ton=false;pending=false;
     blockiert=()=>{if(want){ton=false;pending=true;tb.classList.add('lock')}};
@@ -1956,7 +1954,7 @@ show('home');
 
 /* Version prüfen: lädt frisch, falls eine ältere Fassung im Zwischenspeicher liegt */
 (function(){
-  const BUILD='20261228-0031';
+  const BUILD='20261228-0034';
   try{
     fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();
       if(v&&v!==BUILD&&!sessionStorage.getItem('ec_reload_'+v)){sessionStorage.setItem('ec_reload_'+v,'1');location.replace(location.pathname+'?v='+v+location.hash)}}).catch(()=>{});
