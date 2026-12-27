@@ -849,6 +849,15 @@ body.hallo .heroring{animation:hring 1.3s .5s cubic-bezier(.2,1.2,.3,1) both}
 .fprog{margin-right:0!important}
 .kk .kcore{transform-origin:50px 50px;animation:kschrumpf 1.8s 1.3s ease-in-out forwards}@keyframes kschrumpf{to{transform:scale(.862);fill:#B8801A}}
 .kk .k1{animation:kaus .5s 2.6s forwards}.kk .k2{opacity:0;animation:kein .6s 3s forwards}@keyframes kaus{to{opacity:0}}@keyframes kein{to{opacity:1}}
+body.rec .fprog,body.rec .fskip,body.rec .fton,body.rec .faktion,body.rec .fhinw{display:none!important}
+.vorspann.vid{background:#F9E3BC!important;grid-template-rows:1fr!important}
+.fvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:#F9E3BC}
+.vorspann.vid .fprog,.vorspann.vid .fskip,.vorspann.vid .fton,.vorspann.vid .faktion{z-index:2}
+.vorspann.vid .faktion{position:absolute;left:20px;right:20px;width:auto!important;max-width:none!important;bottom:max(18px,env(safe-area-inset-bottom));margin:0}
+.vorspann.vid .fprog{position:absolute;left:20px;right:20px;top:max(10px,env(safe-area-inset-top))}
+.fprog s{transition:width .35s linear}
+.fton.lock{animation:ftonp 1.8s ease-in-out infinite!important}
+.fton.lock svg .x{display:none}.fton.lock svg .w{display:block}
 </style>
 </head>
 <body>
@@ -1829,12 +1838,15 @@ quizZeichnen();
   function stop(){tm.forEach(clearTimeout);tm=[];try{speechSynthesis.cancel()}catch(e){}musikAus();ton=false;try{sessionStorage.setItem('ec_intro','1')}catch(e){}
     const o=ov;ov=null;document.body.style.overflow='';
     if(!o)return;
+    {const vv=o.querySelector('video');if(vv){try{vv.pause()}catch(e){}}}
     window.scrollTo(0,0);document.body.classList.remove('hallo');void document.body.offsetWidth;document.body.classList.add('hallo');
     setTimeout(()=>document.body.classList.remove('hallo'),3200);
     if(RM){o.remove();return}
     o.classList.add('geht');setTimeout(()=>o.remove(),900)}
+  const REC=/[?&]rec=1/.test(location.search);if(REC)document.body.classList.add('rec');
   function play(){
     if(ov)return;
+    if(REC)window.__filmStart=Date.now();
     ov=document.createElement('div');ov.className='vorspann';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Kurzfilm');
     ov.innerHTML=`<div class="fprog">${SC.map(()=>'<i><s></s></i>').join('')}</div><button class="fskip" type="button">Überspringen</button><div class="fhinw" hidden></div><button class="fton" type="button" id="fton" aria-label="Ton an oder aus"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path class="w" d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button><div class="fbuehne"></div>
     <div class="faktion"><button class="btn gold" data-fa="check">Check starten</button><button class="btn line" data-fa="wa">Eduard schreiben</button></div><span class="fnat" aria-hidden="true"></span>${Array.from({length:12},(_,k)=>`<i class="mote" style="left:${(k*8.3+3)%100}%;animation-delay:${-k*1.3}s;animation-duration:${9+k%5*2}s"></i>`).join('')}`;
@@ -1870,11 +1882,39 @@ quizZeichnen();
       if(sc.t){tm.push(setTimeout(()=>{i++;next()},RM?Math.min(sc.t,2500):sc.t))}
     }
     next();
-    if(want){musikAn();setTimeout(()=>{if(ov&&want&&!laeuft()){ton=false;pending=true}},1300)}
+    if(want&&!REC){musikAn();setTimeout(()=>{if(ov&&want&&!laeuft()){ton=false;pending=true}},1300)}
   }
-  const btn=$('#introbtn');if(btn)btn.onclick=play;
+
+  /* Film als echtes Video: Bild, Musik und Stimme in einer Datei */
+  function playFilm(){
+    if(ov)return;
+    ov=document.createElement('div');ov.className='vorspann vid';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Kurzfilm');
+    ov.innerHTML=`<video class="fvid" src="film.mp4" playsinline webkit-playsinline preload="auto"></video><div class="fprog">${VB.map(()=>'<i><s></s></i>').join('')}</div><button class="fskip" type="button">Überspringen</button><button class="fton aus" type="button" id="fton" aria-label="Ton an oder aus">${SPK}</button><div class="faktion"><button class="btn gold" data-fa="check">Check starten</button><button class="btn line" data-fa="wa">Eduard schreiben</button></div>`;
+    document.body.appendChild(ov);document.body.style.overflow='hidden';
+    const v=ov.querySelector('video'),tb=ov.querySelector('#fton'),fills=[...ov.querySelectorAll('.fprog s')];
+    waLink('Hallo Eduard, ich habe deinen Kurzfilm gesehen und habe eine Frage. Ich bin einverstanden, dass du mich dazu per WhatsApp kontaktierst.',ov.querySelector('[data-fa=wa]'));
+    let want=true;try{want=sessionStorage.getItem('ec_mute')!=='1'}catch(e){}
+    const zeige=()=>{tb.classList.toggle('aus',v.muted);tb.classList.toggle('lock',v.muted&&want)};
+    v.muted=!want;
+    const start=()=>{const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{v.muted=true;zeige();v.play().catch(()=>{})})};
+    start();zeige();
+    const upd=()=>{const t=v.currentTime;VB.forEach((b,k)=>{const e=k<VB.length-1?VB[k+1]:(v.duration||45);fills[k].style.width=Math.max(0,Math.min(1,(t-b)/(e-b)))*100+'%'})};
+    v.addEventListener('timeupdate',upd);v.addEventListener('ended',()=>fills.forEach(f=>f.style.width='100%'));
+    let jetzt=false;
+    const entmuten=()=>{if(!v.muted)return false;v.muted=false;v.volume=1;want=true;try{sessionStorage.setItem('ec_mute','0')}catch(e){}v.play().catch(()=>{});zeige();return true};
+    tb.onclick=e=>{e.stopPropagation();if(v.muted){entmuten()}else{v.muted=true;want=false;try{sessionStorage.setItem('ec_mute','1')}catch(x){}zeige()}};
+    ov.addEventListener('click',e=>{
+      if(e.target.closest('.fskip,.fton,.faktion'))return;
+      if(v.muted&&want){entmuten();return}
+      const t=v.currentTime,n=VB.find(b=>b>t+.3);if(n!==undefined)v.currentTime=n;
+    });
+    ov.querySelector('.fskip').onclick=stop;
+    ov.addEventListener('click',e=>{if(e.target.closest('[data-fa=check]')){stop();go(0)}});
+  }
+  const SPK='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path class="w" d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg>';
+  const btn=$('#introbtn');if(btn)btn.onclick=REC?play:playFilm;
   let gesehen=false;try{gesehen=sessionStorage.getItem('ec_intro')}catch(e){}
-  if(!gesehen&&(document.body.dataset.v||'home')==='home')play();
+  if(!gesehen&&(document.body.dataset.v||'home')==='home')(REC?play:playFilm)();
 })();
 /* ===== Natur im Hintergrund: Blätter und Gras, leise ===== */
 (function(){
@@ -1954,7 +1994,7 @@ show('home');
 
 /* Version prüfen: lädt frisch, falls eine ältere Fassung im Zwischenspeicher liegt */
 (function(){
-  const BUILD='20261228-0020';
+  const BUILD='20261228-0028';
   try{
     fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();
       if(v&&v!==BUILD&&!sessionStorage.getItem('ec_reload_'+v)){sessionStorage.setItem('ec_reload_'+v,'1');location.replace(location.pathname+'?v='+v+location.hash)}}).catch(()=>{});
