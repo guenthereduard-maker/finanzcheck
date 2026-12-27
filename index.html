@@ -859,6 +859,11 @@ body.rec .fprog,body.rec .fskip,body.rec .fton,body.rec .faktion,body.rec .fhinw
 .fton.lock{animation:ftonp 1.8s ease-in-out infinite!important}
 .fton.lock svg .x{display:none}.fton.lock svg .w{display:block}
 body.rec .vorspann{grid-template-rows:1fr!important;padding-top:84px!important;padding-bottom:176px!important}
+.fplay{position:absolute;left:50%;top:68%;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.26);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 12px 44px rgba(150,70,30,.28),inset 0 1px 0 rgba(255,255,255,.9);z-index:3;display:grid;place-items:center;padding:0 0 0 6px;color:#C0552F;cursor:pointer;transition:opacity .5s,transform .6s}
+.fplay::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);animation:fplp 2.2s ease-out infinite}
+@keyframes fplp{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.3);opacity:0}}
+.fplay.weg{opacity:0;pointer-events:none;transform:scale(1.4)}
+@media (prefers-reduced-motion:reduce){.fplay::after{animation:none}}
 </style>
 </head>
 <body>
@@ -1890,23 +1895,25 @@ quizZeichnen();
   function playFilm(){
     if(ov)return;
     ov=document.createElement('div');ov.className='vorspann vid';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Kurzfilm');
-    ov.innerHTML=`<video class="fvid" src="film.mp4" playsinline webkit-playsinline preload="auto"></video><div class="fprog">${VB.map(()=>'<i><s></s></i>').join('')}</div><button class="fskip" type="button">Überspringen</button><button class="fton aus" type="button" id="fton" aria-label="Ton an oder aus">${SPK}</button><div class="faktion"><button class="btn gold" data-fa="check">Check starten</button><button class="btn line" data-fa="wa">Eduard schreiben</button></div>`;
+    ov.innerHTML=`<video class="fvid" src="film.mp4" poster="film_poster.jpg" playsinline webkit-playsinline preload="auto"></video><button class="fplay" type="button" aria-label="Film abspielen"><svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor"><path d="M8 5.2v13.6a1 1 0 001.5.86l11-6.8a1 1 0 000-1.72l-11-6.8A1 1 0 008 5.2z"/></svg></button><div class="fprog">${VB.map(()=>'<i><s></s></i>').join('')}</div><button class="fskip" type="button">Überspringen</button><button class="fton aus" type="button" id="fton" aria-label="Ton an oder aus">${SPK}</button><div class="faktion"><button class="btn gold" data-fa="check">Check starten</button><button class="btn line" data-fa="wa">Eduard schreiben</button></div>`;
     document.body.appendChild(ov);document.body.style.overflow='hidden';
     const v=ov.querySelector('video'),tb=ov.querySelector('#fton'),fills=[...ov.querySelectorAll('.fprog s')];
     waLink('Hallo Eduard, ich habe deinen Kurzfilm gesehen und habe eine Frage. Ich bin einverstanden, dass du mich dazu per WhatsApp kontaktierst.',ov.querySelector('[data-fa=wa]'));
     let want=true;try{want=sessionStorage.getItem('ec_mute')!=='1'}catch(e){}
-    const zeige=()=>{tb.classList.toggle('aus',v.muted);tb.classList.toggle('lock',v.muted&&want)};
+    const zeige=()=>{tb.classList.toggle('aus',v.muted)};
     v.muted=!want;
-    const start=()=>{const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{v.muted=true;zeige();v.play().catch(()=>{})})};
-    start();zeige();
+    const fp=ov.querySelector('.fplay');let lief=false;
+    const los=()=>{if(lief&&v.ended)v.currentTime=0;lief=true;v.muted=!want;v.volume=1;fp.classList.add('weg');zeige();const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{fp.classList.remove('weg')})};
+    fp.onclick=e=>{e.stopPropagation();los()};
+    zeige();
     const upd=()=>{const t=v.currentTime;VB.forEach((b,k)=>{const e=k<VB.length-1?VB[k+1]:(v.duration||45);fills[k].style.width=Math.max(0,Math.min(1,(t-b)/(e-b)))*100+'%'})};
-    v.addEventListener('timeupdate',upd);v.addEventListener('ended',()=>fills.forEach(f=>f.style.width='100%'));
+    v.addEventListener('timeupdate',upd);v.addEventListener('ended',()=>{fills.forEach(f=>f.style.width='100%');fp.classList.remove('weg')});
     let jetzt=false;
     const entmuten=()=>{if(!v.muted)return false;v.muted=false;v.volume=1;want=true;try{sessionStorage.setItem('ec_mute','0')}catch(e){}v.play().catch(()=>{});zeige();return true};
     tb.onclick=e=>{e.stopPropagation();if(v.muted){entmuten()}else{v.muted=true;want=false;try{sessionStorage.setItem('ec_mute','1')}catch(x){}zeige()}};
     ov.addEventListener('click',e=>{
-      if(e.target.closest('.fskip,.fton,.faktion'))return;
-      if(v.muted&&want){entmuten();return}
+      if(e.target.closest('.fskip,.fton,.faktion,.fplay'))return;
+      if(!lief){los();return}
       const t=v.currentTime,n=VB.find(b=>b>t+.3);if(n!==undefined)v.currentTime=n;
     });
     ov.querySelector('.fskip').onclick=stop;
@@ -1995,7 +2002,7 @@ show('home');
 
 /* Version prüfen: lädt frisch, falls eine ältere Fassung im Zwischenspeicher liegt */
 (function(){
-  const BUILD='20261228-0038';
+  const BUILD='20261228-0043';
   try{
     fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();
       if(v&&v!==BUILD&&!sessionStorage.getItem('ec_reload_'+v)){sessionStorage.setItem('ec_reload_'+v,'1');location.replace(location.pathname+'?v='+v+location.hash)}}).catch(()=>{});
