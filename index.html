@@ -838,6 +838,10 @@ body.hallo .heroring{animation:hring 1.3s .5s cubic-bezier(.2,1.2,.3,1) both}
 
 .qpage .step{display:block!important;animation:none}
 .qpage{max-width:640px;margin-left:auto;margin-right:auto}
+
+.fton{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 54px);right:14px;min-height:44px;padding:0 16px;border-radius:99px;border:2px solid #C2562F;background:#C2562F;color:#fff;font:700 15.5px var(--f-b);z-index:2;animation:ftonp 2s ease-in-out infinite}
+.fton.an{background:rgba(255,255,255,.75);color:#1E2742;border-color:rgba(30,39,66,.25);animation:none}
+@keyframes ftonp{50%{box-shadow:0 0 0 8px rgba(194,86,47,.22)}}
 </style>
 </head>
 <body>
@@ -1740,13 +1744,59 @@ quizZeichnen();
    {t:7000,bg:'#FFE9BF,#F9C98A',h:`<div class="fsun"></div><div class="fhill"></div><div class="fhill h2"></div>
      <div class="fav pop"><img src="fotos/eduard.jpg" alt="" onerror="this.remove()"><b>EG</b></div><h2 class="caveat schreib"><span>Hi, ich bin Eduard.</span></h2><p class="fp" style="--d:2.4s">Schön, dass du mich besuchst.<br>Lass uns dein Leben absichern.</p>`},
    {t:5600,bg:'#FFE3C9,#F4B48C',h:`<div class="fgross">${ic(P('M14 50 L50 18 L86 50',0,.8)+P('M24 42 V84 H76 V42',.5,.9)+P('M42 84 V60 H58 V84',1.1,.6),'<rect class="fw1" x="60" y="48" width="8" height="8" rx="1.5" fill="currentColor" stroke="none"/><circle class="fsm" cx="68" cy="18" r="3" fill="currentColor" stroke="none"/>')}</div><h2 class="kin">${wort('Dein Zuhause. Sicher.',.4)}</h2><p class="fp" style="--d:2.2s">Hausrat, Wohngebäude, alles drum herum.</p>`},
-   {t:6200,bg:'#D9ECE9,#9CC7C6',h:`<div class="fgross"><div class="regen">${'<i></i>'.repeat(9)}</div>${ic(P('M10 54 Q50 -6 90 54 Z',0,.9)+P('M50 54 V80 Q50 90 38 87',.6,.7),'')}</div><h2 class="kin">${wort('Wenn mal etwas passiert, hältst du den Schirm.',.4)}</h2><p class="fp" style="--d:2.8s">Haftpflicht, Unfall, Rechtsschutz.</p>`},
-   {t:6200,bg:'#FADCD8,#EFA6A6',h:`<div class="fgross herz">${ic(P('M4 56 H28 L37 28 L50 82 L61 44 L67 56 H96',0,1.6))}</div><h2 class="kin">${wort('Gesund bleiben. Und gut versorgt.',.4)}</h2><p class="fp" style="--d:2.4s">Zahn, Kranken-Zusatz, Pflege, Berufsunfähigkeit.</p>`},
-   {t:6800,bg:'#E3EFCF,#B4D48E',h:`<div class="fgross baum">${ic(P('M50 92 V46',0,.9)+P('M50 72 Q34 66 28 52',.7,.6)+P('M50 62 Q66 56 74 42',.9,.6),'<circle class="bl" style="--d:1.4s" cx="50" cy="32" r="17" fill="#7FA05A" stroke="none"/><circle class="bl" style="--d:1.7s" cx="30" cy="44" r="11" fill="#9DB760" stroke="none"/><circle class="bl" style="--d:2s" cx="72" cy="36" r="12" fill="#8FB052" stroke="none"/><circle class="fr" style="--d:2.6s" cx="44" cy="30" r="3.4" fill="#E2B45A" stroke="none"/><circle class="fr" style="--d:2.9s" cx="58" cy="38" r="3.4" fill="#E2B45A" stroke="none"/><circle class="fr" style="--d:3.2s" cx="34" cy="46" r="3.2" fill="#E2B45A" stroke="none"/>')}</div><h2 class="kin">${wort('Dein Geld darf wachsen.',.4)}</h2><p class="fp" style="--d:2.8s">Vorsorge, Rente, Bausparen. Mit Geduld und einem Plan.</p>`},
+   {t:7400,bg:'#D9ECE9,#9CC7C6',h:`<div class="fgross"><div class="regen">${'<i></i>'.repeat(9)}</div>${ic(P('M10 54 Q50 -6 90 54 Z',0,.9)+P('M50 54 V80 Q50 90 38 87',.6,.7),'')}</div><h2 class="kin">${wort('Wenn mal etwas passiert, hältst du den Schirm.',.4)}</h2><p class="fp" style="--d:2.8s">Haftpflicht, Unfall, Rechtsschutz.</p>`},
+   {t:7400,bg:'#FADCD8,#EFA6A6',h:`<div class="fgross herz">${ic(P('M4 56 H28 L37 28 L50 82 L61 44 L67 56 H96',0,1.6))}</div><h2 class="kin">${wort('Gesund bleiben. Und gut versorgt.',.4)}</h2><p class="fp" style="--d:2.4s">Zahn, Kranken-Zusatz, Pflege, Berufsunfähigkeit.</p>`},
+   {t:7600,bg:'#E3EFCF,#B4D48E',h:`<div class="fgross baum">${ic(P('M50 92 V46',0,.9)+P('M50 72 Q34 66 28 52',.7,.6)+P('M50 62 Q66 56 74 42',.9,.6),'<circle class="bl" style="--d:1.4s" cx="50" cy="32" r="17" fill="#7FA05A" stroke="none"/><circle class="bl" style="--d:1.7s" cx="30" cy="44" r="11" fill="#9DB760" stroke="none"/><circle class="bl" style="--d:2s" cx="72" cy="36" r="12" fill="#8FB052" stroke="none"/><circle class="fr" style="--d:2.6s" cx="44" cy="30" r="3.4" fill="#E2B45A" stroke="none"/><circle class="fr" style="--d:2.9s" cx="58" cy="38" r="3.4" fill="#E2B45A" stroke="none"/><circle class="fr" style="--d:3.2s" cx="34" cy="46" r="3.2" fill="#E2B45A" stroke="none"/>')}</div><h2 class="kin">${wort('Dein Geld darf wachsen.',.4)}</h2><p class="fp" style="--d:2.8s">Vorsorge, Rente, Bausparen. Mit Geduld und einem Plan.</p>`},
    {t:6800,bg:'#FFF0D2,#F6D79A',h:`<div class="fraster">${[['Zuhause','M14 50 L50 18 L86 50 M24 42 V84 H76 V42'],['Schutz','M50 12 L84 24 V50 Q84 76 50 90 Q16 76 16 50 V24 Z M34 52 L46 64 L68 38'],['Gesundheit','M4 56 H28 L37 28 L50 82 L61 44 L67 56 H96'],['Vorsorge','M50 90 V46 M50 70 Q34 64 28 50 M50 60 Q66 54 74 40'],['Einkommen','M16 78 H84 M26 78 V50 M44 78 V34 M62 78 V58 M80 78 V24'],['Familie','M30 44 a10 10 0 1 0 0.1 0 M70 44 a10 10 0 1 0 0.1 0 M14 82 Q14 62 30 62 Q46 62 46 82 M54 82 Q54 62 70 62 Q86 62 86 82']].map((x,i)=>`<div class="fz1" style="--d:${(.2+i*.28).toFixed(2)}s"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="${x[1]}"/></svg><b>${x[0]}</b></div>`).join('')}</div><h2 class="kin" style="margin-top:22px">${wort('Alles an einem Ort.',1.9)}</h2><p class="fp" style="--d:2.7s">Zusammen mit mir, in deinem Tempo.</p>`},
    {t:0,bg:'#FFE9BF,#F9C98A',end:1,h:`<div class="fav pop"><img src="fotos/eduard.jpg" alt="" onerror="this.remove()"><b>EG</b></div><h2 class="kin">${wort('Mach dein Geld nicht zum Zufall.',.3)}</h2><p class="fp" style="--d:1.4s">Ich freue mich auf dich.</p>`}];
-  let ov,tm=[],run=0;
-  function stop(){tm.forEach(clearTimeout);tm=[];try{sessionStorage.setItem('ec_intro','1')}catch(e){}
+
+  /* Ton: ruhige Hintergrundmusik (live erzeugt, ohne Lied) und Sprecher (Sprachausgabe des Geräts) */
+  const SAY=['Hi, ich bin Eduard. Schön, dass du mich besuchst. Lass uns dein Leben absichern.','Dein Zuhause. Sicher. Hausrat, Wohngebäude, alles drum herum.','Wenn mal etwas passiert, hältst du den Schirm. Haftpflicht, Unfall und Rechtsschutz.','Gesund bleiben. Und gut versorgt. Zahn, Kranken-Zusatz, Pflege und Berufsunfähigkeit.','Dein Geld darf wachsen. Vorsorge, Rente, Bausparen. Mit Geduld und einem Plan.','Alles an einem Ort. Zusammen mit mir, in deinem Tempo.','Mach dein Geld nicht zum Zufall. Ich freue mich auf dich.'];
+  let ton=false,ac=null,master=null,mt=null,stimme=null;
+  function waehleStimme(){
+    const vs=speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang));if(!vs.length)return;
+    const gut=/natural|neural|online|google|conrad|stefan|markus|hans|jonas|killian|florian/i;
+    stimme=vs.find(v=>/conrad|stefan|markus|hans|jonas|killian|florian|male/i.test(v.name)&&gut.test(v.name))||vs.find(v=>gut.test(v.name))||vs.find(v=>/de-DE/i.test(v.lang))||vs[0];
+  }
+  try{if('speechSynthesis' in window){waehleStimme();speechSynthesis.onvoiceschanged=waehleStimme}}catch(e){}
+  function sprich(t){
+    try{speechSynthesis.cancel();if(!ton||!t)return;
+      const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(stimme)u.voice=stimme;u.rate=.9;u.pitch=.95;u.volume=1;
+      setTimeout(()=>{if(ton&&ov)speechSynthesis.speak(u)},500)}catch(e){}
+  }
+  const F=n=>440*Math.pow(2,(n-69)/12);
+  const AKK=[[45,57,64,72,76],[41,53,60,69,72],[48,55,64,67,71],[43,55,62,66,71]];
+  function pad(ch,t0){
+    ch.forEach((n,i)=>{[0,7].forEach(dt=>{
+      const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();
+      o.type=i<2?'sine':'triangle';o.frequency.value=F(n);o.detune.value=dt?7:-6;
+      f.type='lowpass';f.frequency.value=1100;
+      g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.05/(1+i*.15),t0+2.8);g.gain.linearRampToValueAtTime(0,t0+8.2);
+      o.connect(f);f.connect(g);g.connect(master);o.start(t0);o.stop(t0+8.4)})});
+  }
+  function glocke(t0){
+    const sk=[72,74,76,79,81,84],n=sk[Math.floor(Math.random()*sk.length)];
+    const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=F(n);
+    g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.035,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+3.2);
+    o.connect(g);g.connect(master);o.start(t0);o.stop(t0+3.4);
+  }
+  function musikAn(){
+    try{
+      if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();
+        master=ac.createGain();master.gain.value=0;
+        const d=ac.createDelay(1);d.delayTime.value=.41;const fb=ac.createGain();fb.gain.value=.5;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;
+        master.connect(ac.destination);master.connect(d);d.connect(lp);lp.connect(fb);fb.connect(d);lp.connect(ac.destination)}
+      ac.resume();master.gain.cancelScheduledValues(ac.currentTime);master.gain.linearRampToValueAtTime(.8,ac.currentTime+3);
+      let k=0;const takt=()=>{if(!ton||!ac)return;const t=ac.currentTime+.05;pad(AKK[k%4],t);k++;
+        for(let j=0;j<2;j++)glocke(t+2+j*3.1+Math.random());mt=setTimeout(takt,7600)};
+      clearTimeout(mt);takt();
+    }catch(e){}
+  }
+  function musikAus(schnell){
+    clearTimeout(mt);try{if(ac&&master){master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(master.gain.value,ac.currentTime);master.gain.linearRampToValueAtTime(0,ac.currentTime+(schnell?.4:2.2));setTimeout(()=>{try{ac.suspend()}catch(e){}},schnell?600:2400)}}catch(e){}
+  }
+  let ov,tm=[],run=0,cur=0;
+  function stop(){tm.forEach(clearTimeout);tm=[];try{speechSynthesis.cancel()}catch(e){}musikAus();ton=false;try{sessionStorage.setItem('ec_intro','1')}catch(e){}
     const o=ov;ov=null;document.body.style.overflow='';
     if(!o)return;
     window.scrollTo(0,0);document.body.classList.remove('hallo');void document.body.offsetWidth;document.body.classList.add('hallo');
@@ -1756,16 +1806,20 @@ quizZeichnen();
   function play(){
     if(ov)return;
     ov=document.createElement('div');ov.className='vorspann';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Kurzfilm');
-    ov.innerHTML=`<div class="fprog">${SC.map(()=>'<i><s></s></i>').join('')}</div><button class="fskip" type="button">Überspringen</button><div class="fbuehne"></div>
+    ov.innerHTML=`<div class="fprog">${SC.map(()=>'<i><s></s></i>').join('')}</div><button class="fskip" type="button">Überspringen</button><button class="fton" type="button" id="fton">🔊 Ton an</button><div class="fbuehne"></div>
     <div class="faktion"><button class="btn gold" data-fa="check">Check starten</button><button class="btn line" data-fa="wa">Eduard schreiben</button></div><span class="fnat" aria-hidden="true"></span>${Array.from({length:12},(_,k)=>`<i class="mote" style="left:${(k*8.3+3)%100}%;animation-delay:${-k*1.3}s;animation-duration:${9+k%5*2}s"></i>`).join('')}`;
     document.body.appendChild(ov);document.body.style.overflow='hidden';
     const wa=ov.querySelector('[data-fa=wa]');waLink('Hallo Eduard, ich habe deinen Kurzfilm gesehen und habe eine Frage. Ich bin einverstanden, dass du mich dazu per WhatsApp kontaktierst.',wa);
-    ov.querySelector('.fskip').onclick=stop;ov.querySelector('.fbuehne').onclick=()=>{if(i<SC.length-1){tm.forEach(clearTimeout);tm=[];i++;next()}};
+    ov.querySelector('.fskip').onclick=stop;
+    const tb=ov.querySelector('#fton');
+    tb.onclick=()=>{ton=!ton;tb.classList.toggle('an',ton);tb.textContent=ton?'🔇 Ton aus':'🔊 Ton an';try{localStorage.setItem('ec_ton',ton?'1':'0')}catch(e){}
+      if(ton){musikAn();sprich(SAY[cur])}else{musikAus(true);try{speechSynthesis.cancel()}catch(e){}}};
+    ton=false;ov.querySelector('.fbuehne').onclick=()=>{if(i<SC.length-1){tm.forEach(clearTimeout);tm=[];i++;next()}};
     ov.addEventListener('click',e=>{const b=e.target.closest('[data-fa=check]');if(b){stop();go(0)}});
     const bu=ov.querySelector('.fbuehne'),pr=[...ov.querySelectorAll('.fprog i')];
     let i=0;
     function next(){
-      if(!ov)return;const sc=SC[i];
+      if(!ov)return;const sc=SC[i];cur=i;sprich(SAY[i]);
       pr.forEach((x,k)=>x.className=k<i?'ok':k===i?'on':'');
       if(sc.t)pr[i].firstChild.style.animationDuration=sc.t+'ms';
       bu.classList.remove('rein');void bu.offsetWidth;bu.innerHTML=`<div class="fs">${sc.h}</div>`;bu.classList.add('rein');
