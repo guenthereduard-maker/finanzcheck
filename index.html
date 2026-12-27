@@ -1760,11 +1760,22 @@ quizZeichnen();
     stimme=pool.find(v=>/conrad|stefan|markus|hans|jonas|killian|florian/i.test(v.name))||pool.find(v=>/natural|neural/i.test(v.name))||pool.find(v=>/de-DE/i.test(v.lang))||pool[0];
   }
   try{if('speechSynthesis' in window){waehleStimme();speechSynthesis.onvoiceschanged=waehleStimme}}catch(e){}
+  let sprEl=null;
+  function sprich(t){
+    try{speechSynthesis.cancel()}catch(e){}
+    if(sprEl){try{sprEl.pause()}catch(e){}sprEl=null}
+    if(!ton||!t)return;
+    const idx=SAY.indexOf(t),a=new Audio('sprecher/'+(idx+1)+'.mp3');let weg=false;
+    sprEl=a;a.volume=1;
+    const fallback=()=>{if(weg)return;weg=true;if(sprEl===a){sprEl=null;tts(t)}};
+    a.onerror=fallback;
+    setTimeout(()=>{if(!ton||!ov||sprEl!==a)return;a.play().catch(fallback)},500);
+  }
   let sprFehler=0;
-  function sprich(t,ohneStimme){
+  function tts(t,ohneStimme){
     try{speechSynthesis.cancel();if(!ton||!t)return;
       const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(stimme&&!ohneStimme)u.voice=stimme;u.rate=.9;u.pitch=.95;u.volume=1;
-      u.onerror=ev=>{if(ev.error==='canceled'||ev.error==='interrupted')return;sprFehler++;if(!ohneStimme&&ton&&ov)sprich(t,true);else hinweis('Der Sprecher geht auf diesem Gerät nicht. Die Texte siehst du oben.')};
+      u.onerror=ev=>{if(ev.error==='canceled'||ev.error==='interrupted')return;sprFehler++;if(!ohneStimme&&ton&&ov)tts(t,true);else hinweis('Der Sprecher geht auf diesem Gerät nicht. Die Texte siehst du oben.')};
       setTimeout(()=>{if(ton&&ov){speechSynthesis.resume();speechSynthesis.speak(u)}},500)}catch(e){hinweis('Der Sprecher geht auf diesem Gerät nicht. Die Texte siehst du oben.')}
   }
   function hinweis(t){const b=ov&&ov.querySelector('.fhinw');if(b){b.textContent=t;b.hidden=false}}
@@ -1784,7 +1795,15 @@ quizZeichnen();
     g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.035,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+3.2);
     o.connect(g);g.connect(master);o.start(t0);o.stop(t0+3.4);
   }
+  let mEl=null,mFade=null;
   function musikAn(){
+    try{
+      if(!mEl){mEl=new Audio('musik.mp3');mEl.loop=true;mEl.preload='auto';mEl.onerror=()=>{mEl=null;musikSynth()}}
+      mEl.volume=0;const pr=mEl.play();if(pr&&pr.catch)pr.catch(()=>{mEl=null;musikSynth()});
+      clearInterval(mFade);let v=0;mFade=setInterval(()=>{v=Math.min(.55,v+.03);if(mEl)mEl.volume=v;if(v>=.55)clearInterval(mFade)},120);
+    }catch(e){musikSynth()}
+  }
+  function musikSynth(){
     try{
       if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();
         master=ac.createGain();master.gain.value=0;
@@ -1797,7 +1816,8 @@ quizZeichnen();
     }catch(e){}
   }
   function musikAus(schnell){
-    clearTimeout(mt);try{if(ac&&master){master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(master.gain.value,ac.currentTime);master.gain.linearRampToValueAtTime(0,ac.currentTime+(schnell?.4:2.2));setTimeout(()=>{try{ac.suspend()}catch(e){}},schnell?600:2400)}}catch(e){}
+    clearTimeout(mt);clearInterval(mFade);if(mEl){const e=mEl;let v=e.volume;const iv=setInterval(()=>{v-=.05;if(v<=0){clearInterval(iv);try{e.pause()}catch(x){}}else e.volume=v},schnell?30:110)}
+    if(sprEl){try{sprEl.pause()}catch(x){}sprEl=null}try{if(ac&&master){master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(master.gain.value,ac.currentTime);master.gain.linearRampToValueAtTime(0,ac.currentTime+(schnell?.4:2.2));setTimeout(()=>{try{ac.suspend()}catch(e){}},schnell?600:2400)}}catch(e){}
   }
   let ov,tm=[],run=0,cur=0,justOn=false;
   function stop(){tm.forEach(clearTimeout);tm=[];try{speechSynthesis.cancel()}catch(e){}musikAus();ton=false;try{sessionStorage.setItem('ec_intro','1')}catch(e){}
