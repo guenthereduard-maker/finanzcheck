@@ -830,6 +830,14 @@ body.hallo .heroring{animation:hring 1.3s .5s cubic-bezier(.2,1.2,.3,1) both}
 @keyframes hrunter{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
 @keyframes hrein{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes hring{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+
+.kprobe{display:grid;gap:8px;margin:14px 0 4px}.kprobe label{font-weight:700;font-size:16px}
+.kprobe .kb{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:0 14px;min-height:54px}
+.kprobe input[type=text]{flex:1;border:0;background:transparent;font:700 24px var(--f-b);color:#1E2742;min-width:0;outline:0}.kprobe .kb span{font:700 22px var(--f-b);color:#5C5442}
+.kprobe input[type=range]{width:100%;accent-color:#C2562F;height:34px}
+
+.qpage .step{display:block!important;animation:none}
+.qpage{max-width:640px;margin-left:auto;margin-right:auto}
 </style>
 </head>
 <body>
@@ -864,6 +872,58 @@ body.hallo .heroring{animation:hring 1.3s .5s cubic-bezier(.2,1.2,.3,1) both}
     <button type="button" class="introbtn" id="introbtn">▶ Kurzfilm: Hi, ich bin Eduard</button>
     <section class="sect frage" id="frage1" aria-label="Dein Check in zehn Fragen">
       <div class="fk" id="quiz"></div>
+    </section>
+    <section class="sect qpage" id="qlage" hidden>
+  <!-- 2 Lebenslage -->
+  <section class="step" data-n="2">
+    <h2>Was hat sich verändert?</h2>
+    <p class="lead">Verträge werden alt, das Leben nicht. Was trifft auf dich zu?</p>
+    <div class="chips eine" id="lchips"></div>
+    <h3 style="margin:22px 0 10px;font-size:22px">Wann hat zuletzt jemand draufgeschaut?</h3>
+    <div class="chips eine" id="achips"></div>
+    <div class="nav"><button class="ghost" data-go="0">Zurück</button><button class="btn grow" data-go="5">Mein Ergebnis</button></div>
+  </section>
+
+
+    </section>
+    <section class="sect qpage" id="qerg" hidden>
+  <!-- 5 Ergebnis -->
+  <section class="step" data-n="5">
+    <h2 id="rt">Dein Prüf-Paket</h2>
+    <p class="lead" id="rl"></p>
+    <div class="ringbox" style="width:150px;height:150px"><svg viewBox="0 0 200 200" id="ring2" aria-hidden="true"></svg><div class="mitte"><b id="anz2" style="font-size:40px">0</b><span>von 10</span></div></div>
+    <div class="pkt" id="pkt"></div>
+    <div class="box" id="unterl"></div>
+    <div class="best">
+      <h3>Das steckt drin</h3>
+      <p>Sechs Leistungen aus den Tarifen, mit denen ich arbeite. Tippe eine an, dann siehst du auch die Voraussetzungen.</p>
+      <div id="leist"></div>
+      <small>Stand 12/2026. Alles je nach vereinbartem Tarif, mit Grenzen und Ausnahmen. Verbindlich sind allein die Versicherungsbedingungen.</small>
+    </div>
+    <div class="cta">
+      <h2>Lass uns draufschauen.</h2>
+      <p>Schick mir dein Paket per WhatsApp. Ich melde mich persönlich bei dir.</p>
+      <a class="btn" id="wa" href="#">Per WhatsApp an Eduard</a>
+      <small>Mit dem Absenden stimmst du zu, dass ich dich zu deinem Check per WhatsApp kontaktiere. Du kannst jederzeit „Stopp“ schreiben.</small>
+      <div class="kontakt">Oder ruf an: <a href="tel:+4915123542547">01512 3542547</a> · <a href="mailto:Eduard.Guenther@dvag.de">Eduard.Guenther@dvag.de</a></div>
+    </div>
+    <h3 style="font-size:23px;margin-top:26px">So geht es dann weiter</h3>
+    <ol class="zeit" style="padding-left:34px;margin-top:12px">
+      <li><b>Analyse</b><span>Deine Wünsche, deine Ziele, deine Verträge.</span></li>
+      <li><b>Planung</b><span>Ein Plan für dein ganzes Geld statt vier Einzelmeinungen.</span></li>
+      <li><b>Beratung</b><span>Persönlich und passend zu dir.</span></li>
+      <li><b>Umsetzung</b><span>Nur das, was du willst.</span></li>
+      <li><b>Dauerhafte Partnerschaft</b><span>Ein Ansprechpartner für alles.</span></li>
+    </ol>
+    <h3 style="font-size:23px;margin-top:22px">Offen gesagt</h3>
+    <div class="offen">
+      <div><b>So werde ich bezahlt</b>Vom Produktpartner, einmalig beim Abschluss, bei manchen Produkten auch laufend.</div>
+      <div><b>Du entscheidest</b>Ohne Druck und ohne Zeitlimit. Auch ein Nein ist völlig in Ordnung.</div>
+      <div><b>Vertraulich</b>Deine Angaben behandle ich vertraulich und gebe sie nur mit deiner Einwilligung weiter.</div>
+    </div>
+    <div class="nav"><button class="ghost" data-go="2">Zurück</button><button class="btn grow" id="qneu2" type="button">Check neu starten</button></div>
+  </section>
+
     </section>
 
     <section class="sect rv ernst" id="ernst">
@@ -911,7 +971,13 @@ body.hallo .heroring{animation:hring 1.3s .5s cubic-bezier(.2,1.2,.3,1) both}
           <div class="jahr" id="kjahr">heute</div>
           <p id="ktext">Heute kaufst du mit 100 € genau das, was 100 € kostet.</p>
           <div class="balken"><i id="kbal"></i></div>
-          <button class="btn" data-go="4">Mit deinen Zahlen probieren</button>
+          <div class="kprobe" id="kprobe">
+            <label for="kbetrag">Dein Betrag</label>
+            <div class="kb"><input id="kbetrag" type="text" inputmode="numeric" autocomplete="off" value="10.000"><span>€</span></div>
+            <label for="kreg">In <b id="kjn">20</b> Jahren</label>
+            <input id="kreg" type="range" min="1" max="40" value="20">
+            <button class="btn" id="kgo" type="button">Mit deinen Zahlen probieren</button>
+          </div>
           <small class="fn">Beispielrechnung mit 2 % Inflation pro Jahr, keine Prognose.</small>
         </div>
       </div>
@@ -968,16 +1034,6 @@ body.hallo .heroring{animation:hring 1.3s .5s cubic-bezier(.2,1.2,.3,1) both}
     <div class="nav"><button class="ghost" data-go="0">Zurück</button><button class="btn grow" data-go="2">Weiter</button></div>
   </section>
 
-  <!-- 2 Lebenslage -->
-  <section class="step" data-n="2">
-    <h2>Was hat sich verändert?</h2>
-    <p class="lead">Verträge werden alt, das Leben nicht. Was trifft auf dich zu?</p>
-    <div class="chips eine" id="lchips"></div>
-    <h3 style="margin:22px 0 10px;font-size:22px">Wann hat zuletzt jemand draufgeschaut?</h3>
-    <div class="chips eine" id="achips"></div>
-    <div class="nav"><button class="ghost" data-go="0">Zurück</button><button class="btn grow" data-go="3">Weiter</button></div>
-  </section>
-
   <!-- 3 Was wäre wenn -->
   <section class="step" data-n="3">
     <h2>Und wenn es passiert?</h2>
@@ -1004,43 +1060,6 @@ body.hallo .heroring{animation:hring 1.3s .5s cubic-bezier(.2,1.2,.3,1) both}
     <div class="nav"><button class="ghost" data-go="3">Zurück</button><button class="btn gold grow" data-go="5">Mein Ergebnis</button></div>
   </section>
 
-  <!-- 5 Ergebnis -->
-  <section class="step" data-n="5">
-    <h2 id="rt">Dein Prüf-Paket</h2>
-    <p class="lead" id="rl"></p>
-    <div class="ringbox" style="width:150px;height:150px"><svg viewBox="0 0 200 200" id="ring2" aria-hidden="true"></svg><div class="mitte"><b id="anz2" style="font-size:40px">0</b><span>von 10</span></div></div>
-    <div class="pkt" id="pkt"></div>
-    <div class="box" id="unterl"></div>
-    <div class="best">
-      <h3>Das steckt drin</h3>
-      <p>Sechs Leistungen aus den Tarifen, mit denen ich arbeite. Tippe eine an, dann siehst du auch die Voraussetzungen.</p>
-      <div id="leist"></div>
-      <small>Stand 12/2026. Alles je nach vereinbartem Tarif, mit Grenzen und Ausnahmen. Verbindlich sind allein die Versicherungsbedingungen.</small>
-    </div>
-    <div class="cta">
-      <h2>Lass uns draufschauen.</h2>
-      <p>Schick mir dein Paket per WhatsApp. Ich melde mich persönlich bei dir.</p>
-      <a class="btn" id="wa" href="#">Per WhatsApp an Eduard</a>
-      <small>Mit dem Absenden stimmst du zu, dass ich dich zu deinem Check per WhatsApp kontaktiere. Du kannst jederzeit „Stopp“ schreiben.</small>
-      <div class="kontakt">Oder ruf an: <a href="tel:+4915123542547">01512 3542547</a> · <a href="mailto:Eduard.Guenther@dvag.de">Eduard.Guenther@dvag.de</a></div>
-    </div>
-    <h3 style="font-size:23px;margin-top:26px">So geht es dann weiter</h3>
-    <ol class="zeit" style="padding-left:34px;margin-top:12px">
-      <li><b>Analyse</b><span>Deine Wünsche, deine Ziele, deine Verträge.</span></li>
-      <li><b>Planung</b><span>Ein Plan für dein ganzes Geld statt vier Einzelmeinungen.</span></li>
-      <li><b>Beratung</b><span>Persönlich und passend zu dir.</span></li>
-      <li><b>Umsetzung</b><span>Nur das, was du willst.</span></li>
-      <li><b>Dauerhafte Partnerschaft</b><span>Ein Ansprechpartner für alles.</span></li>
-    </ol>
-    <h3 style="font-size:23px;margin-top:22px">Offen gesagt</h3>
-    <div class="offen">
-      <div><b>So werde ich bezahlt</b>Vom Produktpartner, einmalig beim Abschluss, bei manchen Produkten auch laufend.</div>
-      <div><b>Du entscheidest</b>Ohne Druck und ohne Zeitlimit. Auch ein Nein ist völlig in Ordnung.</div>
-      <div><b>Vertraulich</b>Deine Angaben behandle ich vertraulich und gebe sie nur mit deiner Einwilligung weiter.</div>
-    </div>
-    <a class="mehr" href="alt.html">Mehr Rechner: Krankenkasse, Sparen, Einkommensausfall</a>
-    <div class="nav"><button class="ghost" data-go="0">Neu starten</button><button class="btn grow" data-home>Zur Startseite</button></div>
-  </section>
 
   </div>
 
@@ -1113,12 +1132,13 @@ function show(v){
   if(window.leiste)leiste();if(window.zeichneHome)zeichneHome()}
 window.addEventListener('popstate',()=>{if(document.body.dataset.v!=='home'){vonPop=true;show('home');vonPop=false}});
 function go(n){
-  if(n===0){show('home');setTimeout(()=>{const q=document.getElementById('frage1');if(q)q.scrollIntoView({behavior:'smooth',block:'start'})},60);return}
-  show('check');cur=n;steps.forEach((s,i)=>s.classList.toggle('show',i===n));
-  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i<=n));
-  $('#dotlbl').textContent=n===0?'Los geht’s':`Schritt ${n} von ${steps.length-1}`;
-  if(n===5)ergebnis();
-  window.scrollTo({top:0,behavior:'smooth'});
+  const f=$('#frage1'),l=$('#qlage'),r=$('#qerg');let z=f;
+  if(n===3||n===4){show('home');const t=document.getElementById(n===3?'ernst':'kaufsect');setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),60);return}
+  f.hidden=n>=2;l.hidden=n!==2;r.hidden=n<5;
+  if(n===2)z=l;if(n>=5){z=r;ergebnis()}
+  if(n<=1)quizZeichnen();
+  show('home');
+  setTimeout(()=>z.scrollIntoView({behavior:'smooth',block:'start'}),60);
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
 
@@ -1310,6 +1330,7 @@ const HALLO='Hallo Eduard, ich habe mir deine Seite angeschaut und habe eine Fra
     const p=RM?1:cl((vh*.78-r.top)/(r.height+vh*.1));
     so.style.setProperty('--p',p.toFixed(3));
     li.forEach((l,i)=>l.classList.toggle('act',p>=(i+.35)/li.length));
+    if(window.kManuell){kZeichnen();return}
     const k=ks.getBoundingClientRect();
     const q=RM?.66:cl((vh*.85-k.top)/(k.height+vh*.5));
     const j=30*q,w=100/Math.pow(1.02,j);
@@ -1319,6 +1340,19 @@ const HALLO='Hallo Eduard, ich habe mir deine Seite angeschaut und habe eine Fra
     kt.textContent=j<1?'Heute kaufst du mit 100 € genau das, was 100 € kostet.':`Auf dem Konto stehen weiter 100 €. Kaufen kannst du damit dann nur, was heute ${Math.round(w)} € kostet. Es kommt nichts dazu.`;
     kb.style.width=(q*100)+'%';
   }
+  const eur=n=>Math.round(n).toLocaleString('de-DE')+' €';
+  function kZeichnen(){
+    const b=Math.max(1,parseInt(($('#kbetrag').value||'').replace(/\D/g,''))||10000),j=+$('#kreg').value,w=b/Math.pow(1.02,j);
+    $('#kjn').textContent=j;
+    kc.setAttribute('r',(92*Math.sqrt(w/b)).toFixed(1));
+    kmz.textContent=eur(w);kmz.style.fontSize=kmz.textContent.length>7?'25px':'';kj.textContent=`in ${j} Jahren`;
+    kt.textContent=`Auf dem Konto stehen weiter ${eur(b)}. Kaufen kannst du damit dann nur, was heute ${eur(w)} kostet. Dir fehlen ${eur(b-w)} Kaufkraft.`;
+    kb.style.width=Math.min(100,(j/40)*100)+'%';
+  }
+  const go2=()=>{window.kManuell=true;kZeichnen()};
+  $('#kgo').onclick=()=>{go2();$('#kaufsect').scrollIntoView({behavior:'smooth',block:'center'})};
+  $('#kreg').addEventListener('input',go2);
+  $('#kbetrag').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,9);e.target.value=d?(+d).toLocaleString('de-DE'):'';go2()});
   let pend=false;const tick=()=>{if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;draw()})};
   addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);
   window.zeichneHome=draw;draw();
@@ -1669,6 +1703,7 @@ function quizZeichnen(){
   if(qa[f[0]])[...document.querySelectorAll('#fa button')].forEach(b=>b.classList.toggle('sel',b.dataset.fq===qa[f[0]]));
 }
 document.addEventListener('click',e=>{
+  if(e.target.closest('#qneu2')){st.haben.clear();st.lage.clear();st.pruef=null;for(const k in qa)delete qa[k];qi=0;document.querySelectorAll('#lchips .chip,#achips .chip').forEach(c=>c.setAttribute('aria-pressed','false'));syncCheck();go(0);return}
   const b=e.target.closest('[data-fq]');
   if(b&&$('#quiz')&&$('#quiz').contains(b)){
     const k=QF[qi][0];qa[k]=b.dataset.fq;b.classList.add('sel','pop');
