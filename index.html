@@ -842,6 +842,7 @@ body.hallo .heroring{animation:hring 1.3s .5s cubic-bezier(.2,1.2,.3,1) both}
 .fton{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 54px);right:14px;min-height:44px;padding:0 16px;border-radius:99px;border:2px solid #C2562F;background:#C2562F;color:#fff;font:700 15.5px var(--f-b);z-index:2;animation:ftonp 2s ease-in-out infinite}
 .fton.an{background:rgba(255,255,255,.75);color:#1E2742;border-color:rgba(30,39,66,.25);animation:none}
 @keyframes ftonp{50%{box-shadow:0 0 0 8px rgba(194,86,47,.22)}}
+.fhinw{position:absolute;left:14px;right:14px;bottom:150px;background:rgba(30,39,66,.92);color:#fff;border-radius:14px;padding:10px 14px;font-size:15px;z-index:3;text-align:center}.fhinw[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -1755,15 +1756,18 @@ quizZeichnen();
   let ton=false,ac=null,master=null,mt=null,stimme=null;
   function waehleStimme(){
     const vs=speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang));if(!vs.length)return;
-    const gut=/natural|neural|online|google|conrad|stefan|markus|hans|jonas|killian|florian/i;
-    stimme=vs.find(v=>/conrad|stefan|markus|hans|jonas|killian|florian|male/i.test(v.name)&&gut.test(v.name))||vs.find(v=>gut.test(v.name))||vs.find(v=>/de-DE/i.test(v.lang))||vs[0];
+    const lokal=vs.filter(v=>v.localService!==false);const pool=lokal.length?lokal:vs;
+    stimme=pool.find(v=>/conrad|stefan|markus|hans|jonas|killian|florian/i.test(v.name))||pool.find(v=>/natural|neural/i.test(v.name))||pool.find(v=>/de-DE/i.test(v.lang))||pool[0];
   }
   try{if('speechSynthesis' in window){waehleStimme();speechSynthesis.onvoiceschanged=waehleStimme}}catch(e){}
-  function sprich(t){
+  let sprFehler=0;
+  function sprich(t,ohneStimme){
     try{speechSynthesis.cancel();if(!ton||!t)return;
-      const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(stimme)u.voice=stimme;u.rate=.9;u.pitch=.95;u.volume=1;
-      setTimeout(()=>{if(ton&&ov)speechSynthesis.speak(u)},500)}catch(e){}
+      const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(stimme&&!ohneStimme)u.voice=stimme;u.rate=.9;u.pitch=.95;u.volume=1;
+      u.onerror=ev=>{if(ev.error==='canceled'||ev.error==='interrupted')return;sprFehler++;if(!ohneStimme&&ton&&ov)sprich(t,true);else hinweis('Der Sprecher geht auf diesem Gerät nicht. Die Texte siehst du oben.')};
+      setTimeout(()=>{if(ton&&ov){speechSynthesis.resume();speechSynthesis.speak(u)}},500)}catch(e){hinweis('Der Sprecher geht auf diesem Gerät nicht. Die Texte siehst du oben.')}
   }
+  function hinweis(t){const b=ov&&ov.querySelector('.fhinw');if(b){b.textContent=t;b.hidden=false}}
   const F=n=>440*Math.pow(2,(n-69)/12);
   const AKK=[[45,57,64,72,76],[41,53,60,69,72],[48,55,64,67,71],[43,55,62,66,71]];
   function pad(ch,t0){
@@ -1806,14 +1810,14 @@ quizZeichnen();
   function play(){
     if(ov)return;
     ov=document.createElement('div');ov.className='vorspann';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Kurzfilm');
-    ov.innerHTML=`<div class="fprog">${SC.map(()=>'<i><s></s></i>').join('')}</div><button class="fskip" type="button">Überspringen</button><button class="fton" type="button" id="fton">🔊 Ton an</button><div class="fbuehne"></div>
+    ov.innerHTML=`<div class="fprog">${SC.map(()=>'<i><s></s></i>').join('')}</div><button class="fskip" type="button">Überspringen</button><div class="fhinw" hidden></div><button class="fton" type="button" id="fton">🔊 Ton an</button><div class="fbuehne"></div>
     <div class="faktion"><button class="btn gold" data-fa="check">Check starten</button><button class="btn line" data-fa="wa">Eduard schreiben</button></div><span class="fnat" aria-hidden="true"></span>${Array.from({length:12},(_,k)=>`<i class="mote" style="left:${(k*8.3+3)%100}%;animation-delay:${-k*1.3}s;animation-duration:${9+k%5*2}s"></i>`).join('')}`;
     document.body.appendChild(ov);document.body.style.overflow='hidden';
     const wa=ov.querySelector('[data-fa=wa]');waLink('Hallo Eduard, ich habe deinen Kurzfilm gesehen und habe eine Frage. Ich bin einverstanden, dass du mich dazu per WhatsApp kontaktierst.',wa);
     ov.querySelector('.fskip').onclick=stop;
     const tb=ov.querySelector('#fton');
     tb.onclick=()=>{ton=!ton;tb.classList.toggle('an',ton);tb.textContent=ton?'🔇 Ton aus':'🔊 Ton an';try{localStorage.setItem('ec_ton',ton?'1':'0')}catch(e){}
-      if(ton){musikAn();sprich(SAY[cur])}else{musikAus(true);try{speechSynthesis.cancel()}catch(e){}}};
+      if(ton){if(!('speechSynthesis' in window))hinweis('Der Sprecher geht auf diesem Gerät nicht. Die Musik läuft.');musikAn();sprich(SAY[cur])}else{musikAus(true);try{speechSynthesis.cancel()}catch(e){}}};
     ton=false;ov.querySelector('.fbuehne').onclick=()=>{if(i<SC.length-1){tm.forEach(clearTimeout);tm=[];i++;next()}};
     ov.addEventListener('click',e=>{const b=e.target.closest('[data-fa=check]');if(b){stop();go(0)}});
     const bu=ov.querySelector('.fbuehne'),pr=[...ov.querySelectorAll('.fprog i')];
