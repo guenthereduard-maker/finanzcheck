@@ -692,14 +692,73 @@ html,body{overflow-x:clip}
 .top .wt span{font:600 14px var(--f-b);color:var(--mute)}
 .pillwa{flex:none;padding:10px 16px;border-radius:99px;background:var(--terra);color:#fff;font:700 15px var(--f-b);text-decoration:none;box-shadow:0 6px 16px rgba(194,86,47,.3)}
 @media (min-width:900px){.top,body[data-v=home] .top{margin:0 calc(50% - 50vw);padding:12px calc(50vw - 50%)}.av2{width:60px;height:60px}.top .wt b{font-size:22px}}
+
+/* ===== Runde 3: Quiz, Video, Kacheln, Natur ===== */
+#gruss{display:none!important}
+.wrap{position:relative;z-index:1}
+#natur{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.blatt2{position:absolute;top:-30px;border-radius:0 85% 0 85%;opacity:.38;animation:blfall linear infinite}
+@keyframes blfall{0%{transform:translate(0,-30px) rotate(0)}25%{transform:translate(var(--sw),25vh) rotate(90deg)}50%{transform:translate(calc(var(--sw)*-.6),55vh) rotate(180deg)}75%{transform:translate(var(--sw),82vh) rotate(270deg)}100%{transform:translate(0,112vh) rotate(360deg)}}
+.grasband{position:absolute;left:0;right:0;bottom:0;width:100%;height:46px;opacity:.9}
+/* Held: Strahlen hinter dem Ring */
+.nacht .heroring::after{content:"";position:absolute;inset:-26%;z-index:-2;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,196,96,.30) 0 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(circle,transparent 30%,#000 52%,transparent 72%);mask:radial-gradient(circle,transparent 30%,#000 52%,transparent 72%);animation:strahl 80s linear infinite}
+@keyframes strahl{to{transform:rotate(360deg)}}
+/* Video */
+.vidkarte{display:grid;grid-template-columns:1fr 150px;gap:14px;align-items:center;margin:26px 0 0;padding:14px;border-radius:28px;background:var(--paper);box-shadow:0 14px 34px rgba(120,80,20,.14);border:1.5px solid var(--line)}
+.vidkarte[hidden]{display:none}
+.vidkarte .vt b{display:block;font:700 21px/1.15 var(--f-d)}.vidkarte .vt span{color:var(--mute);font-size:16px}
+.vidkarte .vb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.vidkarte button{min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--line);background:#fff;color:#1E2742;font:700 15.5px var(--f-b)}
+.vidkarte .vton{background:var(--terra);border-color:var(--terra);color:#fff}
+.vidkarte video{width:150px;aspect-ratio:9/16;border-radius:18px;object-fit:cover;background:#000;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+@media (min-width:700px){.vidkarte{grid-template-columns:1fr 200px;max-width:640px}.vidkarte video{width:200px}}
+/* Quiz */
+.fk{max-width:560px;padding:20px 20px 16px}
+.qkopf{display:flex;align-items:center;gap:12px;margin-bottom:8px}.qkopf .pr{flex:1;margin:0}
+.fk .pr i.ok{background:#E9A07F}
+.qring{position:relative;width:54px;height:54px;flex:none}.qring svg{width:100%;height:100%}.qring .mitte{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1}
+.qring .mitte b{font:700 18px var(--f-d);color:var(--ink)}
+.qring .arc{stroke:rgba(120,80,30,.18);stroke-width:12}.qring .arc.on{stroke:var(--terra)}.qring .arc.luecke{stroke:#E9B79F;stroke-dasharray:var(--sg,0);animation:none}
+.fk h3{font-size:clamp(24px,6.4vw,30px)}
+.fa{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.fa button{min-height:56px;font-size:18px;padding:0 8px}
+.fa button.pop{animation:popp .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popp{50%{transform:scale(1.08)}}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:12px;min-height:34px}
+.qnav .lnk{background:none;border:0;color:var(--mute);font:700 16px var(--f-b);padding:6px 0;text-decoration:underline}
+.qh{font-size:13.5px;color:var(--mute)}
+.qres{display:grid;gap:14px}.qres .qring{width:130px;height:130px;margin:0 auto}.qres .qring .mitte{flex-direction:column}.qres .qring .mitte b{font-size:44px}.qres .qring .mitte span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.qtx h3{margin:2px 0 8px}.qtx small{color:#8a6a2a;font-weight:700}
+.qact{display:grid;gap:8px}.qact .btn{width:100%;min-height:52px;border-radius:99px}.qact .btn.line{border:2px solid var(--ink);background:transparent;color:var(--ink)}.qact .btn.gold{background:var(--terra);color:#fff}.qact .lnk{background:none;border:0;color:var(--mute);text-decoration:underline;font:700 16px var(--f-b);padding:8px}
+/* Themen: groß, ohne Wischen */
+.karussell .kacheln{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;overflow:visible!important;margin:22px 0 0!important;padding:0!important}
+.karussell .kachel{flex:none;min-height:176px!important;padding:16px 16px 16px!important;border-radius:26px!important;justify-content:flex-end}
+.karussell .kachel i{position:absolute;left:16px;top:16px}.karussell .kachel i svg{width:46px;height:46px;stroke-width:1.7}
+.karussell .kachel b{font-size:22px!important;line-height:1.08}.karussell .kachel span{font-size:14px!important}
+.karussell .kachel i{animation:bob 5s ease-in-out infinite}.karussell .kachel:nth-child(2n) i{animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-3deg)}}
+@media (min-width:900px){.karussell .kacheln{grid-template-columns:repeat(3,1fr)}.karussell .kachel{min-height:220px!important}}
+/* Ernstfall */
+.ernst .wipeh{font-size:clamp(30px,8vw,48px)}
+.etiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.et{display:grid;gap:10px;justify-items:start;text-align:left;padding:16px;border-radius:22px;border:2px solid var(--line);background:var(--paper);min-height:128px;align-content:space-between;transition:.25s}
+.et i svg{width:40px;height:40px;stroke:var(--terra);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.et b{font:700 17.5px/1.2 var(--f-b)}
+.et[aria-pressed=true]{border-color:var(--terra);background:#FDEBE3;transform:translateY(-3px)}
+.et[aria-pressed=true] i svg{animation:wackel .6s}
+@keyframes wackel{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+.epanel{margin-top:14px;display:grid;gap:10px}.epanel.neu{animation:rein .5s both}
+.ep1,.ep2{padding:14px 16px;border-radius:20px;font-size:17px;line-height:1.4}.ep1{background:#E6F0DC;color:#1f3b1a}.ep2{background:#FBE0D2;color:#5a2410}
+.ep1 small,.ep2 small{display:block;font-weight:700;margin-bottom:2px;opacity:.8}.epanel p{margin:0}.epanel .btn{background:var(--terra);color:#fff;border-radius:99px;min-height:52px}
+@media (prefers-color-scheme:dark){.ep1{background:#2A3C22;color:#DCEBD0}.ep2{background:#4A2418;color:#F6D5C4}.et[aria-pressed=true]{background:#4A2C20}}
 </style>
 </head>
 <body>
 <div class="amb" id="amb" aria-hidden="true"><i></i><i></i></div>
 <canvas id="konf" aria-hidden="true"></canvas>
 <div id="zug" aria-hidden="true"><svg viewBox="0 0 54 30"><g class="fl1"><path d="M27 15 C20 4 10 2 0 6 C10 7 18 11 24 17Z M27 15 C34 4 44 2 54 6 C44 7 36 11 30 17Z" fill="var(--vogel)"/></g><path d="M22 17 C26 21 28 21 32 17 C30 15 24 15 22 17Z M31 16 L38 18 L31 19Z" fill="var(--vogel)"/></svg></div>
+<div id="natur" aria-hidden="true"></div>
 <main class="wrap">
-  <div class="top"><div class="who"><div class="av2" aria-hidden="true">EG<img src="fotos/eduard.jpg" alt="" onerror="this.remove()"></div><div class="wt"><b>Eduard Günther</b><span>Dein Finanzberater in Bottrop</span></div></div><a class="pillwa" id="wat" href="#">Schreib mir</a></div>
+  <div class="top"><div class="who"><div class="av2" aria-hidden="true">EG<img src="fotos/eduard.jpg" alt="" onerror="this.remove()"></div><div class="wt"><b>Eduard Günther</b><span>Dein Finanzberater</span></div></div><a class="pillwa" id="wat" href="#">Schreib mir</a></div>
   <div id="home">
     <div class="nacht"><div class="aurora" aria-hidden="true"></div>
     <section class="hero">
@@ -722,21 +781,20 @@ html,body{overflow-x:clip}
     </section>
     <section class="gruss" id="gruss" aria-live="polite"></section>
     </div>
-    <section class="sect rv frage" id="frage1" aria-label="Erste Frage ausprobieren">
-      <div class="fk">
-        <div class="pr" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <small>Probier es aus. Frage 1 von 10</small>
-        <h3>Hast du eine Privat&shy;haftpflicht?</h3>
-        <p>Sie zahlt, wenn du aus Versehen etwas kaputt machst oder jemanden verletzt.</p>
-        <div class="fa" id="fa"><button data-fq="ja">Ja</button><button data-fq="nein">Nein</button><button data-fq="weiss">Weiß nicht</button></div>
-        <div class="fe" id="fe" hidden></div>
-      </div>
+    <section class="vidkarte" id="vidk" aria-label="Mein Konzept als Video">
+      <div class="vt"><b>Lieber erst zuschauen?</b><span>Mein Konzept in 78 Sekunden.</span>
+        <div class="vb"><button type="button" class="vton" id="vton">Ton an</button><button type="button" class="vskip" id="vskip">Überspringen</button></div></div>
+      <video id="vvid" muted playsinline preload="metadata" poster="poster.jpg" src="konzept_video.mp4" aria-label="Konzeptvideo: Dein Leben, Baustein für Baustein abgesichert"></video>
+    </section>
+    <section class="sect frage" id="frage1" aria-label="Dein Check in zehn Fragen">
+      <div class="fk" id="quiz"></div>
     </section>
 
-    <section class="sect rv">
-      <h2 class="wipeh">Und wenn es passiert?</h2>
-      <p class="lead">Das Leben hält sich nicht an den Vertragsplan. Hier siehst du, wofür der Ring da ist.</p>
-      <div class="band" aria-hidden="true"><div class="spur" id="spur1"></div></div>
+    <section class="sect rv ernst" id="ernst">
+      <h2 class="wipeh">Wenn etwas passiert, springt jemand ein. Oder du.</h2>
+      <p class="lead">Tippe an, was dir passieren könnte, und sieh, wer dann zahlt.</p>
+      <div class="etiles" id="etiles"></div>
+      <div class="epanel" id="epanel" aria-live="polite" hidden></div>
     </section>
 
     <section class="sect rv">
@@ -764,7 +822,7 @@ html,body{overflow-x:clip}
       <div class="brief" aria-hidden="true"><small>Renteninformation (Beispiel)</small>
         <div class="z"><span>Regelaltersrente</span><b>1.623 €</b></div>
         <div class="z mk"><span>Das kaufst du in 20 Jahren davon</span><b>1.092 €</b></div>
-        <div class="z"><span>Abzüge für Kranken- und Pflegekasse</span><b>?</b></div>
+        <div class="z"><span>Abzüge für Kranken- und Pflegekasse</span><b>prüfen</b></div>
         <span class="stempel">Beispiel</span></div>
     </section>
 
@@ -783,10 +841,6 @@ html,body{overflow-x:clip}
       </div>
     </section>
 
-    <section class="sect rv film">
-      <h3>Lieber erst zuschauen?</h3><p>Mein Konzept in 78 Sekunden. Mit Ton.</p>
-      <video controls playsinline preload="metadata" poster="poster.jpg" src="konzept_video.mp4" aria-label="Konzeptvideo: Dein Leben, Baustein für Baustein abgesichert"></video>
-    </section>
 
     <section class="ich rv" id="ich">
       <div class="begl-h" data-begl></div>
@@ -972,8 +1026,18 @@ let cur=0;
 /* Schritte */
 const steps=[...document.querySelectorAll('.step')];
 const dots=$('#dots');steps.forEach(()=>dots.appendChild(document.createElement('i')));
-function show(v){['home','thema','check','fuehrung','rente'].forEach(x=>{$('#'+x).hidden=x!==v});document.body.dataset.v=v;window.scrollTo({top:0});if(window.leiste)leiste();if(window.zeichneHome)zeichneHome()}
+let homeY=0,vonPop=false;
+function show(v){
+  const war=document.body.dataset.v||'home';
+  if(v==='home'&&war!=='home'&&!vonPop&&history.state&&history.state.ec){history.back();return}
+  if(war==='home'&&v!=='home')homeY=window.scrollY;
+  ['home','thema','check','fuehrung','rente'].forEach(x=>{$('#'+x).hidden=x!==v});document.body.dataset.v=v;
+  try{if(v!=='home'&&war==='home'&&!vonPop)history.pushState({ec:1},'')}catch(e){}
+  if(v==='home')window.scrollTo(0,homeY);else window.scrollTo({top:0});
+  if(window.leiste)leiste();if(window.zeichneHome)zeichneHome()}
+window.addEventListener('popstate',()=>{if(document.body.dataset.v!=='home'){vonPop=true;show('home');vonPop=false}});
 function go(n){
+  if(n===0){show('home');setTimeout(()=>{const q=document.getElementById('frage1');if(q)q.scrollIntoView({behavior:'smooth',block:'start'})},60);return}
   show('check');cur=n;steps.forEach((s,i)=>s.classList.toggle('show',i===n));
   [...dots.children].forEach((d,i)=>d.classList.toggle('on',i<=n));
   $('#dotlbl').textContent=n===0?'Los geht’s':`Schritt ${n} von ${steps.length-1}`;
@@ -1128,7 +1192,7 @@ const HALLO='Hallo Eduard, ich habe mir deine Seite angeschaut und habe eine Fra
 /* Laufband: reine Schrift */
 (function(){
   const r=S.map(x=>`<span>${x[1]}</span>`).concat(['<span>Unfall im Straßenverkehr</span>','<span>Ein Kind kommt dazu</span>']).join('');
-  $('#spur1').innerHTML=r+r;
+  if($('#spur1'))$('#spur1').innerHTML=r+r;
 })();
 
 /* Hero-Ring: füllt sich in ruhiger Schleife */
@@ -1499,18 +1563,85 @@ document.addEventListener('change',e=>{if(e.target.id==='rl')landText()});
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 })();
 
-/* Erste Frage ausprobieren */
+/* ===== Quiz direkt auf der Startseite ===== */
+const QF=[
+ ['haft','Hast du eine Privat­haftpflicht?'],['haus','Hast du eine Hausrat­versicherung?'],['recht','Hast du einen Rechtsschutz?'],
+ ['kfz','Ist dein Auto über die Pflicht hinaus versichert?'],['unfall','Hast du eine private Unfall­versicherung?'],['bu','Bist du gegen Berufs­unfähigkeit abgesichert?'],
+ ['zahn','Hast du eine Zahn- oder Kranken-Zusatz­versicherung?'],['pflege','Sorgst du privat für den Pflegefall vor?'],['rente','Sorgst du privat für deine Rente vor?'],
+ ['bau','Hast du einen Bauspar­vertrag oder eine Baufinanzierung?']];
+const qa={};let qi=0;
+function quizZeichnen(){
+  const q=$('#quiz');if(!q)return;
+  if(qi>=QF.length){
+    const n=st.haben.size,offen=V.filter(v=>!st.haben.has(v[0])).map(v=>v[1]);
+    q.innerHTML=`<div class="qres"><div class="qring"><svg viewBox="0 0 200 200" id="qring" aria-hidden="true"></svg><div class="mitte"><b>${n}</b><span>von 10</span></div></div>
+    <div class="qtx"><small>Dein Ergebnis</small><h3>${n>=8?'Das sieht schon richtig gut aus.':n>=5?'Ein solides Fundament. Ein paar Lücken sind noch offen.':'Da ist noch viel Luft nach oben. Genau dafür bist du hier.'}</h3>
+    <div class="fz"><i><s style="width:${n*10}%"></s></i></div>
+    <p>${offen.length?'Noch offen: '+offen.slice(0,4).join(', ')+(offen.length>4?' und '+(offen.length-4)+' weitere':'')+'.':'Alle zehn Bereiche sind belegt.'}</p></div>
+    <div class="qact"><button class="btn gold" data-go="2">Weiter: Was hat sich verändert?</button><button class="btn line" id="qwa">Mit Eduard besprechen</button><button class="lnk" id="qneu">Antworten ändern</button></div></div>`;
+    const r=$('#qring');ringBauen(r);ringFaerben(r,true);
+    waLink(`Hallo Eduard, ich habe den Check auf deiner Seite gemacht (${n} von 10 Bereichen belegt).`+(offen.length?` Offen sind: ${offen.slice(0,3).join(', ')}.`:'')+' Ich möchte meine Verträge prüfen lassen. Ich bin einverstanden, dass du mich per WhatsApp kontaktierst.',$('#qwa'));
+    return;
+  }
+  const f=QF[qi],hint=V.find(v=>v[0]===f[0])[2];
+  q.innerHTML=`<div class="qkopf"><div class="pr" aria-hidden="true">${QF.map((_,i)=>`<i class="${i<qi?'ok':i===qi?'on':''}"></i>`).join('')}</div>
+   <div class="qring mini"><svg viewBox="0 0 200 200" id="qring" aria-hidden="true"></svg><div class="mitte"><b>${st.haben.size}</b></div></div></div>
+   <small>Frage ${qi+1} von 10</small><h3>${f[1]}</h3><p>${hint}</p>
+   <div class="fa" id="fa"><button data-fq="ja">Ja</button><button data-fq="nein">Nein</button><button data-fq="weiss">Weiß nicht</button></div>
+   <div class="qnav">${qi>0?'<button class="lnk" id="qzur">← Zurück</button>':'<span></span>'}<span class="qh">Du bleibst auf dieser Seite.</span></div>`;
+  const r=$('#qring');ringBauen(r);ringFaerben(r);
+  if(qa[f[0]])[...document.querySelectorAll('#fa button')].forEach(b=>b.classList.toggle('sel',b.dataset.fq===qa[f[0]]));
+}
 document.addEventListener('click',e=>{
-  const q=e.target.closest('[data-fq]');if(!q)return;
-  const t={ja:['1 von 10 geprüft','Sehr gut. Einer der wichtigsten Bausteine steht schon.'],nein:['0 von 10 abgesichert','Hier lohnt sich ein Blick. Die Haftpflicht fehlt bei vielen, und sie ist günstig.'],weiss:['Noch offen','Kein Problem. Im Check findest du es in einer Minute heraus.']}[q.dataset.fq];
-  document.querySelectorAll('#fa button').forEach(b=>b.classList.toggle('sel',b===q));
-  const f=$('#fe');f.hidden=false;f.innerHTML=`<div class="fz"><b>${t[0]}</b><i><s style="width:${q.dataset.fq==='ja'?10:0}%"></s></i></div><p>${t[1]}</p><button class="btn gold" data-go="0">Weiter mit Frage 2</button>`;
+  const b=e.target.closest('[data-fq]');
+  if(b&&$('#quiz')&&$('#quiz').contains(b)){
+    const k=QF[qi][0];qa[k]=b.dataset.fq;b.classList.add('sel','pop');
+    if(qa[k]==='ja')st.haben.add(k);else st.haben.delete(k);
+    const r=$('#qring');if(r)ringFaerben(r);
+    setTimeout(()=>{qi++;quizZeichnen();if(qi>=QF.length)syncCheck()},RM?60:420);return}
+  if(e.target.closest('#qzur')){qi=Math.max(0,qi-1);quizZeichnen();return}
+  if(e.target.closest('#qneu')){qi=0;quizZeichnen();return}
 });
+function syncCheck(){
+  document.querySelectorAll('#vchips .chip').forEach(c=>c.setAttribute('aria-pressed',st.haben.has(c.dataset.k)));
+  ringFaerben(rg);$('#anz').textContent=st.haben.size;$('#wink').textContent=WINK[st.haben.size];
+}
+quizZeichnen();
+
+/* ===== Ernstfall-Kacheln ===== */
+(function(){
+  const t=$('#etiles');if(!t)return;
+  t.innerHTML=S.slice(0,4).map((x,i)=>`<button class="et" data-e="${i}" aria-pressed="false"><i>${ico(x[0])}</i><b>${x[1]}</b></button>`).join('');
+  t.addEventListener('click',e=>{
+    const b=e.target.closest('.et');if(!b)return;const x=S[+b.dataset.e],p=$('#epanel');
+    t.querySelectorAll('.et').forEach(c=>c.setAttribute('aria-pressed',c===b));
+    p.hidden=false;p.classList.remove('neu');void p.offsetWidth;p.classList.add('neu');
+    p.innerHTML=`<div class="ep1"><small>Mit Schutz</small><p>${x[3]}</p></div><div class="ep2"><small>Ohne Schutz</small><p>${x[4]}</p></div><button class="btn gold" data-go="0">Meinen Schutz prüfen</button>`;
+  });
+})();
+
+/* ===== Video: startet stumm, Ton an oder überspringen ===== */
+(function(){
+  const k=$('#vidk'),v=$('#vvid');if(!k||!v)return;
+  try{if(sessionStorage.getItem('ec_vskip')){k.hidden=true;return}}catch(e){}
+  $('#vskip').onclick=()=>{v.pause();k.hidden=true;try{sessionStorage.setItem('ec_vskip','1')}catch(e){}};
+  $('#vton').onclick=()=>{v.muted=false;v.currentTime=0;v.play();$('#vton').hidden=true;v.controls=true};
+  if(!RM&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!v.dataset.s){v.dataset.s=1;v.play().catch(()=>{})}}),{threshold:.5}).observe(v)}
+})();
+
+/* ===== Natur im Hintergrund: Blätter und Gras, leise ===== */
+(function(){
+  const n=$('#natur');if(!n||RM)return;const r=rng(5);
+  const farben=['#9DB760','#C9A24A','#D9814E','#7FA05A','#E0B15A'];
+  let h='';for(let i=0;i<7;i++){h+=`<i class="blatt2" style="left:${(r()*96).toFixed(0)}%;background:${farben[i%5]};animation-duration:${(26+r()*20).toFixed(0)}s;animation-delay:${(-r()*40).toFixed(0)}s;--sw:${(30+r()*50).toFixed(0)}px;width:${(11+r()*8).toFixed(0)}px;height:${(8+r()*6).toFixed(0)}px"></i>`}
+  let g='';for(let i=0;i<70;i++){const x=r()*800,hh=14+r()*26,b=(r()-.5)*10;g+=`<path class="gras" d="M${x.toFixed(0)} 60 q${b.toFixed(1)} ${(-hh*.6).toFixed(0)} ${(b*1.6).toFixed(1)} ${-hh.toFixed(0)}" style="animation-delay:${(r()*4).toFixed(1)}s"/>`}
+  n.innerHTML=h+`<svg class="grasband" viewBox="0 0 800 60" preserveAspectRatio="none"><g stroke="var(--gr)" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".55">${g}</g></svg>`;
+})();
 /* Begleiter: begrüßt, fragt Kunde oder neu, führt in vier Stationen */
 const RK='ec_rolle';
 const rolle=()=>{try{return localStorage.getItem(RK)}catch(e){return null}};
 const rolleSetzen=v=>{try{localStorage.setItem(RK,v)}catch(e){}};
-let grussAus=false;
+let grussAus=true;
 function gruss(){gruss0();const g=$('#gruss');if(g&&!g.hidden)g.insertAdjacentHTML('afterbegin','<div class="begl-h" aria-hidden="true">'+begleiterVogel()+'</div>')}
 function gruss0(){
   const g=$('#gruss');if(!g)return;
