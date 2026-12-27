@@ -681,6 +681,17 @@ html,body{overflow-x:clip}
 @media (min-width:900px){.karussell .kachel{flex-basis:330px}}
 .hero .hero-t{position:relative}
 .briefkarte .brief .z b{white-space:nowrap}
+
+.top,body[data-v=home] .top{position:sticky;top:0;z-index:45;margin:0 -20px;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(251,241,221,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(120,80,20,.12)}
+@media (prefers-color-scheme:dark){.top,body[data-v=home] .top{background:rgba(37,32,27,.9)}}
+.top .who{display:flex;align-items:center;gap:12px;min-width:0}
+.av2{position:relative;flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;background:#1E2742;color:#E8BE52;font:700 17px var(--f-d);display:grid;place-items:center;box-shadow:0 0 0 3px #E8BE52}
+.av2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.top .wt{display:grid;line-height:1.15;min-width:0}
+.top .wt b{font:700 19px var(--f-d)}
+.top .wt span{font:600 14px var(--f-b);color:var(--mute)}
+.pillwa{flex:none;padding:10px 16px;border-radius:99px;background:var(--terra);color:#fff;font:700 15px var(--f-b);text-decoration:none;box-shadow:0 6px 16px rgba(194,86,47,.3)}
+@media (min-width:900px){.top,body[data-v=home] .top{margin:0 calc(50% - 50vw);padding:12px calc(50vw - 50%)}.av2{width:60px;height:60px}.top .wt b{font-size:22px}}
 </style>
 </head>
 <body>
@@ -688,7 +699,7 @@ html,body{overflow-x:clip}
 <canvas id="konf" aria-hidden="true"></canvas>
 <div id="zug" aria-hidden="true"><svg viewBox="0 0 54 30"><g class="fl1"><path d="M27 15 C20 4 10 2 0 6 C10 7 18 11 24 17Z M27 15 C34 4 44 2 54 6 C44 7 36 11 30 17Z" fill="var(--vogel)"/></g><path d="M22 17 C26 21 28 21 32 17 C30 15 24 15 22 17Z M31 16 L38 18 L31 19Z" fill="var(--vogel)"/></svg></div>
 <main class="wrap">
-  <div class="top"><b>Eduard Günther</b><span>Finanzberater der DVAG</span></div>
+  <div class="top"><div class="who"><div class="av2" aria-hidden="true">EG<img src="fotos/eduard.jpg" alt="" onerror="this.remove()"></div><div class="wt"><b>Eduard Günther</b><span>Dein Finanzberater in Bottrop</span></div></div><a class="pillwa" id="wat" href="#">Schreib mir</a></div>
   <div id="home">
     <div class="nacht"><div class="aurora" aria-hidden="true"></div>
     <section class="hero">
@@ -1112,7 +1123,7 @@ function konfetti(){return;
 /* ===== Ruhige Startseite ===== */
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const HALLO='Hallo Eduard, ich habe mir deine Seite angeschaut und habe eine Frage. Ich bin einverstanden, dass du mich dazu per WhatsApp kontaktierst.';
-['#wa0','#wa3','#wabar'].forEach(q=>waLink(HALLO,$(q)));waLink('Hallo Eduard, ich habe Feedback zu deiner Seite: ',$('#wafb'));
+['#wa0','#wa3','#wabar'].forEach(q=>waLink(HALLO,$(q)));waLink('Hallo Eduard, ich habe Feedback zu deiner Seite: ',$('#wafb'));waLink(HALLO,$('#wat'));
 
 /* Laufband: reine Schrift */
 (function(){
@@ -1511,7 +1522,7 @@ function gruss0(){
   }else if(r==='neu'){
     g.innerHTML=`<p class="gt"><b>Schön, dass du hier bist.</b><br>Ich zeige dir die Seite in vier kurzen Schritten.</p><div class="gb"><button class="btn gold" data-f="0">Führung starten</button><button class="btn line" data-go="0">Gleich den Check machen</button></div><button class="lnk" data-rolle="kunde">Ich bin schon Kunde</button>`;
   }else{
-    g.innerHTML=`<p class="gt"><b>Ich bin Eduard, dein Finanzberater in Bottrop.</b>Ich zeige dir in Ruhe, wo du stehst. Bist du schon Kunde bei mir?</p><div class="gb"><button class="btn gold" data-rolle="neu">Ich bin neu hier</button><button class="btn line" data-rolle="kunde">Ich bin schon Kunde</button></div><button class="lnk" data-rolle="aus">Erst mal selbst umsehen</button>`;
+    g.innerHTML=`<p class="gt"><b>Bist du schon Kunde bei mir?</b>Dann zeige ich dir gern, was für dich wichtig ist.</p><div class="gb"><button class="btn gold" data-rolle="neu">Ich bin neu hier</button><button class="btn line" data-rolle="kunde">Ich bin schon Kunde</button></div><button class="lnk" data-rolle="aus">Erst mal selbst umsehen</button>`;
   }
 }
 const STAT=['Aufgepasst','So läuft’s','Das ist drin','Ich will’s'];
