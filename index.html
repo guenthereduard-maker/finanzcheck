@@ -90,7 +90,19 @@ h2{font-size:29px;margin-bottom:8px}
 /* Kaufkraft */
 .muenze{display:grid;place-items:center;height:190px;margin:4px 0 10px}
 .muenze div{width:var(--d,160px);height:var(--d,160px);border-radius:50%;background:var(--gold);display:grid;place-items:center;font:700 calc(var(--d,160px)*.26) var(--f-d);color:#2A1F05;transition:all .5s cubic-bezier(.3,1.2,.5,1);}
-.zahl{text-align:center;font-size:19px}
+.paar{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;margin:6px 0 4px;text-align:center}
+.paar .sp{display:grid;justify-items:center;gap:8px}
+.paar .sp .mu{display:grid;place-items:center;height:150px;width:100%}
+.paar .sp .mu div{border-radius:50%;display:grid;place-items:center;font:700 calc(var(--d,130px)*.17) var(--f-d);white-space:nowrap;transition:all .5s cubic-bezier(.3,1.2,.5,1);font-variant-numeric:tabular-nums}
+.paar .konto .mu div{--d:130px;width:130px;height:130px;border:3px dashed var(--mute);color:var(--ink);background:transparent}
+.paar .kauft .mu div{background:var(--gold);color:#2A1F05}
+.paar small{font-size:15px;line-height:1.25;color:var(--mute)}
+.paar small b{display:block;color:var(--ink);font-size:16px}
+.keine{margin:8px 0 0;padding:12px 14px;border-radius:14px;background:var(--goldsoft);color:var(--ink);font-size:17px;line-height:1.35}
+.zahl{text-align:center;font-size:18px;line-height:1.4}
+.zahl p{margin:0 0 6px}
+.zahl b{font-size:22px!important}
+.zahl .mut{color:var(--mute);font-size:16px}
 .zahl b{font-family:var(--f-d);font-size:30px}
 input[type=range]{width:100%;accent-color:var(--gold);height:36px}
 .jahre{display:flex;justify-content:space-between;font-weight:700;margin-top:4px}
@@ -228,6 +240,7 @@ body[data-v=home] .kachel i{font-size:30px;color:var(--gold);font-style:normal}
 .kauf .o{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1;stroke-dasharray:3 4}
 .kauf #kc{fill:var(--gold)}
 .kauf text{font:600 30px var(--f-d);fill:#17120A;text-anchor:middle;font-variant-numeric:tabular-nums}
+.kauf text#kml{font:600 14px var(--f-b,sans-serif)}
 .kauf p{margin:0 0 8px}
 .kauf .jahr{font:700 clamp(30px,8vw,44px)/1.05 var(--f-d)}
 .kauf .balken{height:3px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;margin:14px 0 6px}
@@ -318,11 +331,11 @@ html:not(.js) .rv{opacity:1;transform:none}
     <section class="sect rv" id="kaufsect">
       <h2 class="wipeh">Und wenn nichts passiert?</h2>
       <div class="kauf">
-        <div class="mz2"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="o" cx="100" cy="100" r="92"/><circle id="kc" cx="100" cy="100" r="92"/><text id="kmz" x="100" y="110">100 €</text></svg></div>
+        <div class="mz2"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="o" cx="100" cy="100" r="92"/><circle id="kc" cx="100" cy="100" r="92"/><text id="kmz" x="100" y="104">100 €</text><text id="kml" x="100" y="132">Kaufkraft</text></svg></div>
         <div>
-          <p>Auch dann passiert etwas: Geld verliert still an Kaufkraft. Die gestrichelte Linie zeigt, wie viel es heute ist.</p>
+          <p><b>Dein Geld wird nicht mehr, es kauft weniger.</b> Auf dem Konto bleibt die Zahl gleich. Der gestrichelte Kreis ist, was du heute dafür bekommst, der goldene, was du dann bekommst.</p>
           <div class="jahr" id="kjahr">heute</div>
-          <p id="ktext">100 € sind 100 € wert.</p>
+          <p id="ktext">Heute kaufst du mit 100 € genau das, was 100 € kostet.</p>
           <div class="balken"><i id="kbal"></i></div>
           <button class="btn" data-go="4">Mit deinen Zahlen probieren</button>
           <small class="fn">Beispielrechnung mit 2 % Inflation pro Jahr, keine Prognose.</small>
@@ -399,11 +412,15 @@ html:not(.js) .rv{opacity:1;transform:none}
   <!-- 4 Kaufkraft -->
   <section class="step" data-n="4">
     <h2>Und wenn nichts passiert?</h2>
-    <p class="lead">Auch dann passiert etwas: Geld verliert still an Kaufkraft. Zieh am Regler.</p>
-    <div class="muenze"><div id="mz">100 €</div></div>
+    <p class="lead">Dein Geld wird nicht mehr. Es kauft nur weniger. Zieh am Regler und sieh, wie viel.</p>
+    <div class="paar">
+      <div class="sp konto"><div class="mu"><div id="mk">10.000 €</div></div><small><b>Auf dem Konto</b>bleibt gleich</small></div>
+      <div class="sp kauft"><div class="mu"><div id="mz">100 €</div></div><small><b>Das kaufst du dann</b>wie viel das heute kostet</small></div>
+    </div>
     <div class="zahl" id="kz"></div>
     <input type="range" id="kj" min="0" max="30" value="10" aria-label="Jahre">
     <div class="jahre"><span>heute</span><span id="kjl">in 10 Jahren</span><span>30 Jahre</span></div>
+    <p class="keine"><b>Es kommt kein Geld dazu.</b> Die Preise steigen, deshalb reicht dieselbe Summe für weniger.</p>
     <div class="chips" id="betr" style="margin-top:14px;grid-template-columns:repeat(3,1fr)"></div>
     <p class="hint" style="margin-top:10px">Beispielrechnung mit 2 % Inflation pro Jahr, keine Prognose.</p>
     <div class="nav"><button class="ghost" data-go="3">Zurück</button><button class="btn gold grow" data-go="5">Mein Ergebnis</button></div>
@@ -556,9 +573,11 @@ const fmt=n=>Math.round(n).toLocaleString('de-DE')+' €';
 $('#betr').innerHTML=[1000,10000,50000].map(b=>`<button class="chip" style="justify-content:center" aria-pressed="${b===10000}" data-b="${b}">${fmt(b)}</button>`).join('');
 function kauf(){
   const j=+$('#kj').value,w=st.betrag/Math.pow(1.02,j);
-  $('#mz').textContent=fmt(w);$('#mz').style.setProperty('--d',(70+90*(w/st.betrag))+'px');
+  $('#mz').textContent=fmt(w);$('#mz').style.setProperty('--d',(60+70*(w/st.betrag))+'px');
+  $('#mz').style.width=$('#mz').style.height=(60+70*(w/st.betrag))+'px';$('#mk').textContent=fmt(st.betrag);
   $('#kjl').textContent=j===0?'heute':`in ${j} Jahren`;
-  $('#kz').innerHTML=j===0?`Deine ${fmt(st.betrag)} sind heute <b>${fmt(st.betrag)}</b> wert.`:`Deine ${fmt(st.betrag)} kaufen dann so viel wie heute <b>${fmt(w)}</b>.`;
+  const teuer=st.betrag*Math.pow(1.02,j);
+  $('#kz').innerHTML=j===0?`Heute kaufst du mit ${fmt(st.betrag)} genau das, was ${fmt(st.betrag)} kostet.`:`<p>Auf deinem Konto stehen weiter ${fmt(st.betrag)}.</p><p>Kaufen kannst du damit dann nur noch, was heute <b>${fmt(w)}</b> kostet.</p><p class="mut">Anders gesagt: Was heute ${fmt(st.betrag)} kostet, kostet dann etwa ${fmt(teuer)}.</p>`;
 }
 $('#kj').addEventListener('input',kauf);
 $('#betr').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;st.betrag=+b.dataset.b;document.querySelectorAll('#betr .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));kauf()});
@@ -615,7 +634,7 @@ const T=[
  {id:'absichern',i:'schild',t:'Absichern',k:'Haftpflicht, Hausrat, Unfall',lead:'Die Basis, damit ein Missgeschick nicht zum Problem wird.',p:['Ein Schaden, den du jemandem zufügst, kann sehr teuer werden. Die Privathaftpflicht ist deshalb die Basis.','Hausrat deckt, was in deinen vier Wänden steht, bei Feuer, Wasser oder Einbruch.','Die meisten Unfälle passieren in der Freizeit, und dort greift die gesetzliche Absicherung nicht.'],l:['haft','haus','unfall']},
  {id:'gesundheit',i:'zahn',t:'Gesundheit',k:'Zahn, Krankenzusatz, Pflege',lead:'Was die gesetzliche Kasse zahlt, und was bei dir bleibt.',p:['Beim Zahnersatz zahlt die Kasse nur einen Festzuschuss. Den Rest zahlst du.','Pflege kostet oft mehr, als die Pflegeversicherung übernimmt.','Zusatzschutz abzuschließen ist am einfachsten, solange du gesund bist.'],l:['zahn']},
  {id:'arbeitskraft',i:'koffer',t:'Arbeitskraft',k:'Berufsunfähigkeit, Selbstständige',lead:'Dein Einkommen ist dein größtes Vermögen. Schütze es.',p:['Ohne BU-Schutz bleibt oft nur die gesetzliche Erwerbsminderungsrente. Sie liegt deutlich unter einem Gehalt.','Als Selbstständiger fehlt dir der Rückhalt eines Arbeitgebers, deshalb zählt der eigene Schutz doppelt.','Je früher und gesünder du abschließt, desto einfacher ist es.'],l:['bu']},
- {id:'rente',i:'sonne',t:'Rente und Vorsorge',k:'Lücke, Kaufkraft, Förderung',lead:'Wie viel bleibt dir später wirklich zum Leben?',p:['Die gesetzliche Rente ersetzt nur einen Teil deines letzten Einkommens. Wie groß deine Lücke ist, zeigt eine Rechnung mit deinen Zahlen.','Geld verliert still an Kaufkraft: Bei 2 % Inflation sind aus 100 € nach 20 Jahren rund 67 € Kaufkraft geworden. Beispielrechnung, keine Prognose.','Nutzt du alle staatlichen Förderungen und Steuervorteile? Das lohnt eine Prüfung.'],l:[]},
+ {id:'rente',i:'sonne',t:'Rente und Vorsorge',k:'Lücke, Kaufkraft, Förderung',lead:'Wie viel bleibt dir später wirklich zum Leben?',p:['Die gesetzliche Rente ersetzt nur einen Teil deines letzten Einkommens. Wie groß deine Lücke ist, zeigt eine Rechnung mit deinen Zahlen.','Dein Geld wird nicht mehr, es kauft weniger: Bei 2 % Inflation stehen nach 20 Jahren weiter 100 € auf dem Konto, kaufen aber nur noch, was heute rund 67 € kostet. Beispielrechnung, keine Prognose.','Nutzt du alle staatlichen Förderungen und Steuervorteile? Das lohnt eine Prüfung.'],l:[]},
  {id:'bauen',i:'haus',t:'Haus und Bauen',k:'Finanzierung, Bausparen, Schutz',lead:'Vor der größten Entscheidung lohnt der ruhige Blick.',p:['Bei der Finanzierung zählen Zinsen, Laufzeit und Förderung. Vor der Unterschrift lohnt der Vergleich.','Haus, Hausrat und Haftpflicht gehören zusammen gedacht.','Bausparen kann je nach Lage Zinssicherheit schaffen. Ob es zu dir passt, hängt von deinem Plan ab.'],l:['haus']},
  {id:'familie',i:'familie',t:'Familie und Kinder',k:'Absichern, vorsorgen, planen',lead:'Wenn ein Kind kommt, ändert sich fast alles.',p:['Einkommen, Risiken und Ziele verschieben sich. Dann ist der richtige Zeitpunkt für einen frischen Blick auf alles.','Die ersten Bausteine sind meist die Absicherung der Eltern und der Unfallschutz für die Kinder.','Früh für Kinder vorzusorgen nutzt die Zeit. Auch kleine Beträge können sich über Jahre aufbauen.'],l:['unfall','bu']}
 ];
@@ -707,7 +726,7 @@ const HALLO='Hallo Eduard, ich habe mir deine Seite angeschaut und habe eine Fra
     kc.setAttribute('r',(92*Math.sqrt(w/100)).toFixed(1));
     kmz.textContent=Math.round(w)+' €';
     kj.textContent=j<1?'heute':`in ${Math.round(j)} Jahren`;
-    kt.textContent=j<1?'100 € sind 100 € wert.':`100 € kaufen dann so viel wie heute ${Math.round(w)} €.`;
+    kt.textContent=j<1?'Heute kaufst du mit 100 € genau das, was 100 € kostet.':`Auf dem Konto stehen weiter 100 €. Kaufen kannst du damit dann nur, was heute ${Math.round(w)} € kostet. Es kommt nichts dazu.`;
     kb.style.width=(q*100)+'%';
   }
   let pend=false;const tick=()=>{if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;draw()})};
