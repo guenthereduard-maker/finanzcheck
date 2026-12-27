@@ -528,6 +528,19 @@ body:not([data-v=home]) #zug{display:none}
 #zug .fl1{transform-origin:27px 15px;animation:fl1 .42s ease-in-out infinite alternate}
 @keyframes fl1{from{transform:scaleY(1)}to{transform:scaleY(-.55)}}
 @media (prefers-reduced-motion:reduce){#zug{display:none}}
+/* ===== Hell und warm, auch im Dunkelmodus ===== */
+.szene-host{--sk1:#BDDDE9;--sk2:#FDE8C2;--sun:#FFD36B;--glut:#FFB35A;--wolke:#FFFFFF;--vogel:#4A5A6E;--stern:0;--h1:#CFE0B8;--h2:#B0CC94;--h3:#88AD6C;--gr:#628F53;--gr2:#406F3D;--baum1:#4D7C48;--baum2:#6C9B56;--weg:#EBD7AE;--licht:#FFE9A8}
+.schaukel{animation:schwing 4.2s ease-in-out infinite alternate}
+@keyframes schwing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@media (prefers-color-scheme:dark){:root{--bg:#25201B;--paper:#322B24;--ink:#F6EEDD;--mute:#CDBFA6;--line:#4A3F33;--gold:#E8BE52;--goldsoft:#4A3E1E;--wiese:#2F3A2A;--herbst:#2A4332;--leaf:#A9D08F;--sh:0 14px 34px rgba(0,0,0,.3)}
+ .btn.line,.gruss .btn:not(.gold){color:var(--ink)}}
+.gruss{background:transparent!important;box-shadow:none!important;border:0!important;margin:6px 0 0!important;padding:18px 4px 6px!important;text-align:center}
+.gruss .gt{font-size:20px;line-height:1.35}
+.gruss .gt b{display:block;font:600 clamp(40px,11vw,56px)/1 var(--hand);color:var(--leaf);margin-bottom:6px}
+.gruss .gb{justify-content:center}
+.gruss .begl-h{left:50%!important;transform:translateX(-50%);top:-62px!important}
+.szene-host{margin-bottom:34px}
+@media (min-width:900px){.gruss{max-width:620px;margin:6px auto 0!important}.gruss .begl-h{top:-70px!important}}
 </style>
 </head>
 <body>
@@ -1092,6 +1105,25 @@ function leute(){
    ${gesicht(-85,8.6,.55)}</g></g>`;
   return defs+`<g transform="translate(600 418) scale(1.38) translate(-600 -418)"><g filter="url(#wc)">`+frau+kind+mann+`</g></g>`;
 }
+function schaukelEiche(){
+  return `<g transform="translate(560 420)"><ellipse cx="0" cy="2" rx="70" ry="7" fill="#000" opacity=".16"/>
+  <g class="baum"><path d="M-9 0 C-8 -40 -12 -70 -16 -110 L16 -110 C12 -70 9 -40 11 0Z" fill="#7A5638"/><path d="M-4 -20 C-5 -50 -6 -80 -8 -108" stroke="#5E4129" stroke-width="2" fill="none" opacity=".5"/>
+  <circle cx="0" cy="-150" r="62" fill="var(--baum1)"/><circle cx="-48" cy="-124" r="42" fill="var(--baum2)"/><circle cx="50" cy="-128" r="44" fill="var(--baum2)"/><circle cx="-8" cy="-190" r="40" fill="var(--baum2)"/><circle cx="26" cy="-160" r="30" fill="var(--baum1)" opacity=".6"/>
+  <circle cx="-30" cy="-150" r="3.2" fill="#E5533D"/><circle cx="20" cy="-178" r="3.2" fill="#E5533D"/><circle cx="46" cy="-132" r="3.2" fill="#E5533D"/><circle cx="-56" cy="-120" r="3.2" fill="#E5533D"/></g>
+  <g class="schaukel" style="transform-origin:34px -104px"><path d="M26 -104 L22 -34 M42 -104 L46 -34" stroke="#8A6B4C" stroke-width="1.6" fill="none"/><rect x="16" y="-36" width="36" height="5" rx="2" fill="#B8803F"/></g></g>`;
+}
+function decke(x,y){
+  return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="3" rx="66" ry="7" fill="#000" opacity=".15"/>
+  <path d="M-62 0 L-44 -22 L52 -22 L70 0Z" fill="#E9604A"/><path d="M-62 0 L-44 -22 L-26 -22 L-44 0Z M-8 -22 L10 -22 L-8 0 L-26 0Z M28 -22 L46 -22 L52 -14 L34 0 L16 0Z" fill="#F8F0E0" opacity=".9"/>
+  <path d="M-52 -2 L-40 -18 M-30 -2 L-18 -18 M-8 -2 L4 -18 M14 -2 L26 -18 M36 -2 L46 -16" stroke="#F8F0E0" stroke-width="5" opacity=".55"/>
+  <g transform="translate(-26 -14)"><path d="M-17 0 L-14 -17 L14 -17 L17 0Z" fill="#C79A5A"/><path d="M-13 -17 C-8 -34 8 -34 13 -17" stroke="#8A6B4C" stroke-width="3" fill="none"/><path d="M-15 -8 L15 -8" stroke="#A8793C" stroke-width="1.5"/></g>
+  <circle cx="14" cy="-26" r="6" fill="#D9442F"/><circle cx="26" cy="-25" r="5.4" fill="#E5A82C"/><path d="M14 -32 q2 -4 4 -4" stroke="#5E8C4B" stroke-width="1.6" fill="none"/>
+  <g transform="translate(40 -26)"><path d="M-6 0 C-6 8 6 8 6 0Z" fill="#FFF"/><path d="M6 1 q5 0 4 4" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M-3 -2 q0 -6 -2 -9 M2 -2 q0 -6 2 -10" stroke="#fff" stroke-width="1.2" fill="none" opacity=".7"><animate attributeName="opacity" values=".2;.8;.2" dur="3.2s" repeatCount="indefinite"/></path></g></g>`;
+}
+function sonnenblume(x,y,h,ph){
+  let pt='';for(let i=0;i<14;i++){pt+=`<ellipse cx="0" cy="${-h*.17}" rx="${h*.05}" ry="${h*.11}" fill="${i%2?'#F4B72E':'#FFCB45'}" transform="rotate(${i*25.7})"/>`}
+  return `<g class="blume" style="animation-delay:${ph}s"><path d="M${x} ${y} C${x+3} ${y-h*.5} ${x-2} ${y-h*.8} ${x} ${y-h}" stroke="var(--gr2)" stroke-width="${h*.045}" fill="none" stroke-linecap="round"/><ellipse cx="${x+h*.1}" cy="${y-h*.42}" rx="${h*.1}" ry="${h*.045}" fill="var(--gr2)" transform="rotate(-25 ${x+h*.1} ${y-h*.42})"/><g transform="translate(${x} ${y-h})">${pt}<circle r="${h*.085}" fill="#7A4B22"/><circle r="${h*.05}" fill="#5A3416" opacity=".6"/></g></g>`;
+}
 function szeneSVG(id,opt){
   opt=opt||{};const r=rng(opt.seed||7);let gr='',bl='';
   for(let i=0;i<70;i++){const x=r()*800,y=400+r()*58;gr+=tuff(x,y,r)}
@@ -1118,9 +1150,9 @@ function szeneSVG(id,opt){
   <path d="M0 410 C140 392 300 420 460 412 C600 405 700 392 800 402 L800 460 L0 460Z" fill="var(--gr)"/>
   <g stroke="var(--gr2)" stroke-width="1.7" fill="none" stroke-linecap="round">${gr}</g>
   ${bl}
-  ${hase(120,438,.95)}${marienkaefer(214,448,1)}
-  ${leute()}
-  ${hund(742,426,1.15)}
+  ${hase(130,440,.95)}${marienkaefer(214,448,1)}
+  ${schaukelEiche()}${decke(430,436)}${sonnenblume(40,452,96,0)}${sonnenblume(88,456,70,1.4)}${sonnenblume(770,454,88,.7)}
+  ${hund(250,438,1.05)}
   ${falter(300,420,'#F2B544','#E9805C',16,'M0 0 c30 -40 70 -20 90 -50 s30 40 70 10 s20 -30 -20 -30 s-60 40 -140 70')}
   ${falter(500,430,'#9FC3E8','#F7F3E8',20,'M0 0 c-30 -30 -70 -10 -90 -40 s-20 30 -60 20 s10 -40 50 -30 s60 30 100 50')}
   ${biene(420,424,9,'M0 0 c20 -14 40 -6 52 -20 s-6 24 -30 18 s-30 -20 -22 2')}
