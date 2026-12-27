@@ -1767,7 +1767,7 @@ quizZeichnen();
     if(!ton||!t)return;
     const idx=SAY.indexOf(t),a=new Audio('sprecher/'+(idx+1)+'.mp3');let weg=false;
     sprEl=a;a.volume=1;
-    const fallback=()=>{if(weg)return;weg=true;if(sprEl===a){sprEl=null;tts(t)}};
+    const fallback=()=>{if(weg)return;weg=true;if(sprEl===a)sprEl=null};
     a.onerror=fallback;
     setTimeout(()=>{if(!ton||!ov||sprEl!==a)return;a.play().catch(fallback)},500);
   }
