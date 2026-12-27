@@ -847,8 +847,8 @@ body.hallo .heroring{animation:hring 1.3s .5s cubic-bezier(.2,1.2,.3,1) both}
 .fton .x{display:none}.fton.aus .w{display:none}.fton.aus .x{display:block}.fton.aus{opacity:.75}
 .fskip{top:calc(max(10px,env(safe-area-inset-top)) + 20px)!important;right:62px!important;min-height:40px!important;padding:0 14px!important;font-size:14.5px!important}
 .fprog{margin-right:0!important}
-.kk .kcore{transform-origin:50px 50px;animation:kschrumpf 4s 2.6s ease-in-out forwards}@keyframes kschrumpf{to{transform:scale(.862);fill:#B8801A}}
-.kk .k1{animation:kaus .6s 4.2s forwards}.kk .k2{opacity:0;animation:kein .8s 4.6s forwards}@keyframes kaus{to{opacity:0}}@keyframes kein{to{opacity:1}}
+.kk .kcore{transform-origin:50px 50px;animation:kschrumpf 1.8s 1.3s ease-in-out forwards}@keyframes kschrumpf{to{transform:scale(.862);fill:#B8801A}}
+.kk .k1{animation:kaus .5s 2.6s forwards}.kk .k2{opacity:0;animation:kein .6s 3s forwards}@keyframes kaus{to{opacity:0}}@keyframes kein{to{opacity:1}}
 </style>
 </head>
 <body>
@@ -1748,14 +1748,14 @@ quizZeichnen();
   const P=(d,del=0,len=1.1)=>`<path d="${d}" pathLength="1" style="--dl:${del}s;--ln:${len}s"/>`;
   const wort=(t,d0=0)=>t.split(' ').map((w,i)=>`<span class="fw" style="--d:${(d0+i*.16).toFixed(2)}s">${w}</span>`).join(' ');
   const SC=[
-   {t:7600,bg:'#FFE9BF,#F9C98A',h:`<div class="fsun"></div><div class="fhill"></div><div class="fhill h2"></div>
+   {t:6250,bg:'#FFE9BF,#F9C98A',h:`<div class="fsun"></div><div class="fhill"></div><div class="fhill h2"></div>
      <div class="fav pop"><img src="fotos/eduard.jpg" alt="" onerror="this.remove()"><b>EG</b></div><h2 class="caveat schreib"><span>Hi, ich bin Eduard.</span></h2><p class="fp" style="--d:2.4s">Schön, dass du mich besuchst.<br>Lass uns dein Leben absichern.</p>`},
-   {t:6400,bg:'#FFE3C9,#F4B48C',h:`<div class="fgross">${ic(P('M14 50 L50 18 L86 50',0,.8)+P('M24 42 V84 H76 V42',.5,.9)+P('M42 84 V60 H58 V84',1.1,.6),'<rect class="fw1" x="60" y="48" width="8" height="8" rx="1.5" fill="currentColor" stroke="none"/><circle class="fsm" cx="68" cy="18" r="3" fill="currentColor" stroke="none"/>')}</div><h2 class="kin">${wort('Dein Zuhause. Sicher.',.4)}</h2><p class="fp" style="--d:2.2s">Hausrat, Wohngebäude, alles drum herum.</p>`},
-   {t:7000,bg:'#D9ECE9,#9CC7C6',h:`<div class="fgross"><div class="regen">${'<i></i>'.repeat(9)}</div>${ic(P('M10 54 Q50 -6 90 54 Z',0,.9)+P('M50 54 V80 Q50 90 38 87',.6,.7),'')}</div><h2 class="kin">${wort('Wenn mal etwas passiert, hältst du den Schirm.',.4)}</h2><p class="fp" style="--d:2.8s">Haftpflicht, Unfall, Rechtsschutz.</p>`},
-   {t:7000,bg:'#FADCD8,#EFA6A6',h:`<div class="fgross herz">${ic(P('M4 56 H28 L37 28 L50 82 L61 44 L67 56 H96',0,1.6))}</div><h2 class="kin">${wort('Gesund bleiben. Und gut versorgt.',.4)}</h2><p class="fp" style="--d:2.4s">Zahn, Kranken-Zusatz, Pflege, Berufsunfähigkeit.</p>`},
-   {t:7600,bg:'#E3EFCF,#B4D48E',h:`<div class="fgross baum">${ic(P('M50 92 V46',0,.9)+P('M50 72 Q34 66 28 52',.7,.6)+P('M50 62 Q66 56 74 42',.9,.6),'<circle class="bl" style="--d:1.4s" cx="50" cy="32" r="17" fill="#7FA05A" stroke="none"/><circle class="bl" style="--d:1.7s" cx="30" cy="44" r="11" fill="#9DB760" stroke="none"/><circle class="bl" style="--d:2s" cx="72" cy="36" r="12" fill="#8FB052" stroke="none"/><circle class="fr" style="--d:2.6s" cx="44" cy="30" r="3.4" fill="#E2B45A" stroke="none"/><circle class="fr" style="--d:2.9s" cx="58" cy="38" r="3.4" fill="#E2B45A" stroke="none"/><circle class="fr" style="--d:3.2s" cx="34" cy="46" r="3.2" fill="#E2B45A" stroke="none"/>')}</div><h2 class="kin">${wort('Dein Geld darf wachsen.',.4)}</h2><p class="fp" style="--d:2.8s">Vorsorge, Rente, Bausparen. Mit Geduld und einem Plan.</p>`},
-   {t:7600,bg:'#F7E6C8,#E9C98C',h:`<div class="fgross kk"><svg viewBox="0 0 100 100" class="fic" fill="none"><circle cx="50" cy="50" r="46" stroke="#8a6a2a" stroke-width="1.6" stroke-dasharray="3 4" opacity=".7"/><circle class="kcore" cx="50" cy="50" r="46" fill="#C9962E"/><text class="k1" x="50" y="56" text-anchor="middle" font-size="19" font-weight="700" fill="#1E2742" stroke="none" font-family="Source Sans 3,sans-serif">100 €</text><text class="k2" x="50" y="56" text-anchor="middle" font-size="19" font-weight="700" fill="#1E2742" stroke="none" font-family="Source Sans 3,sans-serif">74 €</text></svg></div><h2 class="kin">${wort('Dein Geld wird nicht weniger. Es kauft weniger.',.4)}</h2><p class="fp" style="--d:3.2s">Beispiel in 15 Jahren, bei 2 % Preissteigerung pro Jahr. Keine Prognose.</p>`},
-   {t:7000,bg:'#FFF0D2,#F6D79A',h:`<div class="fraster">${[['Zuhause','M14 50 L50 18 L86 50 M24 42 V84 H76 V42'],['Schutz','M50 12 L84 24 V50 Q84 76 50 90 Q16 76 16 50 V24 Z M34 52 L46 64 L68 38'],['Gesundheit','M4 56 H28 L37 28 L50 82 L61 44 L67 56 H96'],['Vorsorge','M50 90 V46 M50 70 Q34 64 28 50 M50 60 Q66 54 74 40'],['Einkommen','M16 78 H84 M26 78 V50 M44 78 V34 M62 78 V58 M80 78 V24'],['Familie','M30 44 a10 10 0 1 0 0.1 0 M70 44 a10 10 0 1 0 0.1 0 M14 82 Q14 62 30 62 Q46 62 46 82 M54 82 Q54 62 70 62 Q86 62 86 82']].map((x,i)=>`<div class="fz1" style="--d:${(.2+i*.28).toFixed(2)}s"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="${x[1]}"/></svg><b>${x[0]}</b></div>`).join('')}</div><h2 class="kin" style="margin-top:22px">${wort('Alles an einem Ort.',1.9)}</h2><p class="fp" style="--d:2.7s">Zusammen mit mir, in deinem Tempo.</p>`},
+   {t:4550,bg:'#FFE3C9,#F4B48C',h:`<div class="fgross">${ic(P('M14 50 L50 18 L86 50',0,.8)+P('M24 42 V84 H76 V42',.5,.9)+P('M42 84 V60 H58 V84',1.1,.6),'<rect class="fw1" x="60" y="48" width="8" height="8" rx="1.5" fill="currentColor" stroke="none"/><circle class="fsm" cx="68" cy="18" r="3" fill="currentColor" stroke="none"/>')}</div><h2 class="kin">${wort('Dein Zuhause. Sicher.',.4)}</h2><p class="fp" style="--d:2.2s">Hausrat, Wohngebäude, alles drum herum.</p>`},
+   {t:5900,bg:'#D9ECE9,#9CC7C6',h:`<div class="fgross"><div class="regen">${'<i></i>'.repeat(9)}</div>${ic(P('M10 54 Q50 -6 90 54 Z',0,.9)+P('M50 54 V80 Q50 90 38 87',.6,.7),'')}</div><h2 class="kin">${wort('Wenn mal etwas passiert, hältst du den Schirm.',.4)}</h2><p class="fp" style="--d:2.8s">Haftpflicht, Unfall, Rechtsschutz.</p>`},
+   {t:6600,bg:'#FADCD8,#EFA6A6',h:`<div class="fgross herz">${ic(P('M4 56 H28 L37 28 L50 82 L61 44 L67 56 H96',0,1.6))}</div><h2 class="kin">${wort('Gesund bleiben. Und gut versorgt.',.4)}</h2><p class="fp" style="--d:2.4s">Zahn, Kranken-Zusatz, Pflege, Berufsunfähigkeit.</p>`},
+   {t:5800,bg:'#E3EFCF,#B4D48E',h:`<div class="fgross baum">${ic(P('M50 92 V46',0,.9)+P('M50 72 Q34 66 28 52',.7,.6)+P('M50 62 Q66 56 74 42',.9,.6),'<circle class="bl" style="--d:1.4s" cx="50" cy="32" r="17" fill="#7FA05A" stroke="none"/><circle class="bl" style="--d:1.7s" cx="30" cy="44" r="11" fill="#9DB760" stroke="none"/><circle class="bl" style="--d:2s" cx="72" cy="36" r="12" fill="#8FB052" stroke="none"/><circle class="fr" style="--d:2.6s" cx="44" cy="30" r="3.4" fill="#E2B45A" stroke="none"/><circle class="fr" style="--d:2.9s" cx="58" cy="38" r="3.4" fill="#E2B45A" stroke="none"/><circle class="fr" style="--d:3.2s" cx="34" cy="46" r="3.2" fill="#E2B45A" stroke="none"/>')}</div><h2 class="kin">${wort('Dein Geld darf wachsen.',.4)}</h2><p class="fp" style="--d:2.8s">Vorsorge, Rente, Bausparen. Mit Geduld und einem Plan.</p>`},
+   {t:4800,bg:'#F7E6C8,#E9C98C',h:`<div class="fgross kk"><svg viewBox="0 0 100 100" class="fic" fill="none"><circle cx="50" cy="50" r="46" stroke="#8a6a2a" stroke-width="1.6" stroke-dasharray="3 4" opacity=".7"/><circle class="kcore" cx="50" cy="50" r="46" fill="#C9962E"/><text class="k1" x="50" y="56" text-anchor="middle" font-size="19" font-weight="700" fill="#1E2742" stroke="none" font-family="Source Sans 3,sans-serif">100 €</text><text class="k2" x="50" y="56" text-anchor="middle" font-size="19" font-weight="700" fill="#1E2742" stroke="none" font-family="Source Sans 3,sans-serif">74 €</text></svg></div><h2 class="kin">${wort('Dein Geld wird nicht weniger. Es kauft weniger.',.4)}</h2><p class="fp" style="--d:2.6s">Beispiel in 15 Jahren, bei 2 % Preissteigerung pro Jahr. Keine Prognose.</p>`},
+   {t:4500,bg:'#FFF0D2,#F6D79A',h:`<div class="fraster">${[['Zuhause','M14 50 L50 18 L86 50 M24 42 V84 H76 V42'],['Schutz','M50 12 L84 24 V50 Q84 76 50 90 Q16 76 16 50 V24 Z M34 52 L46 64 L68 38'],['Gesundheit','M4 56 H28 L37 28 L50 82 L61 44 L67 56 H96'],['Vorsorge','M50 90 V46 M50 70 Q34 64 28 50 M50 60 Q66 54 74 40'],['Einkommen','M16 78 H84 M26 78 V50 M44 78 V34 M62 78 V58 M80 78 V24'],['Familie','M30 44 a10 10 0 1 0 0.1 0 M70 44 a10 10 0 1 0 0.1 0 M14 82 Q14 62 30 62 Q46 62 46 82 M54 82 Q54 62 70 62 Q86 62 86 82']].map((x,i)=>`<div class="fz1" style="--d:${(.2+i*.28).toFixed(2)}s"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="${x[1]}"/></svg><b>${x[0]}</b></div>`).join('')}</div><h2 class="kin" style="margin-top:22px">${wort('Alles an einem Ort.',1.9)}</h2><p class="fp" style="--d:2.7s">Zusammen mit mir, in deinem Tempo.</p>`},
    {t:0,bg:'#FFE9BF,#F9C98A',end:1,h:`<div class="fav pop"><img src="fotos/eduard.jpg" alt="" onerror="this.remove()"><b>EG</b></div><h2 class="kin">${wort('Mach dein Geld nicht zum Zufall.',.3)}</h2><p class="fp" style="--d:1.4s">Ich freue mich auf dich.</p>`}];
 
   /* Ton: ruhige Hintergrundmusik (live erzeugt, ohne Lied) und Sprecher (Sprachausgabe des Geräts) */
@@ -1767,17 +1767,14 @@ quizZeichnen();
     stimme=pool.find(v=>/conrad|stefan|markus|hans|jonas|killian|florian/i.test(v.name))||pool.find(v=>/natural|neural/i.test(v.name))||pool.find(v=>/de-DE/i.test(v.lang))||pool[0];
   }
   try{if('speechSynthesis' in window){waehleStimme();speechSynthesis.onvoiceschanged=waehleStimme}}catch(e){}
-  let sprEl=null;
-  function sprich(t){
-    return; /* Sprecher vorerst aus */
-    try{speechSynthesis.cancel()}catch(e){}
-    if(sprEl){try{sprEl.pause()}catch(e){}sprEl=null}
-    if(!ton||!t)return;
-    const idx=SAY.indexOf(t),a=new Audio('sprecher/'+(idx+1)+'.mp3');let weg=false;
-    sprEl=a;a.volume=1;
-    const fallback=()=>{if(weg)return;weg=true;if(sprEl===a)sprEl=null};
-    a.onerror=fallback;
-    setTimeout(()=>{if(!ton||!ov||sprEl!==a)return;a.play().catch(e=>{if(e&&e.name==='NotAllowedError')blockiert();fallback()})},500);
+  let sprEl=null,sceneT0=0;const VB=[0,6.25,10.8,16.7,23.3,29.1,33.9,38.4];
+  function sprich(){
+    if(!ton)return;
+    if(!sprEl){sprEl=new Audio('sprecher/voice.mp3');sprEl.preload='auto';sprEl.volume=1;sprEl.onerror=()=>{sprEl=null}}
+    const a=sprEl,pos=VB[cur]+Math.max(0,(Date.now()-sceneT0)/1000);
+    const seek=()=>{try{if(Math.abs(a.currentTime-pos)>.45)a.currentTime=pos}catch(e){}};
+    if(a.readyState<1)a.addEventListener('loadedmetadata',seek,{once:true});else seek();
+    const pr=a.play();if(pr&&pr.catch)pr.catch(e=>{if(e&&e.name==='NotAllowedError')blockiert()});
   }
   let sprFehler=0;
   function tts(t,ohneStimme){
@@ -1809,7 +1806,7 @@ quizZeichnen();
       if(!mEl){mEl=new Audio('musik.mp3');mEl.loop=true;mEl.preload='auto';mEl.onerror=()=>{mEl=null;musikSynth()}}
       mEl.volume=0;const pr=mEl.play();
       if(pr&&pr.catch)pr.catch(e=>{mEl=null;if(e&&e.name==='NotAllowedError')blockiert();else musikSynth()});
-      clearInterval(mFade);let v=0;mFade=setInterval(()=>{v=Math.min(.38,v+.02);if(mEl)mEl.volume=v;if(v>=.38)clearInterval(mFade)},120);
+      clearInterval(mFade);let v=0;mFade=setInterval(()=>{v=Math.min(.22,v+.02);if(mEl)mEl.volume=v;if(v>=.22)clearInterval(mFade)},120);
     }catch(e){musikSynth()}
   }
   function musikSynth(){
@@ -1847,7 +1844,7 @@ quizZeichnen();
     const tb=ov.querySelector('#fton');let skipClick=false;
     let want=true;try{want=sessionStorage.getItem('ec_mute')!=='1'}catch(e){}
     const anzeige=()=>{tb.classList.toggle('aus',!want);tb.setAttribute('aria-pressed',want)};
-    const starten=()=>{ton=true;musikAn();sprich(SAY[cur])};
+    const starten=()=>{ton=true;musikAn();sprich()};
     const laeuft=()=>!!(mEl&&!mEl.paused&&mEl.currentTime>0);
     tb.onclick=()=>{if(skipClick)return;
       if(want&&!laeuft()){pending=false;starten();return}
@@ -1865,7 +1862,7 @@ quizZeichnen();
     const bu=ov.querySelector('.fbuehne'),pr=[...ov.querySelectorAll('.fprog i')];
     let i=0;
     function next(){
-      if(!ov)return;const sc=SC[i];cur=i;sprich(SAY[i]);
+      if(!ov)return;const sc=SC[i];cur=i;sceneT0=Date.now();sprich();
       pr.forEach((x,k)=>x.className=k<i?'ok':k===i?'on':'');
       if(sc.t)pr[i].firstChild.style.animationDuration=sc.t+'ms';
       bu.classList.remove('rein');void bu.offsetWidth;bu.innerHTML=`<div class="fs">${sc.h}</div>`;bu.classList.add('rein');
@@ -1957,7 +1954,7 @@ show('home');
 
 /* Version prüfen: lädt frisch, falls eine ältere Fassung im Zwischenspeicher liegt */
 (function(){
-  const BUILD='20261227-2341';
+  const BUILD='20261228-0020';
   try{
     fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();
       if(v&&v!==BUILD&&!sessionStorage.getItem('ec_reload_'+v)){sessionStorage.setItem('ec_reload_'+v,'1');location.replace(location.pathname+'?v='+v+location.hash)}}).catch(()=>{});
