@@ -541,6 +541,34 @@ body:not([data-v=home]) #zug{display:none}
 .gruss .begl-h{left:50%!important;transform:translateX(-50%);top:-62px!important}
 .szene-host{margin-bottom:34px}
 @media (min-width:900px){.gruss{max-width:620px;margin:6px auto 0!important}.gruss .begl-h{top:-70px!important}}
+/* ===== Warm und vertrauenswürdig: Goldenes Licht, Marine und Gold ===== */
+.szene-host{--sk1:#A9CFE0;--sk2:#FFD79A;--sun:#FFC24D;--glut:#FF9F43;--h1:#E2DDA6;--h2:#C6CF86;--h3:#9DB760;--gr:#73A04A;--gr2:#456E3A;--baum1:#4F7C45;--baum2:#759D4E;--weg:#F0D9A8;--licht:#FFE08A}
+.glut{opacity:1}
+:root{--bg:#FBF3E3;--paper:#FFFBF3;--wiese:#EBEBC9}
+.top{margin:0 calc(50% - 50vw);padding:15px calc(50vw - 50%) 13px;background:#16213A;border-bottom:3px solid var(--gold);color:#E9DFC6}
+.top b{color:#fff;font-size:18px}
+.top span{color:#E3C877;font-size:14.5px}
+body[data-v=home] .top{padding-top:15px}
+.szene-host{margin-bottom:0}
+.gruss{background:var(--paper)!important;box-shadow:0 18px 40px rgba(60,40,10,.22)!important;border-radius:30px!important;margin:-64px 8px 0!important;padding:26px 20px 18px!important;position:relative;z-index:4}
+.gruss::before{content:"";display:block;width:60px;height:60px;margin:-58px auto 8px;border-radius:50%;background:#16213A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23E8BE52' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 8 L38 13 V24 C38 32 32 38 24 41 C16 38 10 32 10 24 V13Z'/%3E%3Cpath d='M17 24 l5 5 9-10'/%3E%3C/svg%3E") center/34px no-repeat;border:3px solid var(--gold);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.gruss .begl-h{display:none}
+.gruss .gt{font-size:18px;line-height:1.45;color:var(--ink)}
+.gruss .gt b{font:700 clamp(30px,8.4vw,40px)/1.08 var(--f-d);color:var(--ink);margin-bottom:12px;position:relative;padding-bottom:12px}
+.gruss .gt b::after{content:"";position:absolute;left:50%;bottom:0;width:120px;height:4px;margin-left:-60px;border-radius:4px;background:var(--gold)}
+@media (min-width:900px){.gruss{max-width:640px;margin:-80px auto 0!important}}
+.vertrau{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:22px 0 4px;padding:16px 8px;border-radius:24px;background:#16213A;color:#F3E9CF}
+.vertrau div{display:grid;justify-items:center;gap:8px;text-align:center;font:600 14.5px/1.25 var(--f-b);padding:0 4px}
+.vertrau div+div{border-left:1px solid rgba(232,190,82,.35)}
+.vertrau svg{width:34px;height:34px;color:#E8BE52}
+.feedback{display:grid;gap:14px;margin:44px 0 0;padding:20px;border-radius:26px;background:var(--paper);box-shadow:var(--sh);border:1.5px solid var(--line)}
+.feedback b{display:block;font:700 22px/1.2 var(--f-d);margin-bottom:6px}
+.feedback span{color:var(--mute);font-size:17px;line-height:1.4}
+.hero{padding-top:26px}
+@media (prefers-color-scheme:dark){:root{--paper:#322B24;--bg:#25201B}.gruss{background:var(--paper)!important}.vertrau,.top{background:#101A2E}}
+.szene-host{height:clamp(290px,82vw,380px)}
+.gruss{margin-top:-46px!important}
+@media (min-width:900px){.szene-host{height:430px}}
 </style>
 </head>
 <body>
@@ -552,6 +580,11 @@ body:not([data-v=home]) #zug{display:none}
   <div id="home">
     <div class="szene-host" data-szene role="img" aria-label="Gezeichnete Landschaft bei Sonnenaufgang: eine Familie mit Hund auf dem Weg zum Haus, Hase, Vögel und Schmetterlinge"></div>
     <section class="gruss" id="gruss" aria-live="polite"></section>
+    <section class="vertrau" aria-label="Darauf kannst du dich verlassen">
+      <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5 L40 11 V23 C40 33 33 40 24 43 C15 40 8 33 8 23 V11Z"/><path d="M16 24 l6 6 11-12"/></svg><span>Nichts wird<br>gespeichert</span></div>
+      <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="16" r="6"/><circle cx="33" cy="18" r="5"/><path d="M5 40 C5 31 11 27 17 27 C23 27 29 31 29 40 M30 29 C37 28 43 32 43 40"/></svg><span>Persönlich,<br>aus Bottrop</span></div>
+      <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 41 C8 30 5 21 9 15 C13 9 21 10 24 16 C27 10 35 9 39 15 C43 21 40 30 24 41Z"/></svg><span>Klar erklärt,<br>ohne Druck</span></div>
+    </section>
     <section class="hero">
       <div class="hero-t">
         <h1 class="wipe">Wie rund ist dein Schutz?</h1>
@@ -629,6 +662,10 @@ body:not([data-v=home]) #zug{display:none}
         <p class="kontakt">Oder ruf an: <a href="tel:+4915123542547">01512 3542547</a> · <a href="mailto:Eduard.Guenther@dvag.de">Eduard.Guenther@dvag.de</a></p>
         <small>So werde ich bezahlt: vom Produktpartner, einmalig beim Abschluss, bei manchen Produkten auch laufend. Du entscheidest ohne Druck und ohne Zeitlimit. Mit dem Absenden stimmst du zu, dass ich dich per WhatsApp kontaktiere. Du kannst jederzeit „Stopp“ schreiben.</small>
       </div>
+    </section>
+    <section class="feedback rv">
+      <div class="fbt"><b>Deine Meinung ist mir wichtig.</b><span>Gefällt dir die Seite? Fehlt dir etwas oder war etwas unklar? Schreib mir kurz, ich lese jede Nachricht selbst.</span></div>
+      <a class="btn gold" id="wafb" href="#">Feedback geben</a>
     </section>
     <div class="endwiese" data-wiese></div>
   </div>
@@ -951,7 +988,7 @@ function konfetti(){return;
 /* ===== Ruhige Startseite ===== */
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const HALLO='Hallo Eduard, ich habe mir deine Seite angeschaut und habe eine Frage. Ich bin einverstanden, dass du mich dazu per WhatsApp kontaktierst.';
-['#wa0','#wa3','#wabar'].forEach(q=>waLink(HALLO,$(q)));
+['#wa0','#wa3','#wabar'].forEach(q=>waLink(HALLO,$(q)));waLink('Hallo Eduard, ich habe Feedback zu deiner Seite: ',$('#wafb'));
 
 /* Laufband: reine Schrift */
 (function(){
@@ -1343,7 +1380,7 @@ function gruss0(){
   }else if(r==='neu'){
     g.innerHTML=`<p class="gt"><b>Schön, dass du hier bist.</b><br>Ich zeige dir die Seite in vier kurzen Schritten.</p><div class="gb"><button class="btn gold" data-f="0">Führung starten</button><button class="btn line" data-go="0">Gleich den Check machen</button></div><button class="lnk" data-rolle="kunde">Ich bin schon Kunde</button>`;
   }else{
-    g.innerHTML=`<p class="gt"><b>Hallo!</b><br>Ich begleite dich durch diese Seite. Bist du schon Kunde bei Eduard?</p><div class="gb"><button class="btn gold" data-rolle="neu">Ich bin neu hier</button><button class="btn line" data-rolle="kunde">Ich bin schon Kunde</button></div><button class="lnk" data-rolle="aus">Erst mal selbst umsehen</button>`;
+    g.innerHTML=`<p class="gt"><b>Schön, dass du da bist!</b>Ich bin Eduard Günther, dein Finanzberater der DVAG in Bottrop. Ich zeige dir in Ruhe, wo du stehst und was zu dir passt. Bist du schon Kunde bei mir?</p><div class="gb"><button class="btn gold" data-rolle="neu">Ich bin neu hier</button><button class="btn line" data-rolle="kunde">Ich bin schon Kunde</button></div><button class="lnk" data-rolle="aus">Erst mal selbst umsehen</button>`;
   }
 }
 const STAT=['Aufgepasst','So läuft’s','Das ist drin','Ich will’s'];
