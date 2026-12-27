@@ -1847,9 +1847,12 @@ quizZeichnen();
     let want=true;try{want=sessionStorage.getItem('ec_mute')!=='1'}catch(e){}
     const anzeige=()=>{tb.classList.toggle('aus',!want);tb.setAttribute('aria-pressed',want)};
     const starten=()=>{ton=true;musikAn();sprich(SAY[cur])};
-    tb.onclick=()=>{if(skipClick)return;want=!want;try{sessionStorage.setItem('ec_mute',want?'0':'1')}catch(e){}
+    const laeuft=()=>!!(mEl&&!mEl.paused&&mEl.currentTime>0);
+    tb.onclick=()=>{if(skipClick)return;
+      if(want&&!laeuft()){pending=false;starten();return}
+      want=!want;try{sessionStorage.setItem('ec_mute',want?'0':'1')}catch(e){}
       anzeige();pending=false;if(want)starten();else{ton=false;musikAus(true);if(sprEl){try{sprEl.pause()}catch(x){}sprEl=null}}};
-    ov.addEventListener('pointerdown',e=>{if(!pending||!want||e.target.closest('.fskip,.faktion'))return;
+    ov.addEventListener('pointerdown',e=>{if(!want||e.target.closest('.fskip,.faktion'))return;if(!pending&&laeuft())return;
       pending=false;starten();skipClick=true;justOn=!e.target.closest('.fton');setTimeout(()=>{skipClick=false;justOn=false},450)},true);
     ov.querySelector('.fbuehne').onclick=()=>{if(justOn){justOn=false;return}if(i<SC.length-1){tm.forEach(clearTimeout);tm=[];i++;next()}};
     anzeige();ton=false;pending=false;
@@ -1867,7 +1870,7 @@ quizZeichnen();
       if(sc.t){tm.push(setTimeout(()=>{i++;next()},RM?Math.min(sc.t,2500):sc.t))}
     }
     next();
-    if(want)musikAn();
+    if(want){musikAn();setTimeout(()=>{if(ov&&want&&!laeuft()){ton=false;pending=true}},1300)}
   }
   const btn=$('#introbtn');if(btn)btn.onclick=play;
   let gesehen=false;try{gesehen=sessionStorage.getItem('ec_intro')}catch(e){}
@@ -1951,7 +1954,7 @@ show('home');
 
 /* Version prüfen: lädt frisch, falls eine ältere Fassung im Zwischenspeicher liegt */
 (function(){
-  const BUILD='20261227-2323';
+  const BUILD='20261227-2336';
   try{
     fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();
       if(v&&v!==BUILD&&!sessionStorage.getItem('ec_reload_'+v)){sessionStorage.setItem('ec_reload_'+v,'1');location.replace(location.pathname+'?v='+v+location.hash)}}).catch(()=>{});
