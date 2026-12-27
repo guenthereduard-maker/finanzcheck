@@ -508,11 +508,32 @@ body[data-v=rente] #runter{display:none!important}
 @media (max-width:420px){.chips6{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){.blatt{display:none}}
 
+/* ===== Aquarell: Papier, Schrift, Bewegung ===== */
+body{font-size:19.5px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.08;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){body::after{opacity:.05;mix-blend-mode:screen}}
+.px{translate:0 calc(var(--sy2,0)*var(--p,0)*1px)}
+.hero h1{font-size:clamp(46px,13vw,76px);letter-spacing:-.02em}
+.sect h2,.sect .wipeh{font-size:clamp(34px,9vw,46px)}
+.gruss .hand,.rteaser .hand{font-size:34px!important}
+.so{gap:26px}
+.so::before,.so::after{display:none}
+.so li{background:transparent;border:0;padding:6px 6px 0 74px;border-radius:0}
+.so li::before{left:0;top:-6px;width:56px;height:56px;border:0;background:transparent;font:600 64px/1 var(--hand);color:var(--leaf);display:block;text-align:center}
+.so li.act{border:0}.so li.act::before{background:transparent;color:var(--gold)}
+.so li b{font-size:25px}.so li span{font-size:18px;color:var(--ink);opacity:.75}
+#zug{position:fixed;left:0;top:0;z-index:30;width:54px;height:30px;pointer-events:none;opacity:0;transition:opacity .6s;will-change:transform}
+body:not([data-v=home]) #zug{display:none}
+#zug svg{width:100%;height:100%;overflow:visible}
+#zug .fl1{transform-origin:27px 15px;animation:fl1 .42s ease-in-out infinite alternate}
+@keyframes fl1{from{transform:scaleY(1)}to{transform:scaleY(-.55)}}
+@media (prefers-reduced-motion:reduce){#zug{display:none}}
 </style>
 </head>
 <body>
 <div class="amb" id="amb" aria-hidden="true"><i></i><i></i></div>
 <canvas id="konf" aria-hidden="true"></canvas>
+<div id="zug" aria-hidden="true"><svg viewBox="0 0 54 30"><g class="fl1"><path d="M27 15 C20 4 10 2 0 6 C10 7 18 11 24 17Z M27 15 C34 4 44 2 54 6 C44 7 36 11 30 17Z" fill="var(--vogel)"/></g><path d="M22 17 C26 21 28 21 32 17 C30 15 24 15 22 17Z M31 16 L38 18 L31 19Z" fill="var(--vogel)"/></svg></div>
 <main class="wrap">
   <div class="top"><b>Eduard Günther</b><span>Finanzberater der DVAG</span></div>
   <div id="home">
@@ -1020,6 +1041,57 @@ function marienkaefer(x,y,s){return `<g transform="translate(${x} ${y}) scale(${
 function begleiterVogel(){
   return `<svg class="begl" viewBox="0 0 80 66" aria-hidden="true"><g class="hupf"><path d="M18 40 L2 50 L7 42 L1 38Z" fill="#6E5139"/><ellipse cx="38" cy="38" rx="24" ry="19" fill="#8A6B4C"/><path d="M40 33 q14 4 14 18 q-14 6 -26 -3z" fill="#E9874A"/><ellipse cx="31" cy="38" rx="13" ry="8" fill="#6E5139" transform="rotate(-18 31 38)"/><g class="kopf"><circle cx="53" cy="23" r="13.5" fill="#8A6B4C"/><path d="M47 28 q9 10 18 1 q-2 8 -9 9 q-8 -1 -9 -10z" fill="#E9874A"/><circle cx="57" cy="20" r="3.6" fill="#fff"/><circle class="auge" cx="58" cy="20.3" r="2" fill="#2B2018"/><path d="M64 21 l9 3.2 l-9 3.2z" fill="#E8B23A"/></g><path d="M34 56 v8 M43 56 v8" stroke="#6E5139" stroke-width="2.2" stroke-linecap="round"/></g></svg>`;
 }
+let __g=0;
+const SK1='#F2CBA8',SK2='#DBA67F';
+function arm(p,hose){ // p: [sx,sy,cx,cy,hx,hy]
+  const d=`M${p[0]} ${p[1]} Q${p[2]} ${p[3]} ${p[4]} ${p[5]}`;
+  return `<path d="${d}" stroke="${SK1}" stroke-width="4" stroke-linecap="round" fill="none"/><path d="${d}" pathLength="100" stroke="${hose}" stroke-width="5.6" stroke-linecap="round" fill="none" stroke-dasharray="46 100"/><circle cx="${p[4]}" cy="${p[5]}" r="2.7" fill="${SK1}"/>`;
+}
+function gesicht(cy,r,mund){
+  return `<ellipse cx="${-r*.38}" cy="${cy}" rx="${r*.11}" ry="${r*.14}" fill="#3A2A22"/><ellipse cx="${r*.38}" cy="${cy}" rx="${r*.11}" ry="${r*.14}" fill="#3A2A22"/>
+  <circle cx="${-r*.62}" cy="${cy+r*.42}" r="${r*.2}" fill="#E98A7A" opacity=".38"/><circle cx="${r*.62}" cy="${cy+r*.42}" r="${r*.2}" fill="#E98A7A" opacity=".38"/>
+  <path d="M${-r*.34} ${cy+r*.5} Q0 ${cy+r*(.5+mund)} ${r*.34} ${cy+r*.5}" stroke="#A64B38" stroke-width=".95" fill="none" stroke-linecap="round"/>`;
+}
+function leute(){
+  const a=++__g,b=++__g,c=++__g;
+  const defs=`<defs>
+  <linearGradient id="kl${a}" x1="0" x2="1"><stop offset="0" stop-color="#EC8A68"/><stop offset="1" stop-color="#C4553A"/></linearGradient>
+  <linearGradient id="kl${b}" x1="0" x2="1"><stop offset="0" stop-color="#F2C660"/><stop offset="1" stop-color="#D49A2E"/></linearGradient>
+  <linearGradient id="kl${c}" x1="0" x2="1"><stop offset="0" stop-color="#4F95A6"/><stop offset="1" stop-color="#2F6475"/></linearGradient></defs>`;
+  const schatten=(rx)=>`<ellipse cx="0" cy="1.5" rx="${rx}" ry="4.2" fill="#000" opacity=".2"/>`;
+  const frau=`<g transform="translate(548 418) scale(.97)"><g class="mensch">${schatten(26)}
+   <path d="M-6 -36 C-7 -22 -6 -10 -7 -3 L-1.5 -3 C-1 -12 0 -22 0 -36Z M1.5 -36 C1.5 -22 3 -10 4 -3 L9.5 -3 C8 -10 7 -22 6 -36Z" fill="${SK1}"/>
+   <ellipse cx="-4.2" cy="-2" rx="5.4" ry="2.5" fill="#5A3A2C"/><ellipse cx="6.8" cy="-2" rx="5.4" ry="2.5" fill="#5A3A2C"/>
+   <path d="M-10 -68 C-13 -60 -14 -53 -17 -42 C-22 -34 -26 -28 -29 -19 C-12 -12 12 -12 29 -19 C26 -28 22 -34 17 -42 C14 -53 13 -60 10 -68 C5 -71 -5 -71 -10 -68Z" fill="url(#kl${a})"/>
+   <path d="M-5 -50 C-7 -40 -9 -30 -12 -17 M5 -50 C7 -40 10 -30 14 -17 M-17 -42 C-6 -39 6 -39 17 -42" stroke="#8F3A27" stroke-width="1" fill="none" opacity=".35"/>
+   <path d="M-9 -91 C-15 -100 15 -100 9 -91 C13 -80 12 -68 7 -60 C3 -64 -3 -64 -7 -60 C-12 -68 -13 -80 -9 -91Z" fill="#3A2820"/>
+   <path d="M-3.5 -77 L-3.5 -69 C-1.5 -66.5 1.5 -66.5 3.5 -69 L3.5 -77Z" fill="${SK2}"/>
+   ${arm([-10,-66,-17,-48,-19,-30],'#C4553A')}${arm([10,-66,24,-52,29,-27],'#C4553A')}
+   <ellipse cx="0" cy="-84" rx="8.3" ry="9.6" fill="${SK1}"/><circle cx="-8.2" cy="-83" r="1.8" fill="${SK1}"/><circle cx="8.2" cy="-83" r="1.8" fill="${SK1}"/>
+   <path d="M-8.8 -85 C-9 -96 8.8 -97 8.9 -85 C6 -90 0 -92 -4 -91 C-6 -89 -8 -87 -8.8 -85Z" fill="#4A3228"/>
+   <path d="M-6 -93 C-2 -96 3 -96 6 -93" stroke="#7A5846" stroke-width="1" fill="none" opacity=".7"/>
+   ${gesicht(-83.5,8.3,.55)}</g></g>`;
+  const kind=`<g transform="translate(595 418) scale(.62)"><g class="mensch">${schatten(20)}
+   <path d="M-5 -34 C-6 -22 -5 -10 -6 -3 L-1 -3 C0 -12 0 -22 0 -34Z M1 -34 C1 -22 2 -10 3 -3 L8 -3 C7 -10 6 -22 5 -34Z" fill="#3F5E80"/>
+   <ellipse cx="-3.5" cy="-2" rx="5" ry="2.4" fill="#C9473A"/><ellipse cx="5.5" cy="-2" rx="5" ry="2.4" fill="#C9473A"/>
+   <path d="M-10 -66 C-12 -56 -12 -46 -11 -33 C-4 -29 4 -29 11 -33 C12 -46 12 -56 10 -66 C4 -69 -4 -69 -10 -66Z" fill="url(#kl${b})"/>
+   ${arm([-9,-63,-22,-58,-31,-43],'#D49A2E')}${arm([9,-63,22,-58,30,-43],'#D49A2E')}
+   <path d="M-2.5 -72 L-2.5 -66 C-1 -64 1 -64 2.5 -66 L2.5 -72Z" fill="${SK2}"/>
+   <ellipse cx="0" cy="-82" rx="10.4" ry="11.6" fill="${SK1}"/><circle cx="-10.2" cy="-81" r="2.2" fill="${SK1}"/><circle cx="10.2" cy="-81" r="2.2" fill="${SK1}"/>
+   <path d="M-10.8 -83 C-11 -96 11 -96 10.8 -83 C9 -90 5 -91 2 -90 C4 -94 0 -97 -3 -94 C-7 -91 -10 -88 -10.8 -83Z" fill="#B9783A"/>
+   ${gesicht(-80,10.4,.9)}</g></g>`;
+  const mann=`<g transform="translate(641 418) scale(1.01)"><g class="mensch">${schatten(24)}
+   <path d="M-8.5 -46 C-9.5 -30 -9 -14 -9.5 -3 L-1.5 -3 C-.5 -14 0 -30 0 -46Z M1 -46 C1 -30 2 -14 3 -3 L11 -3 C10 -14 9 -30 8.5 -46Z" fill="#35465C"/>
+   <ellipse cx="-5.5" cy="-2" rx="6.4" ry="2.6" fill="#3A2B24"/><ellipse cx="7.4" cy="-2" rx="6.4" ry="2.6" fill="#3A2B24"/>
+   <path d="M-14 -72 C-18 -64 -18 -54 -16 -40 C-6 -36 6 -36 16 -40 C18 -54 18 -64 14 -72 C8 -76 -8 -76 -14 -72Z" fill="url(#kl${c})"/>
+   <path d="M0 -75 L0 -42 M-5 -75 L0 -66 L5 -75" stroke="#1F4756" stroke-width="1.1" fill="none" opacity=".5"/>
+   <path d="M-3.8 -78 L-3.8 -71 C-1.5 -68.5 1.5 -68.5 3.8 -71 L3.8 -78Z" fill="${SK2}"/>
+   ${arm([-14,-69,-26,-52,-28,-26],'#2F6475')}${arm([14,-69,20,-56,21,-37],'#2F6475')}
+   <ellipse cx="0" cy="-86" rx="8.6" ry="9.9" fill="${SK1}"/><circle cx="-8.5" cy="-85" r="1.9" fill="${SK1}"/><circle cx="8.5" cy="-85" r="1.9" fill="${SK1}"/>
+   <path d="M-9.2 -87 C-9.6 -99 9.6 -99 9.2 -87 C7 -92 3 -94 -1 -93 C-5 -92 -8 -90 -9.2 -87Z" fill="#2F2620"/>
+   ${gesicht(-85,8.6,.55)}</g></g>`;
+  return defs+`<g transform="translate(600 418) scale(1.38) translate(-600 -418)"><g filter="url(#wc)">`+frau+kind+mann+`</g></g>`;
+}
 function szeneSVG(id,opt){
   opt=opt||{};const r=rng(opt.seed||7);let gr='',bl='';
   for(let i=0;i<70;i++){const x=r()*800,y=400+r()*58;gr+=tuff(x,y,r)}
@@ -1028,34 +1100,31 @@ function szeneSVG(id,opt){
   let st='';for(let i=0;i<34;i++){st+=`<circle cx="${(r()*800).toFixed(0)}" cy="${(r()*210).toFixed(0)}" r="${(.6+r()*1.3).toFixed(1)}" fill="#fff" opacity="${(.4+r()*.6).toFixed(2)}"/>`}
   return `<svg class="szene" viewBox="0 0 800 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
   <defs><linearGradient id="sk${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sk1)"/><stop offset="1" stop-color="var(--sk2)"/></linearGradient>
-  <radialGradient id="gl${id}"><stop offset="0" stop-color="var(--glut)" stop-opacity=".7"/><stop offset="1" stop-color="var(--glut)" stop-opacity="0"/></radialGradient></defs>
+  <filter id="wc" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter><filter id="korn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .22  0 0 0 0 .1  0 0 0 .55 0"/></filter><radialGradient id="gl${id}"><stop offset="0" stop-color="var(--glut)" stop-opacity=".7"/><stop offset="1" stop-color="var(--glut)" stop-opacity="0"/></radialGradient></defs>
   <rect width="800" height="460" fill="url(#sk${id})"/>
-  <g class="sterne" style="opacity:var(--stern)">${st}</g>
+  <g class="px" style="--p:.4"><g class="sterne" style="opacity:var(--stern)">${st}</g>
   <circle class="glut" cx="590" cy="178" r="210" fill="url(#gl${id})"/>
   <circle cx="590" cy="178" r="42" fill="var(--sun)"/>
   ${wolke(140,86,1,95)}${wolke(430,56,.7,120)}${wolke(690,110,.8,105)}
-  ${vogelFlug(250,120,1.1,26,330,0)}${vogelFlug(285,138,.8,26,330,.6)}${vogelFlug(120,170,.9,34,460,5)}
-  <path d="M0 292 C110 252 215 268 330 290 C450 312 560 252 680 262 C742 268 780 282 800 290 L800 460 L0 460Z" fill="var(--h1)"/>
-  <path d="M0 338 C90 298 200 306 300 328 C420 352 520 306 640 314 C720 319 772 338 800 348 L800 460 L0 460Z" fill="var(--h2)"/>
+  ${vogelFlug(250,120,1.1,26,330,0)}${vogelFlug(285,138,.8,26,330,.6)}${vogelFlug(120,170,.9,34,460,5)}</g>
+  <g class="px" style="--p:.2"><path d="M0 292 C110 252 215 268 330 290 C450 312 560 252 680 262 C742 268 780 282 800 290 L800 460 L0 460Z" fill="var(--h1)"/></g>
+  <g class="px" style="--p:.1"><path d="M0 338 C90 298 200 306 300 328 C420 352 520 306 640 314 C720 319 772 338 800 348 L800 460 L0 460Z" fill="var(--h2)"/>
   ${baum(60,336,1.05,'var(--baum1)','var(--baum2)')}${baum(98,330,.8,'var(--baum2)','var(--baum1)')}${baum(380,346,.9,'var(--baum1)','var(--baum2)')}${baum(742,330,1.1,'var(--baum2)','var(--baum1)')}
   <g transform="translate(176 322)"><rect x="0" y="-34" width="52" height="34" rx="2" fill="#EBD0A6"/><path d="M-7 -33 L26 -62 L59 -33Z" fill="#B8553C"/><rect x="38" y="-62" width="8" height="20" fill="#8A4B3A"/><rect x="8" y="-25" width="13" height="13" rx="1.5" fill="var(--licht)"/><rect x="31" y="-23" width="11" height="23" rx="1.5" fill="#7A4E36"/>
   <circle class="rauch" cx="42" cy="-68" r="4" fill="var(--wolke)"/><circle class="rauch r2" cx="42" cy="-68" r="4" fill="var(--wolke)"/></g>
-  <path d="M0 386 C120 356 250 376 400 392 C540 408 680 364 800 376 L800 460 L0 460Z" fill="var(--h3)"/>
+  </g><path d="M0 386 C120 356 250 376 400 392 C540 408 680 364 800 376 L800 460 L0 460Z" fill="var(--h3)"/>
   <path d="M318 460 L398 460 C386 428 300 410 222 350 L208 352 C272 418 344 432 318 460Z" fill="var(--weg)"/>
   ${baum(30,396,1.3,'var(--baum1)','var(--baum2)')}${baum(770,392,1.35,'var(--baum1)','var(--baum2)')}
   <path d="M0 410 C140 392 300 420 460 412 C600 405 700 392 800 402 L800 460 L0 460Z" fill="var(--gr)"/>
   <g stroke="var(--gr2)" stroke-width="1.7" fill="none" stroke-linecap="round">${gr}</g>
   ${bl}
   ${hase(120,438,.95)}${marienkaefer(214,448,1)}
-  ${mensch(548,418,96,'#D9694A','#3A2B22','#3B4A63',{lang:1})}
-  ${mensch(595,418,58,'#E8B84A','#B9783A','#4B6E8B')}
-  ${mensch(641,418,100,'#3E7C8C','#2F2620','#33425A')}
-  <path d="M556 346 L561 372 M562 372 L582 391 M609 391 L631 372 M634 346 L632 372" stroke="#D9694A" stroke-width="4.2" stroke-linecap="round" fill="none"/>
-  <path d="M561 372 L582 391 M609 391 L632 372" stroke="${HAUT}" stroke-width="3" stroke-linecap="round" fill="none"/>
-  ${hund(725,424,1.05)}
+  ${leute()}
+  ${hund(742,426,1.15)}
   ${falter(300,420,'#F2B544','#E9805C',16,'M0 0 c30 -40 70 -20 90 -50 s30 40 70 10 s20 -30 -20 -30 s-60 40 -140 70')}
   ${falter(500,430,'#9FC3E8','#F7F3E8',20,'M0 0 c-30 -30 -70 -10 -90 -40 s-20 30 -60 20 s10 -40 50 -30 s60 30 100 50')}
   ${biene(420,424,9,'M0 0 c20 -14 40 -6 52 -20 s-6 24 -30 18 s-30 -20 -22 2')}
+  <rect width="800" height="460" filter="url(#korn)" opacity=".16" style="mix-blend-mode:multiply"/>
   </svg>`;
 }
 function wieseSVG(){
@@ -1213,6 +1282,19 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{if(e.target.id==='rr'||e.target.id==='rj')rechnen()});
 document.addEventListener('change',e=>{if(e.target.id==='rl')landText()});
 
+
+/* Scroll-Bewegung: Landschaft in Ebenen, Schwalbe fliegt mit */
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const z=$('#zug');let tick=false;
+  function upd(){
+    tick=false;const y=scrollY,vh=innerHeight,max=Math.max(1,document.documentElement.scrollHeight-vh);
+    if(y<420)document.querySelectorAll('#home .szene').forEach(e=>e.style.setProperty('--sy2',y));
+    if(z){const t=Math.min(1,y/max),x=-60+t*(innerWidth+120),yy=vh*.22+Math.sin(t*16)*vh*.07,ang=Math.cos(t*16)*8;
+      z.style.transform=`translate(${x}px,${yy}px) rotate(${ang}deg)`;z.style.opacity=(y>40&&y<max-40)?.85:0}
+  }
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
+})();
 /* Begleiter: begrüßt, fragt Kunde oder neu, führt in vier Stationen */
 const RK='ec_rolle';
 const rolle=()=>{try{return localStorage.getItem(RK)}catch(e){return null}};
