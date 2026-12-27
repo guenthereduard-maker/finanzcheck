@@ -569,6 +569,9 @@ body[data-v=home] .top{padding-top:15px}
 .szene-host{height:clamp(290px,82vw,380px)}
 .gruss{margin-top:-46px!important}
 @media (min-width:900px){.szene-host{height:430px}}
+#zug{display:none!important}
+.begl .hupf,.begl .kopf{animation:none!important}
+.vflug{display:none}
 </style>
 </head>
 <body>
@@ -1175,7 +1178,7 @@ function szeneSVG(id,opt){
   <circle class="glut" cx="590" cy="178" r="210" fill="url(#gl${id})"/>
   <circle cx="590" cy="178" r="42" fill="var(--sun)"/>
   ${wolke(140,86,1,95)}${wolke(430,56,.7,120)}${wolke(690,110,.8,105)}
-  ${vogelFlug(250,120,1.1,26,330,0)}${vogelFlug(285,138,.8,26,330,.6)}${vogelFlug(120,170,.9,34,460,5)}</g>
+  </g>
   <g class="px" style="--p:.2"><path d="M0 292 C110 252 215 268 330 290 C450 312 560 252 680 262 C742 268 780 282 800 290 L800 460 L0 460Z" fill="var(--h1)"/></g>
   <g class="px" style="--p:.1"><path d="M0 338 C90 298 200 306 300 328 C420 352 520 306 640 314 C720 319 772 338 800 348 L800 460 L0 460Z" fill="var(--h2)"/>
   ${baum(60,336,1.05,'var(--baum1)','var(--baum2)')}${baum(98,330,.8,'var(--baum2)','var(--baum1)')}${baum(380,346,.9,'var(--baum1)','var(--baum2)')}${baum(742,330,1.1,'var(--baum2)','var(--baum1)')}
