@@ -750,6 +750,38 @@ html,body{overflow-x:clip}
 .ep1,.ep2{padding:14px 16px;border-radius:20px;font-size:17px;line-height:1.4}.ep1{background:#E6F0DC;color:#1f3b1a}.ep2{background:#FBE0D2;color:#5a2410}
 .ep1 small,.ep2 small{display:block;font-weight:700;margin-bottom:2px;opacity:.8}.epanel p{margin:0}.epanel .btn{background:var(--terra);color:#fff;border-radius:99px;min-height:52px}
 @media (prefers-color-scheme:dark){.ep1{background:#2A3C22;color:#DCEBD0}.ep2{background:#4A2418;color:#F6D5C4}.et[aria-pressed=true]{background:#4A2C20}}
+
+/* ===== Runde 4: Sonne leiser, Film ===== */
+.nacht .heroring::after{inset:-12%!important;background:repeating-conic-gradient(from 0deg,rgba(255,196,96,.15) 0 3deg,transparent 3deg 20deg)!important;-webkit-mask:radial-gradient(circle,transparent 52%,#000 60%,transparent 70%)!important;mask:radial-gradient(circle,transparent 52%,#000 60%,transparent 70%)!important}
+.introbtn{display:block;margin:20px auto 0;min-height:46px;padding:0 20px;border-radius:99px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:700 16px var(--f-b)}
+.vorspann{position:fixed;inset:0;z-index:2000;display:grid;grid-template-rows:auto 1fr auto;background:linear-gradient(180deg,#FFF6E4,#F8E3BE);color:#1E2742;padding:max(14px,env(safe-area-inset-top)) 20px max(18px,env(safe-area-inset-bottom));overflow:hidden}
+.fprog{display:flex;gap:6px;margin-right:130px;align-self:center;padding-top:10px}
+.fprog i{flex:1;height:5px;border-radius:9px;background:rgba(120,80,30,.18);overflow:hidden}
+.fprog i s{display:block;height:100%;width:0;background:#C2562F}.fprog i.ok s{width:100%}.fprog i.on s{animation:fprg linear forwards}
+@keyframes fprg{to{width:100%}}
+.fskip{position:absolute;top:max(10px,env(safe-area-inset-top));right:14px;min-height:42px;padding:0 16px;border-radius:99px;border:2px solid rgba(30,39,66,.25);background:rgba(255,255,255,.7);font:700 15.5px var(--f-b);color:#1E2742;z-index:2}
+.fbuehne{display:grid;place-items:center;text-align:center;max-width:560px;width:100%;margin:0 auto}
+.fbuehne.rein .fs{animation:frein .7s both}
+@keyframes frein{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.fs h2{font:800 clamp(30px,8.4vw,48px)/1.1 var(--f-b);margin:0 0 14px}.fs h2.caveat{font:600 clamp(44px,13vw,70px)/1 var(--hand,Caveat);color:#C2562F}
+.fs p{font-size:clamp(18px,4.8vw,23px);line-height:1.4;color:#5C5442;margin:0 auto;max-width:30ch}
+.fav{position:relative;width:132px;height:132px;margin:0 auto 14px;border-radius:50%;background:#1E2742;border:5px solid #E2B45A;box-shadow:0 12px 30px rgba(120,80,20,.3);display:grid;place-items:center;overflow:hidden;animation:fatm 4s ease-in-out infinite}
+.fav b{font:600 44px var(--f-d);color:#E2B45A}.fav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@keyframes fatm{50%{transform:scale(1.04)}}
+.fsonne{width:120px;height:120px;margin:24px auto 0;border-radius:50%;background:radial-gradient(circle,#FFD27A,#F0A24A 60%,rgba(240,162,74,0) 72%);animation:fatm 3s ease-in-out infinite}
+.fstapel{display:flex;flex-direction:column;gap:5px;max-width:300px;margin:8px auto 14px}
+.fstapel i{font:700 17px var(--f-b);font-style:normal;color:#fff;background:var(--c);border-radius:12px;padding:11px 14px;opacity:0;transform:translateY(-40px) scale(.96);animation:fblock .7s var(--d) cubic-bezier(.2,1.4,.4,1) forwards;box-shadow:0 5px 12px rgba(80,50,10,.2)}
+@keyframes fblock{to{opacity:1;transform:none}}
+.fk2{opacity:0;animation:frein .7s 8.6s both}
+.fschr{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px;text-align:left}
+.fschr li{display:flex;gap:12px;align-items:center;background:#FFFBF2;border-radius:20px;padding:14px 16px;font-size:18.5px;line-height:1.3;opacity:0;animation:frein .7s var(--d) both;box-shadow:0 6px 16px rgba(120,80,20,.12)}
+.fschr b{flex:none;width:36px;height:36px;border-radius:50%;background:#1E2742;color:#fff;display:grid;place-items:center;font:700 18px var(--f-b)}
+.faktion{display:grid;gap:10px;max-width:420px;width:100%;margin:0 auto;opacity:0;transition:opacity .5s;pointer-events:none}
+.vorspann .faktion{opacity:1;pointer-events:auto}
+.vorspann .faktion .btn{min-height:54px;border-radius:99px;font-size:18px}
+.vorspann .faktion .btn.gold{background:#C2562F;color:#fff}.vorspann .faktion .btn.line{border:2px solid #1E2742;background:transparent;color:#1E2742}
+.vorspann.ende .fskip{opacity:.0;pointer-events:none}
+.fnat{position:absolute;left:0;right:0;bottom:0;height:46px;pointer-events:none;background:repeating-linear-gradient(100deg,transparent 0 9px,rgba(127,160,90,.35) 9px 11px);-webkit-mask:linear-gradient(0deg,#000,transparent);mask:linear-gradient(0deg,#000,transparent)}
 </style>
 </head>
 <body>
@@ -781,11 +813,7 @@ html,body{overflow-x:clip}
     </section>
     <section class="gruss" id="gruss" aria-live="polite"></section>
     </div>
-    <section class="vidkarte" id="vidk" aria-label="Mein Konzept als Video">
-      <div class="vt"><b>Lieber erst zuschauen?</b><span>Mein Konzept in 78 Sekunden.</span>
-        <div class="vb"><button type="button" class="vton" id="vton">Ton an</button><button type="button" class="vskip" id="vskip">Überspringen</button></div></div>
-      <video id="vvid" muted playsinline preload="metadata" poster="poster.jpg" src="konzept_video.mp4" aria-label="Konzeptvideo: Dein Leben, Baustein für Baustein abgesichert"></video>
-    </section>
+    <button type="button" class="introbtn" id="introbtn">▶ Kurzfilm: Hi, ich bin Eduard</button>
     <section class="sect frage" id="frage1" aria-label="Dein Check in zehn Fragen">
       <div class="fk" id="quiz"></div>
     </section>
@@ -1620,15 +1648,41 @@ quizZeichnen();
   });
 })();
 
-/* ===== Video: startet stumm, Ton an oder überspringen ===== */
+/* ===== Vorspann-Film ===== */
 (function(){
-  const k=$('#vidk'),v=$('#vvid');if(!k||!v)return;
-  try{if(sessionStorage.getItem('ec_vskip')){k.hidden=true;return}}catch(e){}
-  $('#vskip').onclick=()=>{v.pause();k.hidden=true;try{sessionStorage.setItem('ec_vskip','1')}catch(e){}};
-  $('#vton').onclick=()=>{v.muted=false;v.currentTime=0;v.play();$('#vton').hidden=true;v.controls=true};
-  if(!RM&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!v.dataset.s){v.dataset.s=1;v.play().catch(()=>{})}}),{threshold:.5}).observe(v)}
+  const bl=[['Dein Leben','#C9962E'],['Absichern','#D9814E'],['Zuhause','#C2562F'],['Gesundheit','#7FA05A'],['Einkommen','#B8801A'],['Vorsorge','#9B6A8C'],['Zukunft','#4F8A8B']];
+  const SC=[
+   {t:4200,h:`<div class="fav"><img src="fotos/eduard.jpg" alt="" onerror="this.remove()"><b>EG</b></div><h2 class="caveat">Hi, ich bin Eduard.</h2><p>Schön, dass du mich besuchst.</p>`},
+   {t:5200,h:`<h2>Ich bin dein Finanzberater.</h2><p>Ich helfe dir, dass dein Geld und dein Schutz zu deinem Leben passen.</p><div class="fsonne"></div>`},
+   {t:10500,h:`<h2>Baustein für Baustein.</h2><div class="fstapel">${bl.map((x,i)=>`<i style="--c:${x[1]};--d:${(0.5+i*1.15).toFixed(2)}s">${x[0]}</i>`).reverse().join('')}</div><p class="fk2">Erst das Wichtigste, dann alles Weitere.</p>`},
+   {t:5200,h:`<h2>So geht’s.</h2><ol class="fschr"><li style="--d:.3s"><b>1</b>Du machst den Check. Zwei Minuten, ohne Anmeldung.</li><li style="--d:1.4s"><b>2</b>Wir schauen gemeinsam auf deine Lücken.</li><li style="--d:2.5s"><b>3</b>Du entscheidest. In deinem Tempo.</li></ol>`},
+   {t:0,h:`<h2>Mach dein Geld nicht zum Zufall.</h2><p>Was möchtest du jetzt tun?</p>`,end:1}];
+  let ov,tm=[],run=0;
+  function stop(){tm.forEach(clearTimeout);tm=[];if(ov){ov.remove();ov=null}document.body.style.overflow='';try{sessionStorage.setItem('ec_intro','1')}catch(e){}}
+  function play(){
+    if(ov)return;
+    ov=document.createElement('div');ov.className='vorspann';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Kurzfilm');
+    ov.innerHTML=`<div class="fprog">${SC.map(()=>'<i><s></s></i>').join('')}</div><button class="fskip" type="button">Überspringen</button><div class="fbuehne"></div>
+    <div class="faktion"><button class="btn gold" data-fa="check">Check starten</button><button class="btn line" data-fa="wa">Eduard schreiben</button></div><span class="fnat" aria-hidden="true"></span>`;
+    document.body.appendChild(ov);document.body.style.overflow='hidden';
+    const wa=ov.querySelector('[data-fa=wa]');waLink('Hallo Eduard, ich habe deinen Kurzfilm gesehen und habe eine Frage. Ich bin einverstanden, dass du mich dazu per WhatsApp kontaktierst.',wa);
+    ov.querySelector('.fskip').onclick=stop;
+    ov.addEventListener('click',e=>{const b=e.target.closest('[data-fa=check]');if(b){stop();go(0)}});
+    const bu=ov.querySelector('.fbuehne'),pr=[...ov.querySelectorAll('.fprog i')];
+    let i=0;
+    (function next(){
+      if(!ov)return;const sc=SC[i];
+      pr.forEach((x,k)=>x.className=k<i?'ok':k===i?'on':'');
+      if(sc.t)pr[i].firstChild.style.animationDuration=sc.t+'ms';
+      bu.classList.remove('rein');void bu.offsetWidth;bu.innerHTML=`<div class="fs">${sc.h}</div>`;bu.classList.add('rein');
+      ov.classList.toggle('ende',!!sc.end);
+      if(sc.t){tm.push(setTimeout(()=>{i++;next()},RM?Math.min(sc.t,2500):sc.t))}
+    })();
+  }
+  const btn=$('#introbtn');if(btn)btn.onclick=play;
+  let gesehen=false;try{gesehen=sessionStorage.getItem('ec_intro')}catch(e){}
+  if(!gesehen&&(document.body.dataset.v||'home')==='home')play();
 })();
-
 /* ===== Natur im Hintergrund: Blätter und Gras, leise ===== */
 (function(){
   const n=$('#natur');if(!n||RM)return;const r=rng(5);
