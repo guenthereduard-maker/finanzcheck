@@ -843,6 +843,10 @@ body.hallo .heroring{animation:hring 1.3s .5s cubic-bezier(.2,1.2,.3,1) both}
 .fton.an{background:rgba(255,255,255,.75);color:#1E2742;border-color:rgba(30,39,66,.25);animation:none}
 @keyframes ftonp{50%{box-shadow:0 0 0 8px rgba(194,86,47,.22)}}
 .fhinw{position:absolute;left:14px;right:14px;bottom:150px;background:rgba(30,39,66,.92);color:#fff;border-radius:14px;padding:10px 14px;font-size:15px;z-index:3;text-align:center}.fhinw[hidden]{display:none}
+.fton{top:calc(max(10px,env(safe-area-inset-top)) + 22px)!important;right:14px!important;width:40px;height:40px;min-height:0!important;padding:0!important;display:grid;place-items:center;border-radius:50%!important;background:rgba(255,255,255,.8)!important;color:#1E2742!important;border:2px solid rgba(30,39,66,.2)!important;animation:none!important}
+.fton .x{display:none}.fton.aus .w{display:none}.fton.aus .x{display:block}.fton.aus{opacity:.75}
+.fskip{top:calc(max(10px,env(safe-area-inset-top)) + 20px)!important;right:62px!important;min-height:40px!important;padding:0 14px!important;font-size:14.5px!important}
+.fprog{margin-right:0!important}
 </style>
 </head>
 <body>
@@ -1742,9 +1746,9 @@ quizZeichnen();
   const P=(d,del=0,len=1.1)=>`<path d="${d}" pathLength="1" style="--dl:${del}s;--ln:${len}s"/>`;
   const wort=(t,d0=0)=>t.split(' ').map((w,i)=>`<span class="fw" style="--d:${(d0+i*.16).toFixed(2)}s">${w}</span>`).join(' ');
   const SC=[
-   {t:7000,bg:'#FFE9BF,#F9C98A',h:`<div class="fsun"></div><div class="fhill"></div><div class="fhill h2"></div>
+   {t:7600,bg:'#FFE9BF,#F9C98A',h:`<div class="fsun"></div><div class="fhill"></div><div class="fhill h2"></div>
      <div class="fav pop"><img src="fotos/eduard.jpg" alt="" onerror="this.remove()"><b>EG</b></div><h2 class="caveat schreib"><span>Hi, ich bin Eduard.</span></h2><p class="fp" style="--d:2.4s">Schön, dass du mich besuchst.<br>Lass uns dein Leben absichern.</p>`},
-   {t:5600,bg:'#FFE3C9,#F4B48C',h:`<div class="fgross">${ic(P('M14 50 L50 18 L86 50',0,.8)+P('M24 42 V84 H76 V42',.5,.9)+P('M42 84 V60 H58 V84',1.1,.6),'<rect class="fw1" x="60" y="48" width="8" height="8" rx="1.5" fill="currentColor" stroke="none"/><circle class="fsm" cx="68" cy="18" r="3" fill="currentColor" stroke="none"/>')}</div><h2 class="kin">${wort('Dein Zuhause. Sicher.',.4)}</h2><p class="fp" style="--d:2.2s">Hausrat, Wohngebäude, alles drum herum.</p>`},
+   {t:6400,bg:'#FFE3C9,#F4B48C',h:`<div class="fgross">${ic(P('M14 50 L50 18 L86 50',0,.8)+P('M24 42 V84 H76 V42',.5,.9)+P('M42 84 V60 H58 V84',1.1,.6),'<rect class="fw1" x="60" y="48" width="8" height="8" rx="1.5" fill="currentColor" stroke="none"/><circle class="fsm" cx="68" cy="18" r="3" fill="currentColor" stroke="none"/>')}</div><h2 class="kin">${wort('Dein Zuhause. Sicher.',.4)}</h2><p class="fp" style="--d:2.2s">Hausrat, Wohngebäude, alles drum herum.</p>`},
    {t:7400,bg:'#D9ECE9,#9CC7C6',h:`<div class="fgross"><div class="regen">${'<i></i>'.repeat(9)}</div>${ic(P('M10 54 Q50 -6 90 54 Z',0,.9)+P('M50 54 V80 Q50 90 38 87',.6,.7),'')}</div><h2 class="kin">${wort('Wenn mal etwas passiert, hältst du den Schirm.',.4)}</h2><p class="fp" style="--d:2.8s">Haftpflicht, Unfall, Rechtsschutz.</p>`},
    {t:7400,bg:'#FADCD8,#EFA6A6',h:`<div class="fgross herz">${ic(P('M4 56 H28 L37 28 L50 82 L61 44 L67 56 H96',0,1.6))}</div><h2 class="kin">${wort('Gesund bleiben. Und gut versorgt.',.4)}</h2><p class="fp" style="--d:2.4s">Zahn, Kranken-Zusatz, Pflege, Berufsunfähigkeit.</p>`},
    {t:7600,bg:'#E3EFCF,#B4D48E',h:`<div class="fgross baum">${ic(P('M50 92 V46',0,.9)+P('M50 72 Q34 66 28 52',.7,.6)+P('M50 62 Q66 56 74 42',.9,.6),'<circle class="bl" style="--d:1.4s" cx="50" cy="32" r="17" fill="#7FA05A" stroke="none"/><circle class="bl" style="--d:1.7s" cx="30" cy="44" r="11" fill="#9DB760" stroke="none"/><circle class="bl" style="--d:2s" cx="72" cy="36" r="12" fill="#8FB052" stroke="none"/><circle class="fr" style="--d:2.6s" cx="44" cy="30" r="3.4" fill="#E2B45A" stroke="none"/><circle class="fr" style="--d:2.9s" cx="58" cy="38" r="3.4" fill="#E2B45A" stroke="none"/><circle class="fr" style="--d:3.2s" cx="34" cy="46" r="3.2" fill="#E2B45A" stroke="none"/>')}</div><h2 class="kin">${wort('Dein Geld darf wachsen.',.4)}</h2><p class="fp" style="--d:2.8s">Vorsorge, Rente, Bausparen. Mit Geduld und einem Plan.</p>`},
@@ -1752,7 +1756,7 @@ quizZeichnen();
    {t:0,bg:'#FFE9BF,#F9C98A',end:1,h:`<div class="fav pop"><img src="fotos/eduard.jpg" alt="" onerror="this.remove()"><b>EG</b></div><h2 class="kin">${wort('Mach dein Geld nicht zum Zufall.',.3)}</h2><p class="fp" style="--d:1.4s">Ich freue mich auf dich.</p>`}];
 
   /* Ton: ruhige Hintergrundmusik (live erzeugt, ohne Lied) und Sprecher (Sprachausgabe des Geräts) */
-  const SAY=['Hi, ich bin Eduard. Schön, dass du mich besuchst. Lass uns dein Leben absichern.','Dein Zuhause. Sicher. Hausrat, Wohngebäude, alles drum herum.','Wenn mal etwas passiert, hältst du den Schirm. Haftpflicht, Unfall und Rechtsschutz.','Gesund bleiben. Und gut versorgt. Zahn, Kranken-Zusatz, Pflege und Berufsunfähigkeit.','Dein Geld darf wachsen. Vorsorge, Rente, Bausparen. Mit Geduld und einem Plan.','Alles an einem Ort. Zusammen mit mir, in deinem Tempo.','Mach dein Geld nicht zum Zufall. Ich freue mich auf dich.'];
+  const SAY=['Hallo, ich bin Eduard, dein Finanzberater. Schön, dass du bei mir vorbeischaust.','Zuerst dein Zuhause: Hausrat und Gebäude, sicher und gut geschützt.','Passiert doch mal etwas, schützen dich Haftpflicht, Unfall und Rechtsschutz.','Gesundheit ist das Wichtigste. Zahn, Pflege und Berufsunfähigkeit sichern dich ab.','Dein Geld darf wachsen. Mit Vorsorge, Rente und Bausparen, in aller Ruhe.','Und alles an einem Ort, gemeinsam mit mir, in deinem Tempo.','Mach dein Geld nicht zum Zufall. Ich freue mich auf dich.'];
   let ton=false,ac=null,master=null,mt=null,stimme=null;
   function waehleStimme(){
     const vs=speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang));if(!vs.length)return;
@@ -1769,7 +1773,7 @@ quizZeichnen();
     sprEl=a;a.volume=1;
     const fallback=()=>{if(weg)return;weg=true;if(sprEl===a)sprEl=null};
     a.onerror=fallback;
-    setTimeout(()=>{if(!ton||!ov||sprEl!==a)return;a.play().catch(fallback)},500);
+    setTimeout(()=>{if(!ton||!ov||sprEl!==a)return;a.play().catch(e=>{if(e&&e.name==='NotAllowedError')blockiert();fallback()})},500);
   }
   let sprFehler=0;
   function tts(t,ohneStimme){
@@ -1799,8 +1803,9 @@ quizZeichnen();
   function musikAn(){
     try{
       if(!mEl){mEl=new Audio('musik.mp3');mEl.loop=true;mEl.preload='auto';mEl.onerror=()=>{mEl=null;musikSynth()}}
-      mEl.volume=0;const pr=mEl.play();if(pr&&pr.catch)pr.catch(()=>{mEl=null;musikSynth()});
-      clearInterval(mFade);let v=0;mFade=setInterval(()=>{v=Math.min(.55,v+.03);if(mEl)mEl.volume=v;if(v>=.55)clearInterval(mFade)},120);
+      mEl.volume=0;const pr=mEl.play();
+      if(pr&&pr.catch)pr.catch(e=>{mEl=null;if(e&&e.name==='NotAllowedError')blockiert();else musikSynth()});
+      clearInterval(mFade);let v=0;mFade=setInterval(()=>{v=Math.min(.38,v+.02);if(mEl)mEl.volume=v;if(v>=.38)clearInterval(mFade)},120);
     }catch(e){musikSynth()}
   }
   function musikSynth(){
@@ -1819,7 +1824,7 @@ quizZeichnen();
     clearTimeout(mt);clearInterval(mFade);if(mEl){const e=mEl;let v=e.volume;const iv=setInterval(()=>{v-=.05;if(v<=0){clearInterval(iv);try{e.pause()}catch(x){}}else e.volume=v},schnell?30:110)}
     if(sprEl){try{sprEl.pause()}catch(x){}sprEl=null}try{if(ac&&master){master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(master.gain.value,ac.currentTime);master.gain.linearRampToValueAtTime(0,ac.currentTime+(schnell?.4:2.2));setTimeout(()=>{try{ac.suspend()}catch(e){}},schnell?600:2400)}}catch(e){}
   }
-  let ov,tm=[],run=0,cur=0,justOn=false;
+  let ov,tm=[],run=0,cur=0,justOn=false,pending=false,blockiert=()=>{};
   function stop(){tm.forEach(clearTimeout);tm=[];try{speechSynthesis.cancel()}catch(e){}musikAus();ton=false;try{sessionStorage.setItem('ec_intro','1')}catch(e){}
     const o=ov;ov=null;document.body.style.overflow='';
     if(!o)return;
@@ -1830,16 +1835,23 @@ quizZeichnen();
   function play(){
     if(ov)return;
     ov=document.createElement('div');ov.className='vorspann';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Kurzfilm');
-    ov.innerHTML=`<div class="fprog">${SC.map(()=>'<i><s></s></i>').join('')}</div><button class="fskip" type="button">Überspringen</button><div class="fhinw" hidden></div><button class="fton" type="button" id="fton">🔊 Tippen für Ton</button><div class="fbuehne"></div>
+    ov.innerHTML=`<div class="fprog">${SC.map(()=>'<i><s></s></i>').join('')}</div><button class="fskip" type="button">Überspringen</button><div class="fhinw" hidden></div><button class="fton" type="button" id="fton" aria-label="Ton an oder aus"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path class="w" d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button><div class="fbuehne"></div>
     <div class="faktion"><button class="btn gold" data-fa="check">Check starten</button><button class="btn line" data-fa="wa">Eduard schreiben</button></div><span class="fnat" aria-hidden="true"></span>${Array.from({length:12},(_,k)=>`<i class="mote" style="left:${(k*8.3+3)%100}%;animation-delay:${-k*1.3}s;animation-duration:${9+k%5*2}s"></i>`).join('')}`;
     document.body.appendChild(ov);document.body.style.overflow='hidden';
     const wa=ov.querySelector('[data-fa=wa]');waLink('Hallo Eduard, ich habe deinen Kurzfilm gesehen und habe eine Frage. Ich bin einverstanden, dass du mich dazu per WhatsApp kontaktierst.',wa);
     ov.querySelector('.fskip').onclick=stop;
-    const tb=ov.querySelector('#fton');
-    tb.onclick=()=>{ton=!ton;tb.classList.toggle('an',ton);tb.textContent=ton?'🔇 Ton aus':'🔊 Tippen für Ton';try{localStorage.setItem('ec_ton',ton?'1':'0')}catch(e){}
-      if(ton){if(!('speechSynthesis' in window))hinweis('Der Sprecher geht auf diesem Gerät nicht. Die Musik läuft.');musikAn();sprich(SAY[cur])}else{musikAus(true);try{speechSynthesis.cancel()}catch(e){}}};
-    ton=false;
-    ov.addEventListener('pointerdown',e=>{if(ton||e.target.closest('.fskip,.fton,.faktion'))return;justOn=true;setTimeout(()=>justOn=false,400);tb.click()},true);ov.querySelector('.fbuehne').onclick=()=>{if(justOn){justOn=false;return}if(i<SC.length-1){tm.forEach(clearTimeout);tm=[];i++;next()}};
+    const tb=ov.querySelector('#fton');let skipClick=false;
+    let want=true;try{want=sessionStorage.getItem('ec_mute')!=='1'}catch(e){}
+    const anzeige=()=>{tb.classList.toggle('aus',!want);tb.setAttribute('aria-pressed',want)};
+    const starten=()=>{ton=true;musikAn();sprich(SAY[cur])};
+    tb.onclick=()=>{if(skipClick)return;want=!want;try{sessionStorage.setItem('ec_mute',want?'0':'1')}catch(e){}
+      anzeige();pending=false;if(want)starten();else{ton=false;musikAus(true);if(sprEl){try{sprEl.pause()}catch(x){}sprEl=null}}};
+    ov.addEventListener('pointerdown',e=>{if(!pending||!want||e.target.closest('.fskip,.faktion'))return;
+      pending=false;starten();skipClick=true;justOn=!e.target.closest('.fton');setTimeout(()=>{skipClick=false;justOn=false},450)},true);
+    ov.querySelector('.fbuehne').onclick=()=>{if(justOn){justOn=false;return}if(i<SC.length-1){tm.forEach(clearTimeout);tm=[];i++;next()}};
+    anzeige();ton=false;pending=false;
+    blockiert=()=>{if(want){ton=false;pending=true}};
+    if(want){ton=true}
     ov.addEventListener('click',e=>{const b=e.target.closest('[data-fa=check]');if(b){stop();go(0)}});
     const bu=ov.querySelector('.fbuehne'),pr=[...ov.querySelectorAll('.fprog i')];
     let i=0;
@@ -1852,6 +1864,7 @@ quizZeichnen();
       if(sc.t){tm.push(setTimeout(()=>{i++;next()},RM?Math.min(sc.t,2500):sc.t))}
     }
     next();
+    if(want)musikAn();
   }
   const btn=$('#introbtn');if(btn)btn.onclick=play;
   let gesehen=false;try{gesehen=sessionStorage.getItem('ec_intro')}catch(e){}
@@ -1935,7 +1948,7 @@ show('home');
 
 /* Version prüfen: lädt frisch, falls eine ältere Fassung im Zwischenspeicher liegt */
 (function(){
-  const BUILD='20261227-2258';
+  const BUILD='20261227-2312';
   try{
     fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();
       if(v&&v!==BUILD&&!sessionStorage.getItem('ec_reload_'+v)){sessionStorage.setItem('ec_reload_'+v,'1');location.replace(location.pathname+'?v='+v+location.hash)}}).catch(()=>{});
