@@ -3,14 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Dein Vertrags-Check in 2 Minuten: zehn Bereiche, ein Ring, ohne Anmeldung. Von Eduard Günther, Finanzberater der DVAG in Bottrop.">
+<meta name="description" content="Dein Finanz-Check in 2 Minuten: zehn Bereiche, ein Ring, ohne Anmeldung. Von Eduard Günther, Finanzberater der DVAG in Bottrop.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Wie rund ist dein Schutz?">
-<meta property="og:description" content="Dein Vertrags-Check in 2 Minuten. Zehn Bereiche, ein Ring, ohne Anmeldung.">
-<meta property="og:image" content="https://guenthereduard-maker.github.io/finanzcheck/poster.jpg">
+<meta property="og:title" content="Dein Finanz-Check | Eduard Günther">
+<meta property="og:description" content="In 2 Minuten sehen, wo du gut abgesichert bist. Ohne Anmeldung.">
+<meta property="og:image" content="https://guenthereduard-maker.github.io/finanzcheck/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#17233A">
-<title>Dein Vertrags-Check</title>
-<meta name="claude:search" content="Interaktiver Vertrags-Check auf Deutsch in sechs Schritten: Absicherungs-Ring mit zehn Verträgen, Lebenslagen, Was wäre wenn, Kaufkraft-Rechner und ein persönliches Prüf-Paket mit WhatsApp-Kontakt zu Eduard Günther, Finanzberater der DVAG in Bottrop.">
+<title>Dein Finanz-Check | Eduard Günther</title>
+<meta name="claude:search" content="Interaktiver Finanz-Check auf Deutsch in sechs Schritten: Absicherungs-Ring mit zehn Verträgen, Lebenslagen, Was wäre wenn, Kaufkraft-Rechner und ein persönliches Prüf-Paket mit WhatsApp-Kontakt zu Eduard Günther, Finanzberater der DVAG in Bottrop.">
 <script>document.documentElement.className="js"</script>
 <style>
 @font-face{font-family:"Lora";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/lora-latin-600-normal.woff2) format("woff2")}
@@ -864,6 +868,9 @@ body.rec .vorspann{grid-template-rows:1fr!important;padding-top:84px!important;p
 @keyframes fplp{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.3);opacity:0}}
 .fplay.weg{opacity:0;pointer-events:none;transform:scale(1.4)}
 @media (prefers-reduced-motion:reduce){.fplay::after{animation:none}}
+.begl-h,#zug{display:none!important}
+.heroring .mitte b,.heroring .mitte span,.nacht .heroring .mitte b,.nacht .heroring .mitte span{color:#17233A!important}
+.heroring .mitte em,.nacht .heroring .mitte em{color:#4B3A22!important}
 </style>
 </head>
 <body>
@@ -1246,7 +1253,7 @@ function ergebnis(){
   if(alt>=2&&hat.length)u+=`<p style="margin:10px 0 0">Deine bestehenden Verträge sind schon länger nicht geprüft worden. Genau dort verstecken sich oft Lücken und veraltete Tarife.</p>`;
   $('#unterl').innerHTML=u;
   const luecken=top.map(v=>v[1]).join(', ');
-  waLink(`Hallo Eduard, ich habe deinen Vertrags-Check gemacht (${st.haben.size} von 10 Bereichen belegt).`+(luecken?` Am wichtigsten wäre mir: ${luecken}.`:'')+` Ich möchte meine Verträge prüfen lassen. Ich bin einverstanden, dass du mich dazu per WhatsApp kontaktierst.`);
+  waLink(`Hallo Eduard, ich habe deinen Finanz-Check gemacht (${st.haben.size} von 10 Bereichen belegt).`+(luecken?` Am wichtigsten wäre mir: ${luecken}.`:'')+` Ich möchte meine Verträge prüfen lassen. Ich bin einverstanden, dass du mich dazu per WhatsApp kontaktierst.`);
   leistungen();
   konfetti();
 }
@@ -1284,7 +1291,7 @@ function thema(id){
    <div class="cta thema-cta"><h2>Wollen wir kurz drüber sprechen?</h2><p>Schreib mir, ich melde mich persönlich bei dir.</p><a class="btn" id="wa2" href="#">Per WhatsApp an Eduard</a>
    <small>Mit dem Absenden stimmst du zu, dass ich dich zu deiner Anfrage per WhatsApp kontaktiere. Du kannst jederzeit „Stopp“ schreiben.</small>
    <div class="kontakt">Oder ruf an: <a href="tel:+4915123542547">01512 3542547</a></div></div>
-   <button class="ghost" style="width:100%" data-go="0">Oder mach den Vertrags-Check</button>`;
+   <button class="ghost" style="width:100%" data-go="0">Oder mach den Finanz-Check</button>`;
   waLink(`Hallo Eduard, mich interessiert das Thema „${x.t}“. Ich möchte mich dazu beraten lassen. Ich bin einverstanden, dass du mich dazu per WhatsApp kontaktierst.`,$('#wa2'));
   show('thema');
 }
@@ -1412,7 +1419,7 @@ function falter(x,y,c1,c2,d,pfad){
 function biene(x,y,d,pfad){
   return `<g transform="translate(${x} ${y})"><g><animateMotion dur="${d}s" repeatCount="indefinite" path="${pfad}"/><g><ellipse cx="0" cy="0" rx="4.4" ry="3" fill="#F2C233"/><rect x="-1.6" y="-3" width="1.3" height="6" fill="#3B2E1E"/><rect x="1" y="-3" width="1.3" height="6" fill="#3B2E1E"/><ellipse class="fluegel" cx="-1" cy="-4" rx="3" ry="1.8" fill="#fff" opacity=".7"/></g></g></g>`;
 }
-function vogelFlug(x,y,s,d,dx,del){
+function vogelFlug(x,y,s,d,dx,del){return "";
   return `<g class="vflug" style="--dx:${dx}px;animation-duration:${d}s;animation-delay:${del}s" transform="translate(${x} ${y}) scale(${s})"><path class="fl" d="M-9 0 q4.5 -7 9 0 q4.5 -7 9 0" fill="none" stroke="var(--vogel)" stroke-width="2" stroke-linecap="round"/></g>`;
 }
 function wolke(x,y,s,d){return `<g class="wolke" style="animation-duration:${d}s" transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="34" ry="9" fill="var(--wolke)"/><ellipse cx="-14" cy="-7" rx="17" ry="10" fill="var(--wolke)"/><ellipse cx="9" cy="-9" rx="20" ry="12" fill="var(--wolke)"/></g>`}
@@ -1423,7 +1430,7 @@ function hase(x,y,s){
   return `<g class="hase" transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="-12" rx="17" ry="12" fill="#CDB9A2"/><circle cx="-4" cy="-4" r="0" /><circle cx="19" cy="-28" r="10" fill="#D8C6B1"/><g class="ohr"><ellipse cx="15" cy="-46" rx="3.6" ry="11" fill="#D8C6B1" transform="rotate(-8 15 -46)"/><ellipse cx="15.6" cy="-45" rx="1.7" ry="8" fill="#EBB6B0" transform="rotate(-8 15.6 -45)"/></g><g class="ohr2"><ellipse cx="23.5" cy="-46" rx="3.6" ry="11" fill="#CDB9A2" transform="rotate(10 23.5 -46)"/></g><circle cx="23" cy="-29" r="1.5" fill="#33261C"/><circle cx="28" cy="-26" r="1.6" fill="#E59A9A"/><circle cx="-17" cy="-14" r="5.2" fill="#F6EFE6"/><ellipse cx="9" cy="-2" rx="7" ry="3.4" fill="#C2AD95"/></g>`;
 }
 function marienkaefer(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="6" ry="5" fill="#D9442F"/><path d="M0 -5 v10" stroke="#2D1E1A" stroke-width=".9"/><circle cx="-2.5" cy="-1.5" r="1.1" fill="#2D1E1A"/><circle cx="2.5" cy="1.5" r="1.1" fill="#2D1E1A"/><circle cx="2.4" cy="-2" r=".9" fill="#2D1E1A"/><circle cx="0" cy="-6" r="2.2" fill="#2D1E1A"/></g>`}
-function begleiterVogel(){
+function begleiterVogel(){return "";
   return `<svg class="begl" viewBox="0 0 80 66" aria-hidden="true"><g class="hupf"><path d="M18 40 L2 50 L7 42 L1 38Z" fill="#6E5139"/><ellipse cx="38" cy="38" rx="24" ry="19" fill="#8A6B4C"/><path d="M40 33 q14 4 14 18 q-14 6 -26 -3z" fill="#E9874A"/><ellipse cx="31" cy="38" rx="13" ry="8" fill="#6E5139" transform="rotate(-18 31 38)"/><g class="kopf"><circle cx="53" cy="23" r="13.5" fill="#8A6B4C"/><path d="M47 28 q9 10 18 1 q-2 8 -9 9 q-8 -1 -9 -10z" fill="#E9874A"/><circle cx="57" cy="20" r="3.6" fill="#fff"/><circle class="auge" cx="58" cy="20.3" r="2" fill="#2B2018"/><path d="M64 21 l9 3.2 l-9 3.2z" fill="#E8B23A"/></g><path d="M34 56 v8 M43 56 v8" stroke="#6E5139" stroke-width="2.2" stroke-linecap="round"/></g></svg>`;
 }
 let __g=0;
@@ -1651,7 +1658,7 @@ function rente(){
    <p>Viele beschäftigen sich kaum mit ihrer Rente. Das Thema wirkt kompliziert, und wichtige Aussagen im Brief gehen unter. Das ist nicht schlimm, und du musst es nicht allein klären.</p>
    <p><b>Wenn die gesetzliche Rente nicht reicht, schauen wir gemeinsam, wie sich die Lücke schließen lässt.</b> Auch staatlich geförderte Vorsorge kann dabei eine Rolle spielen, wenn sie zu deiner Situation passt.</p>
    <ol><li><span>Hol deinen Brief aus dem Ordner.</span></li><li><span>Markier die vier Beträge im Kasten oben.</span></li><li><span>Bring ihn mit oder schreib mir kurz. Ich schaue in Ruhe mit dir drauf.</span></li></ol>
-   <div class="acts"><a class="btn gold" id="war" href="#">Per WhatsApp schreiben</a><button class="btn line" data-go="1">Erst den Vertrags-Check machen</button></div>
+   <div class="acts"><a class="btn gold" id="war" href="#">Per WhatsApp schreiben</a><button class="btn line" data-go="1">Erst den Finanz-Check machen</button></div>
    <small style="display:block;margin-top:14px;opacity:.8;line-height:1.4">Allgemeine Information, keine individuelle Beratung und kein Angebot. Beispielrechnungen sind Veranschaulichungen, keine Prognose oder Zusage. Die gesetzliche Rente wird jedes Jahr zum 1. Juli angepasst, die Zahlen auf dieser Seite stammen aus 2023 und 2024 und können sich ändern.</small>
   </section>
 `;
@@ -2002,7 +2009,7 @@ show('home');
 
 /* Version prüfen: lädt frisch, falls eine ältere Fassung im Zwischenspeicher liegt */
 (function(){
-  const BUILD='20261228-0054';
+  const BUILD='20261228-0110';
   try{
     fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();
       if(v&&v!==BUILD&&!sessionStorage.getItem('ec_reload_'+v)){sessionStorage.setItem('ec_reload_'+v,'1');location.replace(location.pathname+'?v='+v+location.hash)}}).catch(()=>{});
