@@ -22,6 +22,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .wrap{max-width:640px;margin:0 auto;padding:0 16px 40px}
 </style>
+<style>
+/* Kachel-Design, passend zu index.html */
+:root{--bg:#F5EFE3;--paper:#FFFDF8;--ink:#17233A;--mute:#5E6679;--line:#E2D8C2;--gold:#B8901F;--k-navy:#17233A;--k-r:14px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1424;--paper:#16223A;--ink:#EEF1F7;--mute:#9EA9C2;--line:#2A3858;--gold:#E3BD4B}}
+.top{align-items:center!important}
+.top b{font-family:var(--f-d)}
+.top a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;color:var(--ink)!important;text-decoration:none}
+.card,.opt,.tabs button,.res,.later{border-radius:var(--k-r)!important}
+.card{border-width:1px!important;box-shadow:none!important}
+.btn{border-radius:var(--k-r)!important;background:var(--k-navy)!important;color:#fff!important}
+.btn.gold,.btn.go{background:var(--gold)!important;color:#fff!important}
+.tabs button[aria-selected="true"]{background:var(--k-navy)!important;color:#fff!important;border-color:var(--k-navy)!important}
+</style>
 </head>
 <body>
 <style>
@@ -37,7 +50,7 @@ section.pane{padding:22px 0}
 .pane[hidden]{display:none}
 </style>
 <div class="wrap" role="main">
-  <div class="top"><b>Eduard Günther</b><a href="index.html" style="color:inherit">Zurück zum Check</a></div>
+  <div class="top"><b>Eduard Günther</b><a href="index.html" style="color:inherit">‹ Kacheln</a></div>
   <header class="hero">
     <h1>Dein Finanz-Check</h1>
     <p>Drei Wege, dein Geld besser zu verstehen. Ohne Anmeldung, ohne Datenspeicherung. Nichts verlässt dein Handy, bis du mir schreibst.</p>
