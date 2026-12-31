@@ -1190,6 +1190,28 @@ body[data-v=fc] .runter,body[data-v=ef] .runter,body[data-v=rente] .runter,body[
 #inf .kauf input[type=text]{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
 #inf .kb{background:var(--bg)!important;border:1.5px solid var(--line)!important}#inf .kb input,#inf .kb span{color:var(--ink)!important;background:transparent!important;border:0!important}
 .fton.hinweis{animation:scpulse 1.4s ease-in-out infinite;box-shadow:0 0 0 3px rgba(255,214,107,.85)}
+/* ===== Startseite: Rentenbrief-Kachel, Themen-und-Tools-Kachel, Hub-Seite ===== */
+.kt-brief{grid-column:span 3;min-height:104px;flex-direction:row;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;background-color:#2c4a6e}
+.kt-brief .kgt{display:block;text-align:left;flex:1}
+.kt-brief .kgh{display:block;font:700 21px/1.15 var(--f-d);text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.kt-brief small{display:block;margin-top:5px;font-size:13px;line-height:1.3;opacity:.95}
+.kbrief{position:relative;flex:none;width:66px;height:80px;border-radius:8px;background:#FFFDF8;box-shadow:0 4px 10px rgba(0,0,0,.35);transform:rotate(4deg);padding:12px 9px;display:grid;gap:9px;align-content:start}
+.kbrief i{display:block;height:7px;border-radius:3px;background:#d9d2bf;position:relative;overflow:hidden}
+.kbrief i::after{content:"";position:absolute;inset:0;background:#FFD66B;transform:scaleX(0);transform-origin:0 50%;animation:kmark 6s ease-in-out infinite}
+.kbrief i:nth-child(2)::after{animation-delay:.9s}.kbrief i:nth-child(3)::after{animation-delay:1.8s}.kbrief i:nth-child(4)::after{animation-delay:2.7s}
+@keyframes kmark{0%{transform:scaleX(0)}12%,70%{transform:scaleX(1)}85%,100%{transform:scaleX(0)}}
+.kt-hub{background-color:#3f7c8c}
+.kt-share,.kt-wa,.kt-rueck{grid-column:span 1}
+@media (prefers-reduced-motion:reduce){.kbrief i::after{animation:none!important;transform:scaleX(1)}}
+#hub{padding-bottom:20px}
+#hub .hub-h1{font:700 29px/1.15 var(--f-d);color:var(--ink);margin:6px 0 4px}
+#hub .hub-h2{font:700 20px var(--f-d);color:var(--ink);margin:26px 0 4px}
+.hub-row{display:flex;align-items:center;gap:14px;width:100%;margin-top:10px;padding:14px 16px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:16px;font:inherit;text-align:left;text-decoration:none;cursor:pointer;box-shadow:0 4px 10px -6px rgba(0,0,0,.35)}
+.hub-row:active{transform:scale(.98)}
+.hub-row b{display:block;font:700 17px var(--f-b)}.hub-row small{display:block;margin-top:2px;font:400 14px/1.3 var(--f-b);color:var(--mute)}
+.hub-row .hi{flex:none;width:30px;height:30px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#hub[hidden]{display:none!important}
+body[data-v=hub] .runter{display:none!important}
 @media (prefers-reduced-motion:reduce){.sc *{animation:none!important}}
 @media (prefers-reduced-motion:reduce){.fc-body.in,.fc-body.inb,.fc-ans button.pop{animation:none!important}}
 @media (prefers-reduced-motion:reduce){.kt,.kmore,.kpill,.kdot,.kface{animation:none!important}}
@@ -1221,19 +1243,16 @@ body[data-v=fc] .runter,body[data-v=ef] .runter,body[data-v=rente] .runter,body[
     <div class="kgrid">
       <button type="button" class="kt kt-hero" style="--d:0" data-go="0"><span class="ktx"><svg class="ki"><use href="#k-check"/></svg><span><b>Finanz-Check starten</b><small>Zwei Minuten, ohne Anmeldung. Nichts wird gespeichert.</small></span></span><span class="kpill">Jetzt starten</span></button>
       <button type="button" class="kt kt-geld" style="--d:1" data-go="4"><span class="kgt"><span class="kgh">Liegt dein Geld nur rum?</span><small>Dann kauft es jedes Jahr weniger. Beispiel: Aus 100 € werden in 14 Jahren 75 € Kaufkraft.</small></span><span class="kcoin" aria-hidden="true"><i class="ko"></i><i class="ki2"></i><span class="n1">100 €</span><span class="n2">75 €</span></span></button>
+      <button type="button" class="kt kt-brief" style="--d:2" data-rente><span class="kgt"><span class="kgh">Rentenbrief im Ordner?</span><small>Wir lesen ihn zusammen. Zeile für Zeile, in vier kurzen Schritten.</small></span><span class="kbrief" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
       <button type="button" class="kt kt-akt" style="--d:1" id="kt-akt"><i class="kdot" id="kt-dot" hidden></i><svg class="ki"><use href="#k-news"/></svg><span class="kfaces" id="kt-faces"><span class="kface on"><b>Aktuelles</b><small>Bald neue Hinweise</small></span></span></button>
       <button type="button" class="kt kt-ern" style="--d:2" data-go="3"><svg class="ki"><use href="#k-sos"/></svg><span><b>Im Ernstfall</b><small>Wer zahlt, wenn etwas passiert</small></span></button>
+      <button type="button" class="kt kt-hub" style="--d:3" data-go="6"><svg class="ki"><use href="#k-grid"/></svg><span><b>Themen und Tools</b><small>Rechner, Hilfe, Videos</small></span></button>
       <a class="kt kt-wa" style="--d:3" id="kt-wa" href="#"><svg class="ki"><use href="#k-wa"/></svg><span><b>WhatsApp</b><small>Direkt schreiben</small></span></a>
       <a class="kt kt-rueck" style="--d:4" id="kt-rueck" href="#"><svg class="ki"><use href="#k-tel"/></svg><span><b>Rückruf</b><small>Termin vereinbaren</small></span></a>
-      <button type="button" class="kt kt-share" style="--d:5" id="kt-share"><svg class="ki"><use href="#k-heart"/></svg><span><b>Weiterempfehlen</b><small>Link an Freunde und Familie schicken</small></span></button>
+      <button type="button" class="kt kt-share" style="--d:5" id="kt-share"><svg class="ki"><use href="#k-heart"/></svg><span><b>Weitersagen</b><small>Link an Freunde und Familie schicken</small></span></button>
     </div>
     <div class="kpanel" id="aktpanel" hidden aria-live="polite"></div>
-    <div class="kmore" style="--d:6">
-      <button type="button" class="kr" data-rente><svg class="ki"><use href="#k-brief"/></svg><span><b>Rentenbrief lesen</b><small>Was steht drin, was kauft deine Rente später?</small></span></button>
-      <button type="button" class="kr" id="kr-themen"><svg class="ki"><use href="#k-grid"/></svg><span><b>Themen</b><small>Fang bei dem an, was dich beschäftigt</small></span></button>
-      <button type="button" class="kr" id="kr-film"><svg class="ki"><use href="#k-film"/></svg><span><b>Kurzfilm ansehen</b><small>20 Sekunden, einmal quer durch</small></span></button>
-      <button type="button" class="kr" id="kr-film-lang"><svg class="ki"><use href="#k-film"/></svg><span><b>Video mit Erklärung</b><small>Alles in Ruhe, mit Stimme, 78 Sekunden</small></span></button>
-    </div>
+
   </div>
   <div id="home" hidden>
     <div class="nacht"><div class="aurora" aria-hidden="true"></div>
@@ -1391,6 +1410,20 @@ body[data-v=fc] .runter,body[data-v=ef] .runter,body[data-v=rente] .runter,body[
   <div id="fc" hidden></div>
   <div id="ef" hidden></div>
   <div id="inf" hidden></div>
+  <div id="hub" hidden>
+    <h1 class="hub-h1">Themen und Tools</h1>
+    <p class="lead">Such dir aus, was dich gerade beschäftigt.</p>
+    <h2 class="hub-h2">Meine Themen</h2>
+    <div class="ef-grid" id="hubthemen"></div>
+    <h2 class="hub-h2">Rechner und Briefe</h2>
+    <button type="button" class="hub-row" data-rente><svg class="hi"><use href="#k-brief"/></svg><span><b>Rentenbrief lesen</b><small>Was steht drin, was kauft deine Rente später?</small></span></button>
+    <button type="button" class="hub-row" data-go="4"><svg class="hi"><use href="#k-coin"/></svg><span><b>Inflationsrechner</b><small>Gleiche Summe, weniger Kaufkraft</small></span></button>
+    <h2 class="hub-h2">Video und Kontakt</h2>
+    <button type="button" class="hub-row" id="kr-film"><svg class="hi"><use href="#k-film"/></svg><span><b>Kurzfilm ansehen</b><small>20 Sekunden, einmal quer durch</small></span></button>
+    <button type="button" class="hub-row" id="kr-film-lang"><svg class="hi"><use href="#k-film"/></svg><span><b>Video mit Erklärung</b><small>Alles in Ruhe, mit Stimme, 78 Sekunden</small></span></button>
+    <a class="hub-row" id="hub-wa" href="#"><svg class="hi"><use href="#k-wa"/></svg><span><b>Frage per WhatsApp</b><small>Ich antworte persönlich</small></span></a>
+    <a class="hub-row" id="hub-rueck" href="#"><svg class="hi"><use href="#k-wa"/></svg><span><b>Rückruf anfordern</b><small>Du schreibst kurz, ich rufe dich an</small></span></a>
+  </div>
   <div id="check" hidden>
   <div class="dots" id="dots" aria-hidden="true"></div>
   <div class="dotlbl" id="dotlbl" aria-live="polite"></div>
@@ -1512,7 +1545,7 @@ function show(v){
   const war=document.body.dataset.v||'start';
   if(v==='start'&&war!=='start'&&!vonPop&&history.state&&history.state.ec){history.back();return}
   if(war==='home'&&v!=='home')homeY=window.scrollY;
-  ['start','home','thema','check','fuehrung','rente','fc','ef','inf'].forEach(x=>{$('#'+x).hidden=x!==v});document.body.dataset.v=v;
+  ['start','home','thema','check','fuehrung','rente','fc','ef','inf','hub'].forEach(x=>{$('#'+x).hidden=x!==v});document.body.dataset.v=v;
   try{if(v!=='start'&&war==='start'&&!vonPop)history.pushState({ec:1},'')}catch(e){}
   if(v==='home'&&war==='home')window.scrollTo(0,homeY);else window.scrollTo({top:0});
   if(window.leiste)leiste();if(window.zeichneHome)zeichneHome()}
@@ -2385,7 +2418,6 @@ show('start');
     const d={title:'Dein Finanz-Check',text:'Schau dir mal diesen Finanz-Check an. Er dauert zwei Minuten und braucht keine Anmeldung.',url:location.origin+location.pathname.replace(/index\.html$/,'')};
     try{if(navigator.share){await navigator.share(d);return}}catch(e){if(e&&e.name==='AbortError')return}
     window.open('https://wa.me/?text='+encodeURIComponent(d.text+' '+d.url),'_blank','noopener')};
-  $('#kr-themen').onclick=()=>{show('home');setTimeout(()=>{const t=document.querySelector('.karussell');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},60)};
 
   document.querySelectorAll('.kt').forEach(k=>{
     k.addEventListener('pointermove',e=>{const r=k.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;k.style.transform=`perspective(700px) rotateX(${(-y*14).toFixed(1)}deg) rotateY(${(x*14).toFixed(1)}deg) scale(.985)`});
@@ -2404,7 +2436,7 @@ show('start');
 
 /* Version prüfen: lädt frisch, falls eine ältere Fassung im Zwischenspeicher liegt */
 (function(){
-  const BUILD='20261231-2330';
+  const BUILD='20261231-2350';
   try{
     fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();
       if(v&&v!==BUILD&&!sessionStorage.getItem('ec_reload_'+v)){sessionStorage.setItem('ec_reload_'+v,'1');location.replace(location.pathname+'?v='+v+location.hash)}}).catch(()=>{});
@@ -2643,6 +2675,19 @@ const SCN=(()=>{
     if(e.target.closest('[data-rw]')){rGo((R._i||0)+1,true);return}
     if(e.target.closest('[data-rz]')){rGo(Math.max(0,(R._i||0)-1),true)}
   });
+})();
+</script>
+<script>
+/* ===== Themen und Tools (gemeinsame Seite) ===== */
+(function(){
+  const H=$('#hub');if(!H||!window.SCN)return;
+  const SZ={absichern:'haft',gesundheit:'zahn',arbeitskraft:'bu',rente:'rente',bauen:'bau',familie:'pflege'};
+  $('#hubthemen').innerHTML=T.map(x=>`<button class="ef-card" data-t="${x.id}"><span class="ef-sc">${SCN(SZ[x.id]||'haus')}</span><b>${x.t}</b></button>`).join('');
+  waLink('Hallo Eduard, ich habe eine Frage zu deinem Finanz-Check. Ich bin einverstanden, dass du mich dazu per WhatsApp kontaktierst.',$('#hub-wa'));
+  waLink('Hallo Eduard, bitte ruf mich zurück. Ich bin einverstanden, dass du mich dazu per WhatsApp kontaktierst.',$('#hub-rueck'));
+  const g0=window.go;
+  window.go=function(n){if(n===6){show('hub');return}g0(n)};
+  const kh=document.querySelector('.kt-hub');if(kh)kh.addEventListener('click',()=>go(6));
 })();
 </script>
 </body>
